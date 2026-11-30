@@ -37,6 +37,37 @@ function Rich({ text }) {
   );
 }
 
+// Drag handle between two columns. `side` names the column it sizes: "prev" grows as you drag right, "next" as you drag left.
+// Starts from the rendered width, so CSS clamps never leave a dead zone where dragging does nothing.
+function Resizer({ label, side, value, onChange }) {
+  const target = (el) => (side === "prev" ? el.previousElementSibling : el.nextElementSibling);
+  const dir = side === "prev" ? 1 : -1;
+  const onPointerDown = (e) => {
+    if (e.button !== 0) return;
+    const el = e.currentTarget, x0 = e.clientX, w0 = target(el).getBoundingClientRect().width;
+    el.setPointerCapture(e.pointerId);
+    document.documentElement.classList.add("resizing");
+    const move = (ev) => onChange(w0 + dir * (ev.clientX - x0));
+    const up = () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      document.documentElement.classList.remove("resizing");
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  };
+  const onKeyDown = (e) => {
+    const d = { ArrowLeft: -16, ArrowRight: 16 }[e.key];
+    if (d) { e.preventDefault(); onChange(target(e.currentTarget).getBoundingClientRect().width + dir * d); }
+  };
+  return <div className="resizer" role="separator" aria-orientation="vertical" aria-label={label} aria-valuenow={Math.round(value)} tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onKeyDown} />;
+}
+
+const WIDTHS = { nav: 256, side: 380 };
+const LIMITS = { nav: [180, 480], side: [300, 900] };
+
 const portraitQuery = "(max-width: 860px)";
 const subscribe = (cb) => { const m = matchMedia(portraitQuery); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 
@@ -93,6 +124,13 @@ export default function Page() {
     })));
     return () => cancelAnimationFrame(raf);
   }, [li]);
+  const [widths, setWidths] = useState(WIDTHS);
+  useEffect(() => { try { setWidths({ ...WIDTHS, ...JSON.parse(localStorage.getItem("jcf-widths") || "{}") }); } catch {} }, []);
+  const resize = (k) => (v) => setWidths((w) => {
+    const next = { ...w, [k]: Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v)) };
+    try { localStorage.setItem("jcf-widths", JSON.stringify(next)); } catch {}
+    return next;
+  });
   const toggleTrack = (t) => setOpenTracks((o) => { const n = new Set(o); n.has(t) ? n.delete(t) : n.add(t); return n; });
 
   const lesson = lessons[li];
@@ -110,7 +148,7 @@ export default function Page() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest?.("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
@@ -124,7 +162,7 @@ export default function Page() {
   const nextLabel = last ? (li < lessons.length - 1 ? `Next lesson: ${lessons[li + 1].tab}` : "Done") : `Next: ${lesson.steps[si + 1].short}`;
 
   return (
-    <div className="app">
+    <div className="app" style={{ "--nav-w": `${widths.nav}px`, "--side-w": `${widths.side}px` }}>
       <header className="top">
         <button className="menu-btn" aria-expanded={menuOpen} aria-controls="course-nav" aria-label="Course outline" onClick={() => setMenuOpen((o) => !o)}>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -176,6 +214,7 @@ export default function Page() {
           );
         })}
       </nav>
+      <Resizer label="Resize course outline" side="prev" value={widths.nav} onChange={resize("nav")} />
 
       <main className="stage">
         <section className="figure-panel" aria-label="Memory diagram">
@@ -187,6 +226,7 @@ export default function Page() {
             {lesson.legend.map(([c, t]) => <li key={c} className={`c-${c}`}><span className={c === "ref" || c === "impl" ? "swatch line" : "swatch"} />{t}</li>)}
           </ul>
         </section>
+        <Resizer label="Resize code panel" side="next" value={widths.side} onChange={resize("side")} />
 
         <aside className="side">
           <div className="code" aria-label={file.name}>
