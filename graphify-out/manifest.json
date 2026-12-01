@@ -1,0 +1,74 @@
+{
+  "app/figures.js": {
+    "mtime": 1796026123.0350091,
+    "seen": 1796029704.0080543,
+    "ast_hash": "9b8e487dcad14790822b4684ae058d9c",
+    "semantic_hash": "9b8e487dcad14790822b4684ae058d9c"
+  },
+  "app/layout.js": {
+    "mtime": 1796026123.0368,
+    "seen": 1796029704.008059,
+    "ast_hash": "46e4d27c4b1a3b57074b05a5f0117f1d",
+    "semantic_hash": "46e4d27c4b1a3b57074b05a5f0117f1d"
+  },
+  "app/lessons.js": {
+    "mtime": 1796026123.0368,
+    "seen": 1796029704.008061,
+    "ast_hash": "2181f3adaea72e421a55758822292590",
+    "semantic_hash": "2181f3adaea72e421a55758822292590"
+  },
+  "app/page.js": {
+    "mtime": 1796026123.0378916,
+    "seen": 1796029704.0080621,
+    "ast_hash": "84cf5dbd9de08658700b38ee528344f0",
+    "semantic_hash": "84cf5dbd9de08658700b38ee528344f0"
+  },
+  "app/tracks/collections.js": {
+    "mtime": 1796026123.03938,
+    "seen": 1796029704.0080638,
+    "ast_hash": "4e4c11dd77943487e10cb2fede5afbef",
+    "semantic_hash": "4e4c11dd77943487e10cb2fede5afbef"
+  },
+  "app/tracks/java.js": {
+    "mtime": 1796026123.03938,
+    "seen": 1796029704.008065,
+    "ast_hash": "bc05e8dd1772e36917e15bd533605429",
+    "semantic_hash": "bc05e8dd1772e36917e15bd533605429"
+  },
+  "app/tracks/react.js": {
+    "mtime": 1796026123.0403821,
+    "seen": 1796029704.008066,
+    "ast_hash": "9e61af08577c42d7849e098b32acea6c",
+    "semantic_hash": "9e61af08577c42d7849e098b32acea6c"
+  },
+  "app/tracks/spring.js": {
+    "mtime": 1796026123.0413837,
+    "seen": 1796029704.0080674,
+    "ast_hash": "66d3db2ea16cb706b2aed188b583f78b",
+    "semantic_hash": "66d3db2ea16cb706b2aed188b583f78b"
+  },
+  "app/tracks/sql.js": {
+    "mtime": 1796026123.0423844,
+    "seen": 1796029704.0080683,
+    "ast_hash": "fb007bf1eae9a3a6229c70b738739275",
+    "semantic_hash": "fb007bf1eae9a3a6229c70b738739275"
+  },
+  "app/tracks/visual.js": {
+    "mtime": 1796026123.0433831,
+    "seen": 1796029704.0080693,
+    "ast_hash": "ebc11e503f4eff036ac16ba937b6d82f",
+    "semantic_hash": "ebc11e503f4eff036ac16ba937b6d82f"
+  },
+  "app/tracks/web.js": {
+    "mtime": 1796026123.0439973,
+    "seen": 1796029704.0080705,
+    "ast_hash": "d445605240e5008fce85a33708c6d3d9",
+    "semantic_hash": "d445605240e5008fce85a33708c6d3d9"
+  },
+  "package.json": {
+    "mtime": 1796026123.0462668,
+    "seen": 1796029704.008072,
+    "ast_hash": "9e7c708a18aa66c5107ef049040044aa",
+    "semantic_hash": "9e7c708a18aa66c5107ef049040044aa"
+  }
+}
