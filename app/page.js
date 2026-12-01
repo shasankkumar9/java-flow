@@ -1,7 +1,8 @@
 "use client";
-import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { course, lessons } from "./lessons";
 import { Figure, buildScene } from "./figures";
+import Home from "./Home";
 
 // Tiny per-language highlighter: each rule is [pattern, class]; patterns contain no capturing groups.
 const W = (words, flags = "") => [`\\b(?:${words})\\b`, "tk-k", flags];
@@ -65,6 +66,7 @@ function Resizer({ label, side, value, onChange }) {
   return <div className="resizer" role="separator" aria-orientation="vertical" aria-label={label} aria-valuenow={Math.round(value)} tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onKeyDown} />;
 }
 
+const SPEEDS = [1, 1.5, 2];
 const WIDTHS = { nav: 256, side: 380 };
 const LIMITS = { nav: [180, 480], side: [300, 900] };
 
@@ -80,21 +82,59 @@ function readHash() {
   return [li, si];
 }
 
+// Light / dark switch. The inline script in layout.js applies the saved choice before first paint; with no choice, the OS setting wins.
+function ThemeToggle() {
+  const [theme, setTheme] = useState(null);
+  useEffect(() => setTheme(document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")), []);
+  const flip = () => {
+    const t = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("jcf-theme", t); } catch {}
+    setTheme(t);
+  };
+  const light = theme === "light";
+  return (
+    <button className="icon-btn" onClick={flip} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} title={light ? "Dark theme" : "Light theme"}>
+      {light
+        ? <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+        : <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>}
+    </button>
+  );
+}
+
 export default function Page() {
   const [[li, si], setPos] = useState([0, 0]);
   const portrait = useSyncExternalStore(subscribe, () => matchMedia(portraitQuery).matches, () => false);
-  useEffect(() => setPos(readHash()), []);
-  useEffect(() => { history.replaceState(null, "", `#${lessons[li].id}/${si + 1}`); }, [li, si]);
+  // no hash = landing page; #lesson/step = that lesson. Back / forward move between them.
+  const [home, setHome] = useState(true);
+  const [resume, setResume] = useState(null);
+  useEffect(() => {
+    const sync = () => { if (location.hash) { setPos(readHash()); setHome(false); } else setHome(true); };
+    sync();
+    try {
+      const [id, s] = JSON.parse(localStorage.getItem("jcf-last") || "null") || [];
+      const i = lessons.findIndex((x) => x.id === id);
+      if (i >= 0) setResume([i, Math.min(s, lessons[i].steps.length - 1)]);
+    } catch {}
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, []);
+  useEffect(() => {
+    if (home) return;
+    history.replaceState(null, "", `#${lessons[li].id}/${si + 1}`);
+    setResume([li, si]);
+    try { localStorage.setItem("jcf-last", JSON.stringify([lessons[li].id, si])); } catch {}
+  }, [li, si, home]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [done, setDone] = useState(() => new Set());
   useEffect(() => { try { setDone(new Set(JSON.parse(localStorage.getItem("jcf-done") || "[]"))); } catch {} }, []);
   // a lesson counts as done once its last step has been shown
   useEffect(() => {
-    if (si !== lessons[li].steps.length - 1 || done.has(lessons[li].id)) return;
+    if (home || si !== lessons[li].steps.length - 1 || done.has(lessons[li].id)) return;
     const next = new Set(done).add(lessons[li].id);
     setDone(next);
     try { localStorage.setItem("jcf-done", JSON.stringify([...next])); } catch {}
-  }, [li, si, done]);
+  }, [li, si, done, home]);
   useEffect(() => {
     if (!menuOpen) return;
     document.querySelector('.lesson-link[aria-current="page"]')?.focus();
@@ -103,8 +143,10 @@ export default function Page() {
     return () => removeEventListener("keydown", onKey);
   }, [menuOpen]);
   const open = (i) => { setPos([i, 0]); setMenuOpen(false); };
+  const openLesson = (i, s) => { history.pushState(null, "", `#${lessons[i].id}/${s + 1}`); setPos([i, s]); setHome(false); };
+  const goHome = () => { history.pushState(null, "", location.pathname + location.search); setHome(true); setMenuOpen(false); scrollTo({ top: 0 }); };
   // a new lesson starts at the top of the page (phones scroll the whole page, desktop scrolls .stage)
-  useEffect(() => { scrollTo({ top: 0 }); document.querySelector(".stage")?.scrollTo({ top: 0 }); }, [li]);
+  useEffect(() => { scrollTo({ top: 0 }); document.querySelector(".side")?.scrollTo({ top: 0 }); }, [li, home]);
   const [openTracks, setOpenTracks] = useState(() => new Set([0]));
   // the track holding the current lesson is always expanded
   useEffect(() => { setOpenTracks((o) => (o.has(trackOf(li)) ? o : new Set(o).add(trackOf(li)))); }, [li]);
@@ -123,7 +165,7 @@ export default function Page() {
       firstScroll.current = false;
     })));
     return () => cancelAnimationFrame(raf);
-  }, [li]);
+  }, [li, home]);
   const [widths, setWidths] = useState(WIDTHS);
   useEffect(() => { try { setWidths({ ...WIDTHS, ...JSON.parse(localStorage.getItem("jcf-widths") || "{}") }); } catch {} }, []);
   const resize = (k) => (v) => setWidths((w) => {
@@ -146,32 +188,99 @@ export default function Page() {
     });
   }, []);
 
+  // autoplay: on by default, steps through the current lesson (long enough to read each step) and stops on its last step
+  const [playing, setPlaying] = useState(false);
+  const words = `${step.body} ${step.key || ""}`.split(/\s+/).length;
+  const [speed, setSpeed] = useState(1);
+  useEffect(() => { try { const v = +localStorage.getItem("jcf-speed"); if (SPEEDS.includes(v)) setSpeed(v); } catch {} }, []);
+  const cycleSpeed = () => setSpeed((v) => {
+    const next = SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length];
+    try { localStorage.setItem("jcf-speed", String(next)); } catch {}
+    return next;
+  });
+  const delay = Math.min(15000, Math.max(3500, 1200 + words * 300)) / speed;
+  useEffect(() => {
+    if (!playing || home) return;
+    if (last) { setPlaying(false); return; }
+    const t = setTimeout(() => setPos(([l, s]) => [l, Math.min(s + 1, lessons[l].steps.length - 1)]), delay);
+    return () => clearTimeout(t);
+  }, [playing, last, delay, li, si, home]);
+  useEffect(() => setPlaying(!home), [li, home]); // every topic starts playing on its own; the user can pause / resume
+  const togglePlay = useCallback(() => {
+    if (playing) return setPlaying(false);
+    if (last) setPos(([l]) => [l, 0]); // replay a finished lesson from the start
+    setPlaying(true);
+  }, [playing, last]);
+
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (home || e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
+      if (e.key === " " && !e.target.closest?.("button, a")) { e.preventDefault(); togglePlay(); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, togglePlay, home]);
+
+  // size of the figure area, for choosing the figure's orientation
+  const [figBox, setFigBox] = useState(null);
+  const figRef = useRef(null);
+  useEffect(() => {
+    const el = figRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const { width: w, height: h } = e.contentRect;
+      setFigBox((b) => (b && Math.abs(b.w - w) < 24 && Math.abs(b.h - h) < 24 ? b : { w, h }));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [home]);
+  // keep the highlighted code line in view when the code panel scrolls on its own
+  useEffect(() => {
+    const pre = document.querySelector(".code.source pre");
+    const hot = pre?.querySelector(".ln.hot");
+    if (!hot || pre.scrollHeight <= pre.clientHeight + 2) return;
+    const top = hot.offsetTop, bottom = top + hot.offsetHeight;
+    if (top >= pre.scrollTop + 8 && bottom <= pre.scrollTop + pre.clientHeight - 8) return;
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pre.scrollTo({ top: Math.max(0, top - pre.clientHeight / 3), behavior: smooth ? "smooth" : "auto" });
+  }, [li, si, home]);
 
   const file = lesson.files[step.file || "source"];
   const lines = file.code.split("\n");
-  const scene = buildScene(lesson.figure, step.state, portrait);
+  // Pick the figure layout that draws biggest in the space the panel actually has. Decided per lesson
+  // (using each layout's largest step) so the diagram never flips orientation between steps.
+  const tallFigure = useMemo(() => {
+    if (portrait) return true;
+    if (!figBox) return false;
+    const fit = (tall) => {
+      const sc = lesson.steps.map((s) => buildScene(lesson.figure, s.state, tall));
+      return Math.min(figBox.w / Math.max(...sc.map((x) => x.w)), figBox.h / Math.max(...sc.map((x) => x.h)));
+    };
+    return fit(true) > fit(false) * 1.15;
+  }, [portrait, figBox, lesson]);
+  const scene = buildScene(lesson.figure, step.state, tallFigure);
   const nextLabel = last ? (li < lessons.length - 1 ? `Next lesson: ${lessons[li + 1].tab}` : "Done") : `Next: ${lesson.steps[si + 1].short}`;
 
   return (
-    <div className="app" style={{ "--nav-w": `${widths.nav}px`, "--side-w": `${widths.side}px` }}>
+    <div className={home ? "app is-home" : "app"} style={{ "--nav-w": `${widths.nav}px`, "--side-w": `${widths.side}px` }}>
       <header className="top">
-        <button className="menu-btn" aria-expanded={menuOpen} aria-controls="course-nav" aria-label="Course outline" onClick={() => setMenuOpen((o) => !o)}>
+        {!home && <button className="menu-btn" aria-expanded={menuOpen} aria-controls="course-nav" aria-label="Course outline" onClick={() => setMenuOpen((o) => !o)}>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-        </button>
-        <span className="brand">Java Code Flow</span>
-        <span className="crumb">{course[trackOf(li)].modules.find((m) => m.lessons.includes(lesson)).title} <span aria-hidden="true">/</span> {lesson.tab}</span>
-        <span className="progress">{done.size} of {lessons.length} lessons done</span>
+        </button>}
+        {!home && (
+          <button className="icon-btn home-btn" onClick={goHome} aria-label="Home" title="Home">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2L10 3l7 6.2M5 8v8.5h3.8v-5h2.4v5H15V8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        )}
+        <button className="brand" onClick={goHome} disabled={home}>Java Code Flow</button>
+        {!home && <span className="crumb">{course[trackOf(li)].modules.find((m) => m.lessons.includes(lesson)).title} <span aria-hidden="true">/</span> {lesson.tab}</span>}
+        {!home && <span className="progress">{done.size} of {lessons.length} lessons done</span>}
+        <ThemeToggle />
       </header>
 
+      {home ? <Home done={done} resume={resume} onOpen={openLesson} /> : (
       <div className="shell">
       <div className={menuOpen ? "scrim open" : "scrim"} onClick={() => setMenuOpen(false)} aria-hidden="true" />
       <nav id="course-nav" className={menuOpen ? "sidebar open" : "sidebar"} aria-label="Course outline">
@@ -213,13 +322,14 @@ export default function Page() {
             </section>
           );
         })}
+        <p className="credit">Created by Shasank Kumar Sharma</p>
       </nav>
       <Resizer label="Resize course outline" side="prev" value={widths.nav} onChange={resize("nav")} />
 
       <main className="stage">
+        <h1 className="lesson-title">{lesson.title}</h1>
         <section className="figure-panel" aria-label="Memory diagram">
-          <h1 className="lesson-title">{lesson.title}</h1>
-          <div className="figure-wrap">
+          <div className="figure-wrap" ref={figRef}>
             <Figure key={lesson.id} scene={scene} label={`${step.title}. ${step.key || ""}`} />
           </div>
           <ul className="legend">
@@ -229,7 +339,7 @@ export default function Page() {
         <Resizer label="Resize code panel" side="next" value={widths.side} onChange={resize("side")} />
 
         <aside className="side">
-          <div className="code" aria-label={file.name}>
+          <div className="code source" aria-label={file.name}>
             <div className="code-head"><span>{file.name}</span></div>
             <pre translate="no">
               {lines.map((ln, i) => (
@@ -259,18 +369,26 @@ export default function Page() {
             <ol className="dots">
               {lesson.steps.map((s, i) => (
                 <li key={i}>
-                  <button className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.short}`} title={s.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} />
+                  <button key={speed} className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.short}`} title={s.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
                 </li>
               ))}
             </ol>
             <div className="buttons">
               <button className="btn" onClick={() => go(-1)} disabled={li === 0 && si === 0}>Back</button>
+              <button className="btn play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? "Pause autoplay" : last ? "Replay lesson" : "Autoplay lesson"} title="Autoplay this lesson (Space)">
+                {playing
+                  ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                  : <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" strokeLinejoin="round" /></svg>}
+                <span>{playing ? "Pause" : last ? "Replay" : "Play"}</span>
+              </button>
+              <button className="btn speed" onClick={cycleSpeed} aria-label={`Playback speed ${speed}x, change speed`} title="Playback speed">{speed}x</button>
               <button className="btn primary" onClick={() => go(1)} disabled={last && li === lessons.length - 1}>{nextLabel}</button>
             </div>
           </nav>
         </aside>
       </main>
       </div>
+      )}
     </div>
   );
 }
