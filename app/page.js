@@ -65,6 +65,7 @@ function Resizer({ label, side, value, onChange }) {
   return <div className="resizer" role="separator" aria-orientation="vertical" aria-label={label} aria-valuenow={Math.round(value)} tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onKeyDown} />;
 }
 
+const SPEEDS = [1, 1.5, 2];
 const WIDTHS = { nav: 256, side: 380 };
 const LIMITS = { nav: [180, 480], side: [300, 900] };
 
@@ -104,7 +105,7 @@ export default function Page() {
   }, [menuOpen]);
   const open = (i) => { setPos([i, 0]); setMenuOpen(false); };
   // a new lesson starts at the top of the page (phones scroll the whole page, desktop scrolls .stage)
-  useEffect(() => { scrollTo({ top: 0 }); document.querySelector(".stage")?.scrollTo({ top: 0 }); }, [li]);
+  useEffect(() => { scrollTo({ top: 0 }); document.querySelector(".side")?.scrollTo({ top: 0 }); }, [li]);
   const [openTracks, setOpenTracks] = useState(() => new Set([0]));
   // the track holding the current lesson is always expanded
   useEffect(() => { setOpenTracks((o) => (o.has(trackOf(li)) ? o : new Set(o).add(trackOf(li)))); }, [li]);
@@ -146,15 +147,40 @@ export default function Page() {
     });
   }, []);
 
+  // autoplay: on by default, steps through the current lesson (long enough to read each step) and stops on its last step
+  const [playing, setPlaying] = useState(false);
+  const words = `${step.body} ${step.key || ""}`.split(/\s+/).length;
+  const [speed, setSpeed] = useState(1);
+  useEffect(() => { try { const v = +localStorage.getItem("jcf-speed"); if (SPEEDS.includes(v)) setSpeed(v); } catch {} }, []);
+  const cycleSpeed = () => setSpeed((v) => {
+    const next = SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length];
+    try { localStorage.setItem("jcf-speed", String(next)); } catch {}
+    return next;
+  });
+  const delay = Math.min(15000, Math.max(3500, 1200 + words * 300)) / speed;
+  useEffect(() => {
+    if (!playing) return;
+    if (last) { setPlaying(false); return; }
+    const t = setTimeout(() => setPos(([l, s]) => [l, Math.min(s + 1, lessons[l].steps.length - 1)]), delay);
+    return () => clearTimeout(t);
+  }, [playing, last, delay, li, si]);
+  useEffect(() => setPlaying(true), [li]); // every topic starts playing on its own; the user can pause / resume
+  const togglePlay = useCallback(() => {
+    if (playing) return setPlaying(false);
+    if (last) setPos(([l]) => [l, 0]); // replay a finished lesson from the start
+    setPlaying(true);
+  }, [playing, last]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
+      if (e.key === " " && !e.target.closest?.("button, a")) { e.preventDefault(); togglePlay(); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, togglePlay]);
 
   const file = lesson.files[step.file || "source"];
   const lines = file.code.split("\n");
@@ -259,12 +285,19 @@ export default function Page() {
             <ol className="dots">
               {lesson.steps.map((s, i) => (
                 <li key={i}>
-                  <button className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.short}`} title={s.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} />
+                  <button key={speed} className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.short}`} title={s.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
                 </li>
               ))}
             </ol>
             <div className="buttons">
               <button className="btn" onClick={() => go(-1)} disabled={li === 0 && si === 0}>Back</button>
+              <button className="btn play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? "Pause autoplay" : last ? "Replay lesson" : "Autoplay lesson"} title="Autoplay this lesson (Space)">
+                {playing
+                  ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                  : <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" strokeLinejoin="round" /></svg>}
+                <span>{playing ? "Pause" : last ? "Replay" : "Play"}</span>
+              </button>
+              <button className="btn speed" onClick={cycleSpeed} aria-label={`Playback speed ${speed}x, change speed`} title="Playback speed">{speed}x</button>
               <button className="btn primary" onClick={() => go(1)} disabled={last && li === lessons.length - 1}>{nextLabel}</button>
             </div>
           </nav>
