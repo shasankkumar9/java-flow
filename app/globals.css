@@ -445,3 +445,15 @@ code, .mono { font-family: var(--font-mono); }
   background: linear-gradient(135deg, var(--stack), var(--heap)); color: var(--on-accent);
   font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
 }
+
+/* ---------- section links in the header (Java course ⇄ interview prep) ---------- */
+
+.top-links { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.is-home .top-links { margin-left: auto; }
+.top-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none;
+  color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+@media (hover: hover) { .top-link:hover { background: var(--surface-2); color: var(--text); } }
+@media (max-width: 640px) { .top-links { margin-left: auto; } .top > .icon-btn:last-child { margin-left: 0; } }

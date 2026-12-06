@@ -247,6 +247,18 @@ function generationsScene(st, portrait) {
    in which case it is squeezed horizontally instead (used where left/right matters, like flexbox). */
 
 const ARRAY_H = 122; // title row + slot row + index row + size label
+// rough text widths (px per character) so boxes can grow to fit, or squeeze text when they can't
+const TW = { title: 7.8, titleMono: 8.2, sub: 6.4, note: 6.3, name: 8.1, value: 8.5 };
+const rowNx = (rows) => { const k = Math.max(...rows.map((x) => (x.k || "").length)); return k ? Math.max(82, 26 + k * 7.3) : 14; };
+const needW = (n) => {
+  if (n.kind === "array" || n.label || n.in || n.under) return 0;
+  const head = 28 + (n.title || "").length * (n.mono ? TW.titleMono : TW.title) + (n.sub ? 14 + n.sub.length * TW.sub : 0);
+  const note = n.note ? 28 + n.note.length * TW.note : 0;
+  const rows = (n.rows || []).reduce((m, r) => Math.max(m, rowNx(n.rows) + (r.n || "").length * TW.name + (r.v != null && !r.ref ? 16 + String(r.v).length * TW.value : 0) + 24), 0);
+  return Math.ceil(Math.max(head, note, rows));
+};
+// text too wide for its box shrinks uniformly (never below 70%), so letters keep their proportions
+const shrink = (text, per, max) => (text == null ? 1 : Math.max(0.7, Math.min(1, max / Math.max(1, String(text).length * per))));
 const nodeH = (n) => (n.kind === "array" ? ARRAY_H : n.label ? n.h || 44 : HEAD + (n.note ? 22 : 0) + (n.rows?.length || 0) * ROW + (n.rows?.length ? 6 : n.note ? 8 : 2));
 
 function diagramScene(st, portrait) {
@@ -292,6 +304,7 @@ function diagramScene(st, portrait) {
   const byId = {};
   const nodes = st.nodes.map((n) => {
     const base = { w: 160, color: "neutral", ...n, ...(n.kind === "array" ? { w: n.cap * CW(n.cap) + 18, cw: CW(n.cap) } : {}) };
+    if (!n.kind) base.w = Math.max(base.w, needW(base)); // grow to fit the text (phones clamp it, and Node then squeezes)
     const h = nodeH(base);
     const pos = place(base, ...(n.at || [0, 0]), h);
     // keep boxes inside the frame whatever the grid coordinates say
@@ -369,9 +382,9 @@ function Node({ n, fresh }) {
         <text className={`node-label ${n.mono ? "mono" : ""}`} x={n.w / 2} y={n.h / 2} textAnchor="middle" dominantBaseline="central">{n.label}</text>
       ) : (
         <>
-          <text className={`node-title ${n.mono ? "mono" : ""}`} x="14" y="22">{n.title}</text>
+          <text className={`node-title ${n.mono ? "mono" : ""}`} transform={`translate(14 22) scale(${shrink(n.title, n.mono ? TW.titleMono : TW.title, n.w - 28 - (n.sub ? 14 + n.sub.length * TW.sub : 0))})`}>{n.title}</text>
           {n.sub && <text className="node-sub" x={n.w - 14} y="22" textAnchor="end">{n.sub}</text>}
-          {n.note && <text className="node-note" x="14" y="42">{n.note}</text>}
+          {n.note && <text className="node-note" transform={`translate(14 42) scale(${shrink(n.note, TW.note, n.w - 28)})`}>{n.note}</text>}
         </>
       )}
       {n.kind === "array" && (
@@ -394,19 +407,21 @@ function Node({ n, fresh }) {
       {n.rows?.map((r, i, rows) => {
         const y = (n.note ? HEAD + 22 : HEAD) + i * ROW;
         // long type names (ArithmeticException) push the name column right
-        const kMax = Math.max(...rows.map((x) => (x.k || "").length));
-        const nx = kMax ? Math.max(82, 26 + kMax * 7.3) : 14;
+        const nx = rowNx(rows);
+        const vW = r.v != null && !r.ref ? 16 + String(r.v).length * TW.value : 0;
+        // a row wider than its box is compressed as one unit (key, name and value keep their order) instead of spilling out
+        const f = Math.max(0.7, Math.min(1, (n.w - 8) / (nx + String(r.n || "").length * TW.name + vW + 22)));
+        const W = n.w / f;
         return (
           <g key={i} transform={`translate(0 ${y})`} className={`row${r.hot ? " hot" : ""}${r.dim ? " dim" : ""}`}>
             {r.hot && <rect className="row-hot" x="4" y="1" width={n.w - 8} height={ROW - 2} rx="6" />}
             <line className="row-rule" x1="10" x2={n.w - 10} y1="0" y2="0" />
-            <text className="row-type mono" x="14" y={ROW / 2} dominantBaseline="central">{r.k}</text>
-            <text className="row-name mono" x={nx} y={ROW / 2} dominantBaseline="central">{r.n}</text>
-            {r.ref ? (
-              <circle className="row-port" cx={(r.portLeft ?? n.portLeft) ? 0 : n.w} cy={ROW / 2} r="5" />
-            ) : (
-              r.v != null && <text className="row-value mono" x={n.w - 22} y={ROW / 2} textAnchor="end" dominantBaseline="central">{r.v}</text>
-            )}
+            <g transform={f < 1 ? `translate(0 ${ROW / 2}) scale(${f}) translate(0 ${-ROW / 2})` : undefined}>
+              <text className="row-type mono" x="14" y={ROW / 2} dominantBaseline="central">{r.k}</text>
+              <text className="row-name mono" x={nx} y={ROW / 2} dominantBaseline="central">{r.n}</text>
+              {!r.ref && r.v != null && <text className="row-value mono" x={W - 22} y={ROW / 2} textAnchor="end" dominantBaseline="central">{r.v}</text>}
+            </g>
+            {r.ref && <circle className="row-port" cx={(r.portLeft ?? n.portLeft) ? 0 : n.w} cy={ROW / 2} r="5" />}
           </g>
         );
       })}

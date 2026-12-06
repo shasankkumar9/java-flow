@@ -78,8 +78,8 @@ export const webHtml = {
 
 /* ---------- Selectors & specificity ---------- */
 
-const rule = (id, at, sel, score, color, lit, ghost) => B(id, at, sel, `color: ${color}`, lit ? "engine" : "neutral", { lit, ghost, w: 170, rows: [R("specificity", score)] });
-const elt = (colorName) => B("el", [0, 1], '<p class="note" id="intro">', `text is ${colorName}`, "heap", { lit: true, w: 220 });
+const rule = (id, at, sel, score, color, lit, ghost) => B(id, at, sel, `color: ${color}`, lit ? "engine" : "neutral", { lit, ghost, w: 170, rows: [R("score", score)] });
+const elt = (colorName) => B("el", [0, 1], "p.note#intro", `text is ${colorName}`, "heap", { lit: true, w: 220 });
 
 export const webCss = {
   id: "web-css",
