@@ -1,17 +1,17 @@
 # Graph Report - java-flow  (2026-12-07)
 
 ## Corpus Check
-- 49 files · ~109,744 words
+- 53 files · ~119,267 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .css 2, (none) 1, .ico 1)
 
 ## Summary
-- 605 nodes · 1072 edges · 32 communities (23 shown, 9 thin omitted)
+- 612 nodes · 1080 edges · 32 communities (23 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3c7cec25`
+- Built from commit: `855b41ec`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,14 +63,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `tokens()` --calls--> `splitRich()`  [EXTRACTED]
   scripts/verify-text.mjs → app/text.js
-- `us()` --calls--> `D()`  [EXTRACTED]
-  app/tracks/hld.js → app/tracks/make.js
-- `chain()` --calls--> `D()`  [EXTRACTED]
-  app/tracks/patterns.js → app/tracks/make.js
-- `st()` --calls--> `D()`  [EXTRACTED]
-  app/tracks/patterns.js → app/tracks/make.js
 - `Player()` --calls--> `Figure()`  [EXTRACTED]
   app/Player.js → app/figures.js
+- `Player()` --calls--> `buildLesson()`  [EXTRACTED]
+  app/Player.js → app/scene.js
+- `n()` --calls--> `B()`  [EXTRACTED]
+  app/tracks/hld.js → app/tracks/make.js
+- `us()` --calls--> `D()`  [EXTRACTED]
+  app/tracks/hld.js → app/tracks/make.js
 
 ## Import Cycles
 - None detected.
@@ -82,8 +82,8 @@ Cohesion: 0.05
 Nodes (32): accMain(), animalClass, anonC, baseC, casting, castVars, circle, consoleInput (+24 more)
 
 ### Community 1 - "lessons.js"
-Cohesion: 0.04
-Nodes (25): ada, age, classes, conditions, ctor, exceptions, gc, hi (+17 more)
+Cohesion: 0.05
+Nodes (22): ada, age, classes, conditions, ctor, exceptions, gc, hi (+14 more)
 
 ### Community 2 - "visual.js"
 Cohesion: 0.07
@@ -102,8 +102,8 @@ Cohesion: 0.13
 Nodes (29): Figure(), Node(), anchors(), bez(), box(), buildLesson(), diagramScene(), frameH() (+21 more)
 
 ### Community 6 - "patterns.js"
-Cohesion: 0.11
-Nodes (30): bus(), caller(), card(), chain(), checkout(), client(), email(), factory() (+22 more)
+Cohesion: 0.13
+Nodes (28): bus(), caller(), card(), checkout(), client(), email(), factory(), fields() (+20 more)
 
 ### Community 7 - "package.json"
 Cohesion: 0.09
@@ -118,8 +118,8 @@ Cohesion: 0.12
 Nodes (12): A4(), A6(), arr(), arrayList, BRANCH, collections, frame, kindOf (+4 more)
 
 ### Community 10 - "javaMore.js"
-Cohesion: 0.11
-Nodes (39): dead(), deadlock, er(), erasure, hashSet, holds1, holds2, leak() (+31 more)
+Cohesion: 0.09
+Nodes (45): us(), dead(), deadlock, er(), erasure, executor, hashSet, holds1 (+37 more)
 
 ### Community 11 - "Player.js"
 Cohesion: 0.10
@@ -130,8 +130,8 @@ Cohesion: 0.13
 Nodes (27): all(), app(), call(), cb(), comp(), consumer(), db(), fb() (+19 more)
 
 ### Community 13 - "hld.js"
-Cohesion: 0.14
-Nodes (23): api(), app(), cache(), cl(), data(), gen(), hldCache, hldData (+15 more)
+Cohesion: 0.15
+Nodes (22): api(), app(), cache(), cl(), data(), gen(), hldCache, hldData (+14 more)
 
 ### Community 14 - "figs.js"
 Cohesion: 0.33
@@ -142,24 +142,24 @@ Cohesion: 0.15
 Nodes (15): B(), bean(), cycle(), ent(), entity(), jdbc(), jwt(), life() (+7 more)
 
 ### Community 16 - "schema.js"
-Cohesion: 0.22
-Nodes (7): q, q, R, DOCS, LVL, SOURCES, TRACKS
+Cohesion: 0.20
+Nodes (8): q, q, R, DOCS, LEVELS, LVL, SOURCES, TRACKS
 
 ### Community 17 - "T"
 Cohesion: 0.20
 Nodes (5): q, q, R, q, T()
 
 ### Community 18 - "index.js"
-Cohesion: 0.22
-Nodes (6): all, ITEMS, order(), seen, LEVELS, failures
+Cohesion: 0.15
+Nodes (7): all, explain(), ITEMS, more, order(), seen, failures
 
 ### Community 19 - "ng.js"
 Cohesion: 0.33
 Nodes (4): ./about.component, ./admin/admin.routes, N, q
 
 ### Community 20 - "Interview section: content audit"
-Cohesion: 0.25
-Nodes (7): Corrections to the PDF, Duplicates and variants, Interview section: content audit, Known gaps and uncertain items, Sources, and what that label means, Verification: what was actually run, What is in the bank
+Cohesion: 0.22
+Nodes (8): Answers, explanations and follow-ups, Corrections to the PDF, Duplicates and variants, Interview section: content audit, Known gaps and uncertain items, Sources, and what that label means, Verification: what was actually run, What is in the bank
 
 ### Community 22 - "rmach.js"
 Cohesion: 0.50
@@ -171,7 +171,7 @@ Nodes (5): all, bad, kinds, bad, lessons
 
 ## Knowledge Gaps
 - **3 isolated node(s):** `./admin/admin.routes`, `./about.component`, `react-dom`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 221 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 227 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -186,7 +186,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Player()` connect `Player.js` to `scene.js`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `lessons.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
 - **Should `visual.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07301587301587302 - nodes in this community are weakly interconnected._
 - **Should `spring.js` be split into smaller, more focused modules?**

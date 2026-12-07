@@ -535,6 +535,18 @@
       "source_location": "L787"
     },
     {
+      "id": "app_tracks_hld_us",
+      "label": "us()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "us()",
+      "source_file": "app/tracks/hld.js",
+      "source_location": "L33"
+    },
+    {
       "id": "app_tracks_javamore_dead",
       "label": "dead()",
       "_callable": true,
@@ -893,6 +905,30 @@
       "norm_label": "s()",
       "source_file": "app/tracks/make.js",
       "source_location": "L7"
+    },
+    {
+      "id": "app_tracks_patterns_chain",
+      "label": "chain()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "chain()",
+      "source_file": "app/tracks/patterns.js",
+      "source_location": "L116"
+    },
+    {
+      "id": "app_tracks_patterns_st",
+      "label": "st()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "st()",
+      "source_file": "app/tracks/patterns.js",
+      "source_location": "L12"
     },
     {
       "id": "app_frontend_build_haystack",
@@ -1579,18 +1615,6 @@
       "source_location": "L53"
     },
     {
-      "id": "app_tracks_hld_us",
-      "label": "us()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "hld.js",
-      "file_type": "code",
-      "norm_label": "us()",
-      "source_file": "app/tracks/hld.js",
-      "source_location": "L33"
-    },
-    {
       "id": "app_tracks_hld_users",
       "label": "users()",
       "_callable": true,
@@ -1891,6 +1915,18 @@
       "source_location": "L51"
     },
     {
+      "id": "app_frontend_data_index_explain",
+      "label": "explain()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "explain()",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L24"
+    },
+    {
       "id": "app_frontend_data_index_order",
       "label": "order()",
       "_callable": true,
@@ -1900,7 +1936,7 @@
       "file_type": "code",
       "norm_label": "order()",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L18"
+      "source_location": "L25"
     },
     {
       "id": "scripts_verify_interview_sleep",
@@ -3223,18 +3259,6 @@
       "source_location": "L10"
     },
     {
-      "id": "app_tracks_patterns_chain",
-      "label": "chain()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "patterns.js",
-      "file_type": "code",
-      "norm_label": "chain()",
-      "source_file": "app/tracks/patterns.js",
-      "source_location": "L116"
-    },
-    {
       "id": "app_tracks_patterns_checkout",
       "label": "checkout()",
       "_callable": true,
@@ -3425,18 +3449,6 @@
       "norm_label": "sms()",
       "source_file": "app/tracks/patterns.js",
       "source_location": "L38"
-    },
-    {
-      "id": "app_tracks_patterns_st",
-      "label": "st()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "patterns.js",
-      "file_type": "code",
-      "norm_label": "st()",
-      "source_file": "app/tracks/patterns.js",
-      "source_location": "L12"
     },
     {
       "id": "app_tracks_patterns_sub",
@@ -4304,39 +4316,6 @@
       "source_location": "L640"
     },
     {
-      "id": "app_tracks_javamore_executor",
-      "label": "executor",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "lessons.js",
-      "file_type": "code",
-      "norm_label": "executor",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L63"
-    },
-    {
-      "id": "app_tracks_javamore_optional",
-      "label": "optional",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "lessons.js",
-      "file_type": "code",
-      "norm_label": "optional",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L161"
-    },
-    {
-      "id": "app_tracks_javamore_records",
-      "label": "records",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "lessons.js",
-      "file_type": "code",
-      "norm_label": "records",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L142"
-    },
-    {
       "id": "app_tracks_javamore",
       "label": "javaMore.js",
       "_origin": "ast",
@@ -4368,6 +4347,17 @@
       "norm_label": "erasure",
       "source_file": "app/tracks/javaMore.js",
       "source_location": "L36"
+    },
+    {
+      "id": "app_tracks_javamore_executor",
+      "label": "executor",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "executor",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L63"
     },
     {
       "id": "app_tracks_javamore_hashset",
@@ -4412,6 +4402,28 @@
       "norm_label": "memoryleaks",
       "source_file": "app/tracks/javaMore.js",
       "source_location": "L115"
+    },
+    {
+      "id": "app_tracks_javamore_optional",
+      "label": "optional",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "optional",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L161"
+    },
+    {
+      "id": "app_tracks_javamore_records",
+      "label": "records",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "javaMore.js",
+      "file_type": "code",
+      "norm_label": "records",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L142"
     },
     {
       "id": "app_tracks_javamore_sealedtypes",
@@ -5019,6 +5031,17 @@
       "source_location": "L37"
     },
     {
+      "id": "app_frontend_schema_levels",
+      "label": "LEVELS",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "levels",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L10"
+    },
+    {
       "id": "app_frontend_schema_lvl",
       "label": "LVL",
       "_origin": "ast",
@@ -5148,7 +5171,7 @@
       "file_type": "code",
       "norm_label": "all",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L17"
+      "source_location": "L21"
     },
     {
       "id": "app_frontend_data_index_items",
@@ -5159,7 +5182,18 @@
       "file_type": "code",
       "norm_label": "items",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L20"
+      "source_location": "L27"
+    },
+    {
+      "id": "app_frontend_data_index_more",
+      "label": "more",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "more",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L22"
     },
     {
       "id": "app_frontend_data_index_seen",
@@ -5170,18 +5204,51 @@
       "file_type": "code",
       "norm_label": "seen",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L22"
+      "source_location": "L29"
     },
     {
-      "id": "app_frontend_schema_levels",
-      "label": "LEVELS",
+      "id": "app_frontend_data_more_app",
+      "label": "more-app.js",
       "_origin": "ast",
       "community": 18,
       "community_name": "index.js",
       "file_type": "code",
-      "norm_label": "levels",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L10"
+      "norm_label": "more-app.js",
+      "source_file": "app/frontend/data/more-app.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_more_code",
+      "label": "more-code.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "more-code.js",
+      "source_file": "app/frontend/data/more-code.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_more_js",
+      "label": "more-js.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "more-js.js",
+      "source_file": "app/frontend/data/more-js.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_more_react",
+      "label": "more-react.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "more-react.js",
+      "source_file": "app/frontend/data/more-react.js",
+      "source_location": "L1"
     },
     {
       "id": "scripts_verify_interview",
@@ -5361,6 +5428,18 @@
       "source_location": "L1"
     },
     {
+      "id": "docs_interview_content_audit_answers_explanations_and_follow_ups",
+      "label": "Answers, explanations and follow-ups",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Interview section: content audit",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "answers, explanations and follow-ups",
+      "source_file": "docs/interview-content-audit.md",
+      "source_location": "L36"
+    },
+    {
       "id": "docs_interview_content_audit_corrections_to_the_pdf",
       "label": "Corrections to the PDF",
       "_origin": "ast",
@@ -5370,7 +5449,7 @@
       "node_kind": "heading",
       "norm_label": "corrections to the pdf",
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L36"
+      "source_location": "L40"
     },
     {
       "id": "docs_interview_content_audit_duplicates_and_variants",
@@ -5382,7 +5461,7 @@
       "node_kind": "heading",
       "norm_label": "duplicates and variants",
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L49"
+      "source_location": "L53"
     },
     {
       "id": "docs_interview_content_audit_interview_section_content_audit",
@@ -5406,7 +5485,7 @@
       "node_kind": "heading",
       "norm_label": "known gaps and uncertain items",
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L62"
+      "source_location": "L66"
     },
     {
       "id": "docs_interview_content_audit_sources_and_what_that_label_means",
@@ -5430,7 +5509,7 @@
       "node_kind": "heading",
       "norm_label": "verification: what was actually run",
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L53"
+      "source_location": "L57"
     },
     {
       "id": "docs_interview_content_audit_what_is_in_the_bank",
@@ -7036,6 +7115,18 @@
     },
     {
       "source": "app_frontend_data_index_items",
+      "target": "app_frontend_data_index_explain",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index_items",
       "target": "app_frontend_data_index_order",
       "relation": "calls",
       "_origin": "ast",
@@ -7043,7 +7134,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L20",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -12544,6 +12635,54 @@
     },
     {
       "source": "app_frontend_data_index",
+      "target": "app_frontend_data_more_js",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_more_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_more_code",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_more_app",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
       "target": "app_frontend_data_js",
       "relation": "imports_from",
       "_origin": "ast",
@@ -13432,7 +13571,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L17",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_index_more",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_index_explain",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -13443,7 +13604,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L18",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -13454,7 +13615,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L20",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -13465,7 +13626,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L22",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -18838,7 +18999,7 @@
     },
     {
       "source": "docs_interview_content_audit_interview_section_content_audit",
-      "target": "docs_interview_content_audit_corrections_to_the_pdf",
+      "target": "docs_interview_content_audit_answers_explanations_and_follow_ups",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18849,13 +19010,13 @@
     },
     {
       "source": "docs_interview_content_audit_interview_section_content_audit",
-      "target": "docs_interview_content_audit_duplicates_and_variants",
+      "target": "docs_interview_content_audit_corrections_to_the_pdf",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L49",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -18871,7 +19032,7 @@
     },
     {
       "source": "docs_interview_content_audit_interview_section_content_audit",
-      "target": "docs_interview_content_audit_verification_what_was_actually_run",
+      "target": "docs_interview_content_audit_duplicates_and_variants",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18882,13 +19043,24 @@
     },
     {
       "source": "docs_interview_content_audit_interview_section_content_audit",
+      "target": "docs_interview_content_audit_verification_what_was_actually_run",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/interview-content-audit.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_interview_content_audit_interview_section_content_audit",
       "target": "docs_interview_content_audit_known_gaps_and_uncertain_items",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/interview-content-audit.md",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -19285,5 +19457,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3c7cec254cdf95dc9348ed24ac0fd6e5c8216ce7"
+  "built_at_commit": "855b41ec5db5177bfeb90c2531d90460ff4018d9"
 }

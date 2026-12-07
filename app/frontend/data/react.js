@@ -135,4 +135,18 @@ export default [
   q("t", "concept", "setstate-callback", "How do you run code after state has updated (class setState callback vs hooks)?",
     "Class: `this.setState(update, callback)` runs `callback` after the update is applied and committed. Function components: there is no callback; use `useEffect(() => {…}, [state])` to react to the new value, or compute from the new value you already have (`const next = …; setX(next); doSomething(next)`).",
     { ...P("React 7 + Scenario 28"), trap: "Reading state right after `setState` returns the **old** value (it's a snapshot), so don't write `setCount(count + 1); console.log(count)` and expect the new number.", tags: ["state", "effects"] }),
+
+  q("m", "code", "prop-types", "How do you type-check props with the prop-types package, and is it still used?",
+    "Assign a `propTypes` object to the component, using validators such as `PropTypes.string.isRequired`; a wrong prop logs a **console warning in development** only. **React 19 ignores `propTypes`**, so new code uses TypeScript.",
+    { ...P("Scenario 35"), env: "browser", check: "skip", lang: "jsx", code: `import PropTypes from "prop-types";
+
+function User({ name, age }) {
+  return <p>{name} ({age})</p>;
+}
+
+// checked up to React 18; ignored by React 19
+User.propTypes = {
+  name: PropTypes.string.isRequired,
+  age: PropTypes.number,
+};`, why: "It checks values while the app runs, after the mistake is already made. A static type system reports the same mistake before the code runs.", trap: "A failed check does not throw or stop rendering; it only warns.", fu: ["How do you give a prop a default value in a function component?", "When do you still need runtime validation with TypeScript?"], ver: "Removed in React 19." }),
 ];

@@ -13,4 +13,7 @@ for (const it of ITEMS) for (const text of [it.short, it.why, it.trap].filter(Bo
   assert.equal(ps.join(" ").replace(/\s+/g, " "), text.replace(/\s+/g, " "), it.id);
   for (const p of ps) assert.equal((p.split("`").length - 1) % 2, 0, `${it.id}: ${p}`);
 }
+// every question shows an answer, an explanation and follow-ups
+for (const it of ITEMS) assert.ok(it.short && it.why && it.fu?.length, `${it.id} is missing ${["short", "why", "fu"].filter((k) => !it[k]?.length)}`);
+for (const it of ITEMS) for (const t of it.fu) assert.equal((t.split("`").length - 1) % 2, 0, `${it.id}: ${t}`);
 console.log(`ok: ${ITEMS.length} questions`);

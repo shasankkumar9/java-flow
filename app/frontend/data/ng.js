@@ -23,9 +23,14 @@ export default [
     "Use structural directives: **`*ngIf`** (with `else` template) or the newer built-in **`@if`/`@else`** block; `[hidden]` or `[class.x]` only toggle visibility via CSS and keep the DOM node. Use `ngSwitch`/`@switch` for several cases.",
     { ...P("Angular 6"), ...N, ver: MODERN, docs: [DOCS.ngTemplates], code: `<!-- legacy -->\n<p *ngIf="loggedIn; else guest">Welcome back</p>\n<ng-template #guest><p>Please sign in</p></ng-template>\n\n<!-- v17+ -->\n@if (loggedIn) { <p>Welcome back</p> } @else { <p>Please sign in</p> }`, trap: "`*ngIf` **removes** the element from the DOM (and destroys its component); `[hidden]` keeps it.", tags: ["directives", "templates"], prio: 1 }),
 
-  q("e", "code", "mirror-textbox", "How do you display what the user types (or selects) in another textbox?",
+  q("e", "code", "mirror-textbox", "How do you display what the user types or selects (textbox, dropdown, radio) in another textbox?",
     "Bind both controls to the **same property**. Two-way binding `[(ngModel)]` keeps the property updated as the user types, and the second input (or interpolation) reads it. Equivalent without ngModel: `[value]=\"x\"` + `(input)=\"x = $any($event.target).value\"`.",
-    { ...P("Angular 5 + 13"), ...N, code: `<input [(ngModel)]="text" />\n<input [value]="text" readonly />\n<p>{{ text }}</p>\n\n<select [(ngModel)]="city">…</select>\n<input [value]="city" readonly />`, trap: "`[(ngModel)]` is sugar for `[ngModel]` + `(ngModelChange)`.", tags: ["binding"] }),
+    { ...P("Angular 5 + 13 + 16"), ...N, code: `<input [(ngModel)]="text" />\n<input [value]="text" readonly />\n<p>{{ text }}</p>\n\n<select [(ngModel)]="city">…</select>\n<input [value]="city" readonly />
+
+<!-- radio buttons: same name, same property -->
+<label><input type="radio" name="plan" value="Free" [(ngModel)]="plan" /> Free</label>
+<label><input type="radio" name="plan" value="Pro" [(ngModel)]="plan" /> Pro</label>
+<input [value]="plan" readonly />`, trap: "`[(ngModel)]` is sugar for `[ngModel]` + `(ngModelChange)`.", tags: ["binding"] }),
 
   /* ---------------- Level 2 ---------------- */
   q("m", "code", "lazy-loading", "How do you create a lazy-loaded route or component in Angular?",

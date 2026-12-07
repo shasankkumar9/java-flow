@@ -4,7 +4,7 @@ Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers belo
 
 ## What is in the bank
 
-**366 questions** in 14 topics, ordered Basics → Core → Advanced → Tricky inside each topic.
+**367 questions** in 14 topics, ordered Basics → Core → Advanced → Tricky inside each topic.
 
 | Topic | Questions | | Level | Questions |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers belo
 | Async & the event loop | 25 | | Advanced | 85 |
 | Polyfills & utilities | 18 | | Tricky | 30 |
 | Coding problems | 33 | | | |
-| React fundamentals | 32 | | **Type** | |
+| React fundamentals | 33 | | **Type** | |
 | Hooks & effects | 26 | | Concept | 163 |
 | React rendering & performance | 15 | | Code | 117 |
 | React machine coding | 19 | | Output | 62 |
@@ -27,11 +27,15 @@ Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers belo
 
 | Label | Count | Meaning |
 |---|---|---|
-| `pdf` | 183 | Based on a question in the supplied PDF ("232 Interview questions & Answers", 297 pages, text extracted with `pdftotext`). Each carries the PDF's section and number in `ref`. |
+| `pdf` | 184 | Based on a question in the supplied PDF ("232 Interview questions & Answers", 297 pages, text extracted with `pdftotext`). Each carries the PDF's section and number in `ref`. |
 | `bank` | 138 | A topic named in your brief ("existing question bank": fundamentals, hooks, Redux/RTK, API handling, and so on). **Questions and answers were written by me from general knowledge. I did not have the text of your original bank.** |
 | `research` | 45 | Added by me as commonly asked and missing from the PDF. **No web pages were fetched or cited**, so there are no source URLs or access dates for these. |
 
 18 questions carry a `docs` link (React docs, Redux Toolkit `createAsyncThunk`, Angular templates/error handling). Those claims were checked against the official documentation through Context7 while writing. 15 questions carry a `ver` note for version-sensitive facts (for example React 19, Router v6, Angular standalone and `@if`, INP replacing FID).
+
+## Answers, explanations and follow-ups
+
+Every question has an answer, a "Why" explanation and follow-up questions (`node scripts/verify-text.mjs` fails otherwise). Explanations and follow-ups added on 2026-12-07 live in `app/frontend/data/more-*.js`, keyed by question id; they were written from general knowledge and not separately checked against documentation. Follow-ups are prompts to practise with and have no written answers.
 
 ## Corrections to the PDF
 
@@ -61,7 +65,7 @@ The UI says nothing stronger than that: it does not claim that React/Angular sni
 
 ## Known gaps and uncertain items
 
-1. **No 1:1 mapping from the PDF's 232 numbered questions to the bank.** 183 questions reference the PDF; the difference is partly merged duplicates (above) and partly questions I did not carry over. I did not produce a question-by-question coverage table, so I cannot give an exact "omitted" count.
-2. **Angular:** the PDF's contents page lists 20 scenario questions; the extracted text numbers 1–15 and 17–19 (no 16, no 20). 17 are in the bank. Angular is included only because it is in the PDF; modern syntax (standalone, `@if`/`@for`, `input()`/`output()`) is shown beside the PDF's NgModule style.
-3. **Hand-built diagrams:** 12 questions (11 diagrams; the request-race one serves both the async and API versions) have a custom step-by-step diagram: closure, `var` loop, prototype chain, two event-loop orderings, state snapshot, functional update, stale interval, Redux flow, `createAsyncThunk`, request race. The other 354 are a single page: answer, code, why, common mistake and follow-ups.
+1. **PDF coverage** was checked by comparing its numbered headings and topics with the bank; the two topics that were absent (React scenario 35, PropTypes; Angular 16, radio buttons) are now in. Duplicates are merged, so the count is not 1:1. Some `ref` numbers, mostly in `web.js`, do not match the PDF's numbering (the page does not show `ref`).
+2. **Angular:** included only because it is in the PDF (scenarios 1–19); modern syntax (standalone, `@if`/`@for`, `input()`/`output()`) is shown beside the PDF's NgModule style.
+3. **Hand-built diagrams:** 12 questions (11 diagrams; the request-race one serves both the async and API versions) have a custom step-by-step diagram: closure, `var` loop, prototype chain, two event-loop orderings, state snapshot, functional update, stale interval, Redux flow, `createAsyncThunk`, request race. The other 355 are a single page: answer, code, why, common mistake where there is one, and follow-ups.
 4. **Interview-style details I could not verify offline:** real-world frequency (the `prio` field) is my judgement, not survey data. The page does not show it.
