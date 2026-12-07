@@ -15,5 +15,6 @@ for (const it of ITEMS) for (const text of [it.short, it.why, it.trap].filter(Bo
 }
 // every question shows an answer, an explanation and follow-ups
 for (const it of ITEMS) assert.ok(it.short && it.why && it.fu?.length, `${it.id} is missing ${["short", "why", "fu"].filter((k) => !it[k]?.length)}`);
-for (const it of ITEMS) for (const t of it.fu) assert.equal((t.split("`").length - 1) % 2, 0, `${it.id}: ${t}`);
+for (const it of ITEMS) assert.equal(it.fa?.length, it.fu.length, `${it.id}: ${it.fu.length} follow-ups, ${it.fa?.length ?? 0} answers`);
+for (const it of ITEMS) for (const t of [...it.fu, ...it.fa]) assert.equal((t.split("`").length - 1) % 2, 0, `${it.id}: ${t}`);
 console.log(`ok: ${ITEMS.length} questions`);

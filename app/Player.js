@@ -283,7 +283,7 @@ export default function Player({ course, lessons, section, prefix = "jcf", figur
   const more = notes && <>
     {notes.why && <><h3>Why</h3><Prose text={notes.why} className="body" /></>}
     {notes.trap && <><h3>Common mistake</h3><Prose text={notes.trap} className="body" /></>}
-    {notes.followUps?.length > 0 && <><h3>Follow-ups</h3><ul className="step-list">{notes.followUps.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></>}
+    {notes.followUps?.length > 0 && <><h3>Follow-ups</h3><ul className="step-list follow-ups">{notes.followUps.map(([q, a], i) => <li key={i}><strong><Rich text={q} /></strong>{a && <p><Rich text={a} /></p>}</li>)}</ul></>}
   </>;
 
   return (

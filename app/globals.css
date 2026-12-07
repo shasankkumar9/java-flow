@@ -271,6 +271,9 @@ code, .mono { font-family: var(--font-mono); }
 .narration h3 { margin: 22px 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
 .step-list { margin: 0; padding-left: 20px; color: var(--muted); max-width: 65ch; }
 .step-list li { margin: 6px 0; }
+.follow-ups li { margin: 14px 0; overflow-wrap: anywhere; }
+.follow-ups strong { color: var(--text); font-weight: 600; }
+.follow-ups p { margin: 4px 0 0; }
 .key { margin: 14px 0 0; color: var(--text); font-weight: 600; }
 
 /* pinned to the bottom of the scrolling side column, so Play / Next never scroll away */

@@ -35,7 +35,7 @@ Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers belo
 
 ## Answers, explanations and follow-ups
 
-Every question has an answer, a "Why" explanation and follow-up questions (`node scripts/verify-text.mjs` fails otherwise). Explanations and follow-ups added on 2026-12-07 live in `app/frontend/data/more-*.js`, keyed by question id; they were written from general knowledge and not separately checked against documentation. Follow-ups are prompts to practise with and have no written answers.
+Every question has an answer, a "Why" explanation and follow-up questions (`node scripts/verify-text.mjs` fails otherwise). Explanations and follow-ups added on 2026-12-07 live in `app/frontend/data/more-*.js`, keyed by question id; they were written from general knowledge and not separately checked against documentation. Each follow-up has a short written answer (`app/frontend/data/answers-*.js`, in the same order as the follow-ups). These are also from general knowledge; their code snippets were not run as part of the verifier.
 
 ## Corrections to the PDF
 

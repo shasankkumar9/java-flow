@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "app/Player.js": {
-    "mtime": 1796654478.6199365,
-    "seen": 1796655746.6268334,
-    "ast_hash": "cf649ce6bc480b61f45a18ee43fb3b20",
+    "mtime": 1796658423.6689155,
+    "seen": 1796658524.0842934,
+    "ast_hash": "fadc19017bb0213e437cd3b9850fd695",
     "semantic_hash": ""
   },
   "app/text.js": {
@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "scripts/verify-text.mjs": {
-    "mtime": 1796658030.750946,
-    "seen": 1796658172.263753,
-    "ast_hash": "a3221fbdd6c929a0341d5ab1c061af38",
+    "mtime": 1796658423.6700444,
+    "seen": 1796658524.0843704,
+    "ast_hash": "0aca2ad3d9411578610bb81823e2c784",
     "semantic_hash": ""
   },
   "docs/interview-content-audit.md": {
-    "mtime": 1796658040.3478203,
-    "seen": 1796658172.263754,
-    "ast_hash": "4e3bd8c2a77194174681a130f648cf47",
+    "mtime": 1796658423.671193,
+    "seen": 1796658524.0843718,
+    "ast_hash": "ee1ec1a21723e669b617fa74fcab8e7f",
     "semantic_hash": ""
   },
   "app/apple-icon.png": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "app/frontend/build.js": {
-    "mtime": 1796654478.995122,
-    "seen": 1796655746.6268387,
-    "ast_hash": "561a292a3fe0d6be472f12745090e54c",
+    "mtime": 1796658423.6679142,
+    "seen": 1796658524.0843017,
+    "ast_hash": "95a526db4daea1a4f38e282e2eb97aa3",
     "semantic_hash": ""
   },
   "app/frontend/data/algo.js": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "app/frontend/data/index.js": {
-    "mtime": 1796658030.7479465,
-    "seen": 1796658172.2637002,
-    "ast_hash": "d5c5932e2264f32a3cda959b0720669a",
+    "mtime": 1796658423.6669135,
+    "seen": 1796658524.0843148,
+    "ast_hash": "fcd1fadb6755e45b4f012fadff94b4bb",
     "semantic_hash": ""
   },
   "app/frontend/data/js.js": {
@@ -327,6 +327,36 @@
     "mtime": 1796657954.6687346,
     "seen": 1796658172.263707,
     "ast_hash": "3e25fbfcf305bea3cded23bec5e33c1d",
+    "semantic_hash": ""
+  },
+  "app/frontend/data/answers-app.js": {
+    "mtime": 1796658423.4850805,
+    "seen": 1796658524.084305,
+    "ast_hash": "fa1a9abc4c9ab7d857874ebec8086176",
+    "semantic_hash": ""
+  },
+  "app/frontend/data/answers-code.js": {
+    "mtime": 1796658374.4842896,
+    "seen": 1796658524.0843065,
+    "ast_hash": "3e74000547020d22259d4731521e8270",
+    "semantic_hash": ""
+  },
+  "app/frontend/data/answers-js.js": {
+    "mtime": 1796658303.8338401,
+    "seen": 1796658524.0843074,
+    "ast_hash": "e3b7ab6f58cfdb149e4ba4e2068f8a15",
+    "semantic_hash": ""
+  },
+  "app/frontend/data/answers-react.js": {
+    "mtime": 1796658350.4170144,
+    "seen": 1796658524.0843084,
+    "ast_hash": "f07198800d9ef06ca5368be1a230c91e",
+    "semantic_hash": ""
+  },
+  "TODO.md": {
+    "mtime": 1796658643.6137886,
+    "seen": 1796658649.0032291,
+    "ast_hash": "ea24d82c2d7ca253839e6a46d6fbee1e",
     "semantic_hash": ""
   }
 }

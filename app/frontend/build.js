@@ -21,7 +21,7 @@ function toQuestion(it) {
   const fig = FIGS[it.id];
   return {
     id: it.id, tab: it.question, title: it.question, item: it,
-    notes: { answer: it.short, hint: it.hint, why: it.why, trap: it.trap, followUps: it.fu },
+    notes: { answer: it.short, hint: it.hint, why: it.why, trap: it.trap, followUps: it.fu?.map((q, i) => [q, it.fa?.[i]]) },
     figure: fig ? "diagram" : null, legend: fig?.legend || [],
     files: it.code ? { source: { name: it.lang === "ts" ? "example.ts" : it.lang === "jsx" ? "example.jsx" : "example.js", lang: "js", code: it.code } } : null,
     steps: fig ? fig.steps.map((s) => ({ lines: [], ...s })) : [{ lines: [], output: it.out, body: "" }],
@@ -37,7 +37,7 @@ export const lessons = course.flatMap((t) => t.modules.flatMap((m) => m.lessons)
 // every word of the query must appear somewhere in the lesson or question
 const cache = new Map();
 const haystack = (l) => (l.item
-  ? [l.item.question, l.item.short, l.item.hint, l.item.why, l.item.trap, l.item.code, ...(l.item.fu || []), ...(l.item.tags || []), l.id]
+  ? [l.item.question, l.item.short, l.item.hint, l.item.why, l.item.trap, l.item.code, ...(l.item.fu || []), ...(l.item.fa || []), ...(l.item.tags || []), l.id]
   : [l.tab, l.title, ...l.steps.flatMap((s) => [s.title, s.body, s.key])]).join(" ").toLowerCase();
 export const matches = (l, q) => {
   if (!cache.has(l.id)) cache.set(l.id, haystack(l));

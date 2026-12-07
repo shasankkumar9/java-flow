@@ -535,18 +535,6 @@
       "source_location": "L787"
     },
     {
-      "id": "app_tracks_hld_us",
-      "label": "us()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "us()",
-      "source_file": "app/tracks/hld.js",
-      "source_location": "L33"
-    },
-    {
       "id": "app_tracks_javamore_dead",
       "label": "dead()",
       "_callable": true,
@@ -905,30 +893,6 @@
       "norm_label": "s()",
       "source_file": "app/tracks/make.js",
       "source_location": "L7"
-    },
-    {
-      "id": "app_tracks_patterns_chain",
-      "label": "chain()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "chain()",
-      "source_file": "app/tracks/patterns.js",
-      "source_location": "L116"
-    },
-    {
-      "id": "app_tracks_patterns_st",
-      "label": "st()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "st()",
-      "source_file": "app/tracks/patterns.js",
-      "source_location": "L12"
     },
     {
       "id": "app_frontend_build_haystack",
@@ -1615,6 +1579,18 @@
       "source_location": "L53"
     },
     {
+      "id": "app_tracks_hld_us",
+      "label": "us()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 13,
+      "community_name": "hld.js",
+      "file_type": "code",
+      "norm_label": "us()",
+      "source_file": "app/tracks/hld.js",
+      "source_location": "L33"
+    },
+    {
       "id": "app_tracks_hld_users",
       "label": "users()",
       "_callable": true,
@@ -1867,12 +1843,24 @@
       "source_location": "L795"
     },
     {
+      "id": "app_frontend_data_hooks_p",
+      "label": "P()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "hooks.js",
+      "file_type": "code",
+      "norm_label": "p()",
+      "source_file": "app/frontend/data/hooks.js",
+      "source_location": "L4"
+    },
+    {
       "id": "app_frontend_data_react_p",
       "label": "P()",
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "p()",
       "source_file": "app/frontend/data/react.js",
@@ -1888,18 +1876,6 @@
       "file_type": "code",
       "norm_label": "p()",
       "source_file": "app/frontend/data/algo.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "app_frontend_data_poly_p",
-      "label": "P()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "T",
-      "file_type": "code",
-      "norm_label": "p()",
-      "source_file": "app/frontend/data/poly.js",
       "source_location": "L4"
     },
     {
@@ -1924,7 +1900,7 @@
       "file_type": "code",
       "norm_label": "explain()",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L24"
+      "source_location": "L29"
     },
     {
       "id": "app_frontend_data_index_order",
@@ -1936,19 +1912,7 @@
       "file_type": "code",
       "norm_label": "order()",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L25"
-    },
-    {
-      "id": "scripts_verify_interview_sleep",
-      "label": "sleep()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "index.js",
-      "file_type": "code",
-      "norm_label": "sleep()",
-      "source_file": "scripts/verify-interview.mjs",
-      "source_location": "L10"
+      "source_location": "L30"
     },
     {
       "id": "app_frontend_data_ng_p",
@@ -2359,16 +2323,16 @@
       "source_location": "L10"
     },
     {
-      "id": "app_frontend_data_hooks_p",
-      "label": "P()",
+      "id": "scripts_verify_interview_sleep",
+      "label": "sleep()",
       "_callable": true,
       "_origin": "ast",
       "community": 24,
-      "community_name": "hooks.js",
+      "community_name": "verify-interview.mjs",
       "file_type": "code",
-      "norm_label": "p()",
-      "source_file": "app/frontend/data/hooks.js",
-      "source_location": "L4"
+      "norm_label": "sleep()",
+      "source_file": "scripts/verify-interview.mjs",
+      "source_location": "L10"
     },
     {
       "id": "app_frontend_data_out_o",
@@ -2424,10 +2388,22 @@
       "_callable": true,
       "_origin": "ast",
       "community": 28,
-      "community_name": "js.js",
+      "community_name": "schema.js",
       "file_type": "code",
       "norm_label": "p()",
       "source_file": "app/frontend/data/js.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "app_frontend_data_poly_p",
+      "label": "P()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "p()",
+      "source_file": "app/frontend/data/poly.js",
       "source_location": "L4"
     },
     {
@@ -3259,6 +3235,18 @@
       "source_location": "L10"
     },
     {
+      "id": "app_tracks_patterns_chain",
+      "label": "chain()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "patterns.js",
+      "file_type": "code",
+      "norm_label": "chain()",
+      "source_file": "app/tracks/patterns.js",
+      "source_location": "L116"
+    },
+    {
       "id": "app_tracks_patterns_checkout",
       "label": "checkout()",
       "_callable": true,
@@ -3449,6 +3437,18 @@
       "norm_label": "sms()",
       "source_file": "app/tracks/patterns.js",
       "source_location": "L38"
+    },
+    {
+      "id": "app_tracks_patterns_st",
+      "label": "st()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "patterns.js",
+      "file_type": "code",
+      "norm_label": "st()",
+      "source_file": "app/tracks/patterns.js",
+      "source_location": "L12"
     },
     {
       "id": "app_tracks_patterns_sub",
@@ -4316,6 +4316,39 @@
       "source_location": "L640"
     },
     {
+      "id": "app_tracks_javamore_deadlock",
+      "label": "deadlock",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "lessons.js",
+      "file_type": "code",
+      "norm_label": "deadlock",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L92"
+    },
+    {
+      "id": "app_tracks_javamore_hashset",
+      "label": "hashSet",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "lessons.js",
+      "file_type": "code",
+      "norm_label": "hashset",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L12"
+    },
+    {
+      "id": "app_tracks_javamore_sealedtypes",
+      "label": "sealedTypes",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "lessons.js",
+      "file_type": "code",
+      "norm_label": "sealedtypes",
+      "source_file": "app/tracks/javaMore.js",
+      "source_location": "L181"
+    },
+    {
       "id": "app_tracks_javamore",
       "label": "javaMore.js",
       "_origin": "ast",
@@ -4325,17 +4358,6 @@
       "norm_label": "javamore.js",
       "source_file": "app/tracks/javaMore.js",
       "source_location": "L1"
-    },
-    {
-      "id": "app_tracks_javamore_deadlock",
-      "label": "deadlock",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "deadlock",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L92"
     },
     {
       "id": "app_tracks_javamore_erasure",
@@ -4358,17 +4380,6 @@
       "norm_label": "executor",
       "source_file": "app/tracks/javaMore.js",
       "source_location": "L63"
-    },
-    {
-      "id": "app_tracks_javamore_hashset",
-      "label": "hashSet",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "hashset",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L12"
     },
     {
       "id": "app_tracks_javamore_holds1",
@@ -4424,17 +4435,6 @@
       "norm_label": "records",
       "source_file": "app/tracks/javaMore.js",
       "source_location": "L142"
-    },
-    {
-      "id": "app_tracks_javamore_sealedtypes",
-      "label": "sealedTypes",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "javaMore.js",
-      "file_type": "code",
-      "norm_label": "sealedtypes",
-      "source_file": "app/tracks/javaMore.js",
-      "source_location": "L181"
     },
     {
       "id": "app_tracks_lld",
@@ -4844,6 +4844,17 @@
       "source_location": "L10"
     },
     {
+      "id": "app_frontend_figs_figs",
+      "label": "FIGS",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "figs.js",
+      "file_type": "code",
+      "norm_label": "figs",
+      "source_file": "app/frontend/figs.js",
+      "source_location": "L224"
+    },
+    {
       "id": "app_frontend_figs_functional",
       "label": "functional",
       "_origin": "ast",
@@ -4954,11 +4965,44 @@
       "source_location": "L34"
     },
     {
+      "id": "app_frontend_data_hooks",
+      "label": "hooks.js",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "hooks.js",
+      "file_type": "code",
+      "norm_label": "hooks.js",
+      "source_file": "app/frontend/data/hooks.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_hooks_q",
+      "label": "q",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "hooks.js",
+      "file_type": "code",
+      "norm_label": "q",
+      "source_file": "app/frontend/data/hooks.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "app_frontend_data_hooks_r",
+      "label": "R",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "hooks.js",
+      "file_type": "code",
+      "norm_label": "r",
+      "source_file": "app/frontend/data/hooks.js",
+      "source_location": "L5"
+    },
+    {
       "id": "app_frontend_data_react",
       "label": "data/react.js",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "data/react.js",
       "source_file": "app/frontend/data/react.js",
@@ -4969,7 +5013,7 @@
       "label": "q",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "q",
       "source_file": "app/frontend/data/react.js",
@@ -4980,7 +5024,7 @@
       "label": "redux.js",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "redux.js",
       "source_file": "app/frontend/data/redux.js",
@@ -4991,7 +5035,7 @@
       "label": "q",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "q",
       "source_file": "app/frontend/data/redux.js",
@@ -5002,77 +5046,22 @@
       "label": "R",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "r",
       "source_file": "app/frontend/data/redux.js",
       "source_location": "L4"
     },
     {
-      "id": "app_frontend_schema",
-      "label": "schema.js",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "schema.js",
-      "file_type": "code",
-      "norm_label": "schema.js",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L1"
-    },
-    {
       "id": "app_frontend_schema_docs",
       "label": "DOCS",
       "_origin": "ast",
       "community": 16,
-      "community_name": "schema.js",
+      "community_name": "hooks.js",
       "file_type": "code",
       "norm_label": "docs",
       "source_file": "app/frontend/schema.js",
       "source_location": "L37"
-    },
-    {
-      "id": "app_frontend_schema_levels",
-      "label": "LEVELS",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "schema.js",
-      "file_type": "code",
-      "norm_label": "levels",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L10"
-    },
-    {
-      "id": "app_frontend_schema_lvl",
-      "label": "LVL",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "schema.js",
-      "file_type": "code",
-      "norm_label": "lvl",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L48"
-    },
-    {
-      "id": "app_frontend_schema_sources",
-      "label": "SOURCES",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "schema.js",
-      "file_type": "code",
-      "norm_label": "sources",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L34"
-    },
-    {
-      "id": "app_frontend_schema_tracks",
-      "label": "TRACKS",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "schema.js",
-      "file_type": "code",
-      "norm_label": "tracks",
-      "source_file": "app/frontend/schema.js",
-      "source_location": "L17"
     },
     {
       "id": "app_frontend_data_algo",
@@ -5130,26 +5119,92 @@
       "source_location": "L4"
     },
     {
-      "id": "app_frontend_data_poly",
-      "label": "poly.js",
+      "id": "app_frontend_data_ts",
+      "label": "ts.js",
       "_origin": "ast",
       "community": 17,
       "community_name": "T",
       "file_type": "code",
-      "norm_label": "poly.js",
-      "source_file": "app/frontend/data/poly.js",
+      "norm_label": "ts.js",
+      "source_file": "app/frontend/data/ts.js",
       "source_location": "L1"
     },
     {
-      "id": "app_frontend_data_poly_q",
+      "id": "app_frontend_data_ts_q",
       "label": "q",
       "_origin": "ast",
       "community": 17,
       "community_name": "T",
       "file_type": "code",
       "norm_label": "q",
-      "source_file": "app/frontend/data/poly.js",
+      "source_file": "app/frontend/data/ts.js",
       "source_location": "L3"
+    },
+    {
+      "id": "app_frontend_data_ts_ts",
+      "label": "TS",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "T",
+      "file_type": "code",
+      "norm_label": "ts",
+      "source_file": "app/frontend/data/ts.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "app_frontend_data_page",
+      "label": "./Page",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "confidence": "EXTRACTED",
+      "file_type": "code",
+      "norm_label": "./page",
+      "source_file": "app/frontend/data/Page"
+    },
+    {
+      "id": "app_frontend_data_answers_app",
+      "label": "answers-app.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "answers-app.js",
+      "source_file": "app/frontend/data/answers-app.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_answers_code",
+      "label": "answers-code.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "answers-code.js",
+      "source_file": "app/frontend/data/answers-code.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_answers_js",
+      "label": "answers-js.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "answers-js.js",
+      "source_file": "app/frontend/data/answers-js.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_data_answers_react",
+      "label": "answers-react.js",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "answers-react.js",
+      "source_file": "app/frontend/data/answers-react.js",
+      "source_location": "L1"
     },
     {
       "id": "app_frontend_data_index",
@@ -5171,7 +5226,18 @@
       "file_type": "code",
       "norm_label": "all",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L21"
+      "source_location": "L25"
+    },
+    {
+      "id": "app_frontend_data_index_answers",
+      "label": "answers",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "index.js",
+      "file_type": "code",
+      "norm_label": "answers",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L27"
     },
     {
       "id": "app_frontend_data_index_items",
@@ -5182,7 +5248,7 @@
       "file_type": "code",
       "norm_label": "items",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L27"
+      "source_location": "L32"
     },
     {
       "id": "app_frontend_data_index_more",
@@ -5193,7 +5259,7 @@
       "file_type": "code",
       "norm_label": "more",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L22"
+      "source_location": "L26"
     },
     {
       "id": "app_frontend_data_index_seen",
@@ -5204,7 +5270,7 @@
       "file_type": "code",
       "norm_label": "seen",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L29"
+      "source_location": "L34"
     },
     {
       "id": "app_frontend_data_more_app",
@@ -5249,28 +5315,6 @@
       "norm_label": "more-react.js",
       "source_file": "app/frontend/data/more-react.js",
       "source_location": "L1"
-    },
-    {
-      "id": "scripts_verify_interview",
-      "label": "verify-interview.mjs",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "index.js",
-      "file_type": "code",
-      "norm_label": "verify-interview.mjs",
-      "source_file": "scripts/verify-interview.mjs",
-      "source_location": "L1"
-    },
-    {
-      "id": "scripts_verify_interview_failures",
-      "label": "failures",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "index.js",
-      "file_type": "code",
-      "norm_label": "failures",
-      "source_file": "scripts/verify-interview.mjs",
-      "source_location": "L12"
     },
     {
       "id": "app_frontend_data_about",
@@ -5689,37 +5733,26 @@
       "source_location": "L6"
     },
     {
-      "id": "app_frontend_data_hooks",
-      "label": "hooks.js",
+      "id": "scripts_verify_interview",
+      "label": "verify-interview.mjs",
       "_origin": "ast",
       "community": 24,
-      "community_name": "hooks.js",
+      "community_name": "verify-interview.mjs",
       "file_type": "code",
-      "norm_label": "hooks.js",
-      "source_file": "app/frontend/data/hooks.js",
+      "norm_label": "verify-interview.mjs",
+      "source_file": "scripts/verify-interview.mjs",
       "source_location": "L1"
     },
     {
-      "id": "app_frontend_data_hooks_q",
-      "label": "q",
+      "id": "scripts_verify_interview_failures",
+      "label": "failures",
       "_origin": "ast",
       "community": 24,
-      "community_name": "hooks.js",
+      "community_name": "verify-interview.mjs",
       "file_type": "code",
-      "norm_label": "q",
-      "source_file": "app/frontend/data/hooks.js",
-      "source_location": "L3"
-    },
-    {
-      "id": "app_frontend_data_hooks_r",
-      "label": "R",
-      "_origin": "ast",
-      "community": 24,
-      "community_name": "hooks.js",
-      "file_type": "code",
-      "norm_label": "r",
-      "source_file": "app/frontend/data/hooks.js",
-      "source_location": "L5"
+      "norm_label": "failures",
+      "source_file": "scripts/verify-interview.mjs",
+      "source_location": "L12"
     },
     {
       "id": "app_frontend_data_out",
@@ -5803,7 +5836,7 @@
       "label": "js.js",
       "_origin": "ast",
       "community": 28,
-      "community_name": "js.js",
+      "community_name": "schema.js",
       "file_type": "code",
       "norm_label": "js.js",
       "source_file": "app/frontend/data/js.js",
@@ -5814,44 +5847,160 @@
       "label": "q",
       "_origin": "ast",
       "community": 28,
-      "community_name": "js.js",
+      "community_name": "schema.js",
       "file_type": "code",
       "norm_label": "q",
       "source_file": "app/frontend/data/js.js",
       "source_location": "L3"
     },
     {
-      "id": "app_frontend_data_ts",
-      "label": "ts.js",
+      "id": "app_frontend_data_poly",
+      "label": "poly.js",
       "_origin": "ast",
-      "community": 29,
-      "community_name": "ts.js",
+      "community": 28,
+      "community_name": "schema.js",
       "file_type": "code",
-      "norm_label": "ts.js",
-      "source_file": "app/frontend/data/ts.js",
+      "norm_label": "poly.js",
+      "source_file": "app/frontend/data/poly.js",
       "source_location": "L1"
     },
     {
-      "id": "app_frontend_data_ts_q",
+      "id": "app_frontend_data_poly_q",
       "label": "q",
       "_origin": "ast",
-      "community": 29,
-      "community_name": "ts.js",
+      "community": 28,
+      "community_name": "schema.js",
       "file_type": "code",
       "norm_label": "q",
-      "source_file": "app/frontend/data/ts.js",
+      "source_file": "app/frontend/data/poly.js",
       "source_location": "L3"
     },
     {
-      "id": "app_frontend_data_ts_ts",
-      "label": "TS",
+      "id": "app_frontend_schema",
+      "label": "schema.js",
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "schema.js",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_frontend_schema_levels",
+      "label": "LEVELS",
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "levels",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L10"
+    },
+    {
+      "id": "app_frontend_schema_lvl",
+      "label": "LVL",
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "lvl",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L48"
+    },
+    {
+      "id": "app_frontend_schema_sources",
+      "label": "SOURCES",
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "sources",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L34"
+    },
+    {
+      "id": "app_frontend_schema_tracks",
+      "label": "TRACKS",
+      "_origin": "ast",
+      "community": 28,
+      "community_name": "schema.js",
+      "file_type": "code",
+      "norm_label": "tracks",
+      "source_file": "app/frontend/schema.js",
+      "source_location": "L17"
+    },
+    {
+      "id": "todo",
+      "label": "TODO.md",
       "_origin": "ast",
       "community": 29,
-      "community_name": "ts.js",
-      "file_type": "code",
-      "norm_label": "ts",
-      "source_file": "app/frontend/data/ts.js",
-      "source_location": "L4"
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "todo.md",
+      "source_file": "TODO.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "todo_content",
+      "label": "Content",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "content",
+      "source_file": "TODO.md",
+      "source_location": "L10"
+    },
+    {
+      "id": "todo_note",
+      "label": "Note",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "note",
+      "source_file": "TODO.md",
+      "source_location": "L22"
+    },
+    {
+      "id": "todo_todo_next_session",
+      "label": "TODO (next session)",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "todo (next session)",
+      "source_file": "TODO.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "todo_ui",
+      "label": "UI",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "ui",
+      "source_file": "TODO.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "todo_waiting_on_you",
+      "label": "Waiting on you",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "TODO (next session)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "waiting on you",
+      "source_file": "TODO.md",
+      "source_location": "L5"
     },
     {
       "id": "app_tracks_spring",
@@ -6149,17 +6298,6 @@
       "norm_label": "questions",
       "source_file": "app/frontend/build.js",
       "source_location": "L31"
-    },
-    {
-      "id": "app_frontend_figs_figs",
-      "label": "FIGS",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "build.js",
-      "file_type": "code",
-      "norm_label": "figs",
-      "source_file": "app/frontend/figs.js",
-      "source_location": "L224"
     },
     {
       "id": "app_tracks_react",
@@ -7020,10 +7158,21 @@
       "type": "external"
     },
     {
+      "id": "ref_node_module",
+      "label": "ref_node_module",
+      "community": 23,
+      "community_name": "verify-figures.mjs",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_module",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "ref_node_util",
       "label": "ref_node_util",
-      "community": 18,
-      "community_name": "index.js",
+      "community": 24,
+      "community_name": "verify-interview.mjs",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_util",
@@ -7033,22 +7182,11 @@
     {
       "id": "ref_node_vm",
       "label": "ref_node_vm",
-      "community": 18,
-      "community_name": "index.js",
+      "community": 24,
+      "community_name": "verify-interview.mjs",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_vm",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_node_module",
-      "label": "ref_node_module",
-      "community": 23,
-      "community_name": "verify-figures.mjs",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_module",
       "source_file": "",
       "type": "external"
     },
@@ -7122,7 +7260,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L27",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -7134,7 +7272,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L27",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -12695,6 +12833,54 @@
     },
     {
       "source": "app_frontend_data_index",
+      "target": "app_frontend_data_answers_js",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_answers_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_answers_code",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_answers_app",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
       "target": "app_frontend_data_out",
       "relation": "imports_from",
       "_origin": "ast",
@@ -13571,7 +13757,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L21",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -13582,34 +13768,12 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
-      "source_location": "L22",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
       "source": "app_frontend_data_index",
-      "target": "app_frontend_data_index_explain",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/frontend/data/index.js",
-      "source_location": "L24",
-      "weight": 1.0
-    },
-    {
-      "source": "app_frontend_data_index",
-      "target": "app_frontend_data_index_order",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/frontend/data/index.js",
-      "source_location": "L25",
-      "weight": 1.0
-    },
-    {
-      "source": "app_frontend_data_index",
-      "target": "app_frontend_data_index_items",
+      "target": "app_frontend_data_index_answers",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13620,13 +13784,46 @@
     },
     {
       "source": "app_frontend_data_index",
-      "target": "app_frontend_data_index_seen",
+      "target": "app_frontend_data_index_explain",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/frontend/data/index.js",
       "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_index_order",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_index_items",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_index",
+      "target": "app_frontend_data_index_seen",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/index.js",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -19273,6 +19470,70 @@
       "weight": 1.0
     },
     {
+      "source": "todo",
+      "target": "todo_todo_next_session",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TODO.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "todo_todo_next_session",
+      "target": "todo_content",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TODO.md",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "todo_todo_next_session",
+      "target": "todo_ui",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TODO.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "todo_todo_next_session",
+      "target": "todo_note",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TODO.md",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "todo_todo_next_session",
+      "target": "todo_waiting_on_you",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TODO.md",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "app_frontend_data_answers_react",
+      "target": "app_frontend_data_page",
+      "relation": "dynamic_import",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/frontend/data/answers-react.js"
+    },
+    {
       "source": "app_frontend_data_ng",
       "target": "app_frontend_data_about",
       "relation": "dynamic_import",
@@ -19457,5 +19718,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "855b41ec5db5177bfeb90c2531d90460ff4018d9"
+  "built_at_commit": "6c6f891238249a1fb25894ebcf28ce6dfcf5db0d"
 }
