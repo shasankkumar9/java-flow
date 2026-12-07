@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Figure, buildScene } from "./figures";
+import { Figure } from "./figures";
+import { buildLesson } from "./scene";
 import { paragraphs, splitRich } from "./text";
 
 // Tiny per-language highlighter: each rule is [pattern, class]; patterns contain no capturing groups.
@@ -98,12 +99,15 @@ export function ThemeToggle() {
   );
 }
 
-// The lesson player. Java Code Flow and the interview bank both run through it; everything that differs is a prop.
+const SECTIONS = [["/", "Java", " & Backend"], ["/frontend", "Frontend", ""]];
+
+// The lesson player. The Java and Frontend pages both run through it; everything that differs is a prop.
 // A lesson with a `figure` autoplays its steps; one without is a single page to read.
 //  course, lessons: the outline and its flat list      renderHome({ resume, onOpen }): the landing view
-//  prefix: localStorage namespace
-//  filter(lesson): hide lessons from the outline        slots: { sidebarTop, headerLinks }
-export default function Player({ course, lessons, brand, prefix = "jcf", figureLabel = "Diagram", renderHome, filter, forceOpen, slots = {} }) {
+//  prefix: localStorage namespace                       section: which header tab is current
+//  filter(lesson): hide lessons from the outline        slots: { sidebarTop }
+//  a track with a `group` gets that heading above it in the outline
+export default function Player({ course, lessons, section, prefix = "jcf", figureLabel = "Diagram", renderHome, filter, forceOpen, slots = {} }) {
   const trackOf = (i) => course.findIndex((t) => t.modules.some((m) => m.lessons.includes(lessons[i])));
   const shown = (l) => !filter || filter(l);
   const stepOf = (l, s) => Math.min(Math.max(0, (parseInt(s, 10) || 1) - 1), l.steps.length - 1);
@@ -205,16 +209,20 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
     setPlaying(true);
   }, [playing, last]);
 
+  const move = useCallback((d) => { setPlaying(false); go(d); }, [go]); // moving by hand pauses autoplay
+  const atStart = si === 0 && !lessons.slice(0, li).some(shown);
+  const atEnd = last && !lessons.slice(li + 1).some(shown);
+
   useEffect(() => {
     const onKey = (e) => {
       if (home || e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight") move(1);
+      if (e.key === "ArrowLeft") move(-1);
       if (e.key === " " && lessons[li].figure && !e.target.closest?.("button, a")) { e.preventDefault(); togglePlay(); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [go, togglePlay, home, li]);
+  }, [move, togglePlay, home, li]);
 
   // size of the figure area, for choosing the figure's orientation
   const [figBox, setFigBox] = useState(null);
@@ -242,18 +250,17 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
 
   const file = lesson.files?.[step.file || "source"]; // a lesson with no code simply has no source panel
   const lines = file ? file.code.split("\n") : [];
-  // Pick the figure layout that draws biggest in the space the panel actually has. Decided per lesson
-  // (using each layout's largest step) so the diagram never flips orientation between steps.
-  const tallFigure = useMemo(() => {
-    if (portrait || !lesson.figure) return true;
-    if (!figBox) return false;
-    const fit = (tall) => {
-      const sc = lesson.steps.map((s) => buildScene(lesson.figure, s.state, tall));
-      return Math.min(figBox.w / Math.max(...sc.map((x) => x.w)), figBox.h / Math.max(...sc.map((x) => x.h)));
-    };
-    return fit(true) > fit(false) * 1.15;
+  // Lay out every step at once. The wide layout is used unless it would render too small for the panel.
+  const built = useMemo(() => {
+    if (!lesson.figure) return null;
+    const states = lesson.steps.map((s) => s.state);
+    const wide = !portrait && buildLesson(lesson.figure, states, false);
+    const fit = (b) => (figBox ? Math.min(figBox.w / b.frame.w, figBox.h / b.frame.h) : 1);
+    if (wide && fit(wide) >= 0.72) return wide;
+    const tall = buildLesson(lesson.figure, states, true);
+    return wide && fit(wide) >= fit(tall) ? wide : tall;
   }, [portrait, figBox, lesson]);
-  const scene = lesson.figure && buildScene(lesson.figure, step.state, tallFigure); // no figure = reading layout
+  const scene = built?.scenes[Math.min(si, built.scenes.length - 1)]; // no figure = reading layout
   const { notes } = lesson; // answer and follow-ups, shown whole (interview questions)
   const source = file && <div className="code source" aria-label={file.name}>
     <div className="code-head"><span>{file.name}</span></div>
@@ -285,8 +292,10 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
         {!home && <button className="menu-btn" aria-expanded={menuOpen} aria-controls="course-nav" aria-label="Course outline" onClick={() => setMenuOpen((o) => !o)}>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         </button>}
-        <button className="brand" onClick={goHome} disabled={home}>{brand}</button>
-        {slots.headerLinks}
+        <button className="brand" onClick={goHome} disabled={home}>Java Code Flow</button>
+        <nav className="tabs" aria-label="Sections">
+          {SECTIONS.map(([href, name, rest]) => <a key={href} href={href} className="tab" aria-current={href === section ? "page" : undefined} onClick={href === section ? (e) => { e.preventDefault(); goHome(); } : undefined}>{name}{rest && <span className="tab-rest">{rest}</span>}</a>)}
+        </nav>
         <ThemeToggle />
       </header>
 
@@ -299,7 +308,9 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
           if (filter && !t.modules.some((m) => m.lessons.some(shown))) return null;
           const expanded = forceOpen || openTracks.has(ti);
           return (
-            <section key={t.title} className="track">
+            <Fragment key={t.title}>
+            {t.group && t.group !== course[ti - 1]?.group && <p className="group">{t.group}</p>}
+            <section className="track">
               <h2 className="track-head">
                 <button className="track-btn" aria-expanded={expanded} aria-controls={`track-${ti}`} onClick={() => toggleTrack(ti)}>
                   <svg className="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -326,6 +337,7 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
                 ))}
               </div>
             </section>
+            </Fragment>
           );
         })}
       </nav>
@@ -335,7 +347,7 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
         <h1 className="lesson-title"><Rich text={lesson.title} /></h1>
         {scene && <><section className="figure-panel" aria-label={figureLabel}>
           <div className="figure-wrap" ref={figRef}>
-            <Figure key={lesson.id} scene={scene} label={`${step.title}. ${step.key || ""}`} />
+            <Figure key={lesson.id} frame={built.frame} scene={scene} label={`${step.title}. ${step.key || ""}`} />
           </div>
           <ul className="legend">
             {lesson.legend.map(([c, t]) => <li key={c} className={`c-${c}`}><span className={c === "ref" || c === "impl" ? "swatch line" : "swatch"} />{t}</li>)}
@@ -348,6 +360,7 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
             {source}
             {output}
             <article className="narration" aria-live="polite">
+              <p className="step-count">Step {si + 1} of {lesson.steps.length}</p>
               <h2><Rich text={step.title} /></h2>
               <Prose text={step.body} className="body" />
               {step.key && <p className="key"><Rich text={step.key} /></p>}
@@ -357,19 +370,29 @@ export default function Player({ course, lessons, brand, prefix = "jcf", figureL
               <ol className="dots">
                 {lesson.steps.map((st, i) => (
                   <li key={i}>
-                    <button className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${st.short}`} title={st.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
+                    <button className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${st.short}`} title={st.short} onClick={() => { setPlaying(false); setPos([li, i]); }} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
                   </li>
                 ))}
               </ol>
+              <div className="buttons">
+              <button className="btn" onClick={() => move(-1)} disabled={atStart}>{si === 0 ? "Previous lesson" : "Previous"}</button>
               <button className="btn play" onClick={togglePlay} aria-pressed={playing} title="Play or pause (Space)">
                 {playing
                   ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
                   : <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" strokeLinejoin="round" /></svg>}
                 <span>{playing ? "Pause" : last ? "Replay" : "Play"}</span>
               </button>
+              <button className="btn primary" onClick={() => move(1)} disabled={atEnd}>{last ? "Next lesson" : "Next"}</button>
+              </div>
             </nav>
           </> : (
-            <article className="narration">{answer}{source}{output}{more}</article>
+            <article className="narration">
+              {answer}{source}{output}{more}
+              <nav className="pager" aria-label="Questions">
+                <button className="btn" onClick={() => move(-1)} disabled={atStart}>Previous</button>
+                <button className="btn primary" onClick={() => move(1)} disabled={atEnd}>Next</button>
+              </nav>
+            </article>
           )}
         </aside>
       </main>

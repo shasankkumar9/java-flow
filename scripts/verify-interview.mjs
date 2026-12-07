@@ -3,7 +3,7 @@
 // Examples marked env: "browser" (window, DOM, React) cannot run here and are listed as skipped, not as passed.
 import vm from "node:vm";
 import util from "node:util";
-import { ITEMS } from "../app/interview/data/index.js";
+import { ITEMS } from "../app/frontend/data/index.js";
 
 process.on("unhandledRejection", () => {}); // examples that leave a rejection unhandled on purpose must not kill the run
 const only = process.argv[2];

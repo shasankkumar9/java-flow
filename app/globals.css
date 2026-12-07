@@ -88,7 +88,7 @@ code, .mono { font-family: var(--font-mono); }
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
   transition: background 200ms var(--ease), border-color 200ms var(--ease);
 }
-.brand + .icon-btn, .top-links { margin-left: auto; } /* header actions sit at the right edge */
+.top > .icon-btn { margin-left: auto; } /* theme toggle sits at the right edge */
 .menu-btn {
   display: none; place-items: center; width: 44px; height: 44px; margin-left: -10px;
   border: 0; border-radius: 10px; background: none; color: var(--text);
@@ -110,6 +110,7 @@ code, .mono { font-family: var(--font-mono); }
 .chev { color: var(--faint); transition: transform 200ms var(--ease); }
 .track-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
 .module { padding: 2px 0 8px; }
+.group { margin: 18px 10px 6px; font-size: 13px; font-weight: 600; color: var(--stack); }
 .module-title { margin: 6px 0 2px; padding: 0 10px 0 30px; font-size: 12px; font-weight: 500; color: var(--faint); }
 .lesson-link {
   width: 100%; display: flex; align-items: center;
@@ -149,8 +150,8 @@ code, .mono { font-family: var(--font-mono); }
 
 .figure-panel { display: flex; flex-direction: column; min-height: 0; padding: 16px 18px 14px; }
 .lesson-title { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-.figure-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.figure { width: 100%; height: 100%; max-height: 100%; display: block; overflow: visible; animation: appear 320ms var(--ease) both; }
+.figure-wrap { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.figure { width: 100%; height: 100%; max-height: 100%; display: block; overflow: hidden; animation: appear 320ms var(--ease) both; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .swatch { width: 12px; height: 12px; border-radius: 4px; background: color-mix(in oklab, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
@@ -248,9 +249,9 @@ code, .mono { font-family: var(--font-mono); }
 .side:has(.answer) .code.source { flex-shrink: 0; } /* the column scrolls instead of squeezing the code */
 .code-head { padding: 10px 16px; border-bottom: 1px solid var(--line); font: 500 13px var(--font-mono); color: var(--muted); }
 .code pre { margin: 0; padding: 10px 0; overflow-x: auto; font: 400 13px/1.7 var(--font-mono); }
-.ln { display: grid; grid-template-columns: 3.2ch 1fr; gap: 12px; padding: 0 16px 0 10px; transition: background 300ms var(--ease); }
+.ln { display: grid; grid-template-columns: 3.2ch minmax(0, 1fr); gap: 12px; padding: 0 16px 0 10px; transition: background 300ms var(--ease); }
 .ln-no { color: var(--faint); text-align: right; user-select: none; font-variant-numeric: tabular-nums; }
-.ln-src { white-space: pre; color: var(--text); }
+.ln-src { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
 .ln.hot { background: color-mix(in oklab, var(--stack) 17%, transparent); }
 .ln.hot .ln-no { color: var(--stack); font-weight: 600; }
 .tk-k { color: var(--tk-k); }
@@ -261,6 +262,7 @@ code, .mono { font-family: var(--font-mono); }
 .console pre { padding: 10px 16px; color: var(--heap); white-space: pre-wrap; }
 
 .narration { padding: 18px 20px; }
+.step-count { margin: 0; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .narration h2 { margin: 4px 0 8px; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 .narration .body { margin: 0; color: var(--muted); max-width: 65ch; }
 .narration .body + .body { margin-top: 10px; }
@@ -285,6 +287,10 @@ code, .mono { font-family: var(--font-mono); }
 /* while autoplaying, the current dot fills up until the next step */
 .dot[data-playing]::after { background: linear-gradient(90deg, var(--stack) 50%, color-mix(in oklab, var(--stack) 35%, var(--line)) 50%) right / 200% 100% no-repeat; animation: dot-fill var(--dur) linear both; }
 @keyframes dot-fill { to { background-position: left; } }
+.buttons { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+.buttons .btn, .pager .btn { padding: 0 12px; white-space: nowrap; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pager .btn { min-width: 130px; }
 .btn.play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; }
 .btn.play[aria-pressed="true"] { border-color: var(--stack); color: var(--stack); }
 .btn {
@@ -370,7 +376,7 @@ code, .mono { font-family: var(--font-mono); }
   .btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
   .icon-btn:hover { background: var(--surface-2); border-color: var(--faint); }
   .brand:not(:disabled):hover { color: var(--stack); }
-  .chip:hover { border-color: var(--stack); color: var(--text); }
+  .card-link:hover { background: var(--surface-2); color: var(--text); }
 }
 /* a secondary relationship in a tree (a second parent): dashed so the main tree still reads first */
 .edge.alt path { stroke-dasharray: 6 5; }
@@ -395,13 +401,8 @@ code, .mono { font-family: var(--font-mono); }
 .card-module { padding: 12px 0 10px; }
 .card-module + .card-module { border-top: 1px solid var(--line); }
 .card-module h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 500; color: var(--faint); }
-.card-module ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.chip {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px;
-  border: 1px solid var(--line); border-radius: 99px; background: var(--surface-2);
-  color: var(--muted); font-size: 13.5px; text-align: left;
-  transition: border-color 200ms var(--ease), color 200ms var(--ease);
-}
+.card-module ul { list-style: none; margin: 0; padding: 0; }
+.card-link { display: block; width: 100%; min-height: 34px; padding: 4px 8px; margin-left: -8px; border: 0; border-radius: 8px; background: none; text-align: left; color: var(--muted); font-size: 14.5px; }
 @media (max-width: 860px) { .home { padding: 24px 16px 48px; } .hero { padding-bottom: 28px; } }
 
 /* creator credit: landing footer */
@@ -410,12 +411,11 @@ code, .mono { font-family: var(--font-mono); }
   display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; color: var(--faint);
 }
 .home-foot strong { color: var(--muted); font-weight: 600; }
-/* ---------- section links in the header (Java course ⇄ interview prep) ---------- */
+/* ---------- section tabs in the header ---------- */
 
-.top-links { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.top-link {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none;
-  color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap;
-  transition: background 200ms var(--ease), color 200ms var(--ease);
-}
-@media (hover: hover) { .top-link:hover { background: var(--surface-2); color: var(--text); } }
+.tabs { display: flex; gap: 4px; flex-shrink: 0; padding: 4px; border-radius: 12px; background: var(--surface); }
+.tab { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 8px; color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.tab-rest { white-space: pre; }
+.tab[aria-current="page"] { background: color-mix(in oklab, var(--stack) 18%, transparent); color: var(--text); }
+@media (hover: hover) { .tab:hover { color: var(--text); } }
+@media (max-width: 640px) { .tab-rest { display: none; } .top { gap: 10px; padding: 0 12px; } .brand { font-size: 14px; } .tab { padding: 0 9px; font-size: 13.5px; } }

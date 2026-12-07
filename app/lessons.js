@@ -1,10 +1,11 @@
+import { patStrategy, patFactory, patObserver, patBuilder, patDecorator, patSingleton } from "./tracks/patterns";
+import { msGateway, msDiscovery, msBreaker, msSaga, msOutbox } from "./tracks/micro";
+import { lldParking, lldLimiter, lldLru } from "./tracks/lld";
+import { hldScale, hldShortener, hldCache, hldData } from "./tracks/hld";
 import { hashMap, loopsArrays, streams, sqlJoins, sqlViews } from "./tracks/visual";
 import { collections, arrayList } from "./tracks/collections";
-import { webHtml, webCss, webFlex, webGrid, webJs, webArrays, webJson, webDom, webAsync } from "./tracks/web";
-import { reactJsx, reactHooks, reactVdom, reactContext, reactRouter, reactRedux, reactMui, reactFetch } from "./tracks/react";
 import { springMaven, springIoc, springBeans, springConfig, springJdbc, springOrm, springLayers, springJpaRepo, springRelations, springConditional, springSecurity, springLogging, springDeps, springTesting, springRequest, springJwt } from "./tracks/spring";
 import { hashSet, erasure, executor, deadlock, memoryLeaks, records, optional, sealedTypes } from "./tracks/javaMore";
-import { gitCommits, gitMerge, dockerImages, dockerNetwork } from "./tracks/devops";
 import { sqlCrud, sqlConstraints, sqlSequences, sqlFilter, sqlAggregates, sqlTransactions, sqlIsolation } from "./tracks/sql";
 import { casting, strings, loopsMore, encapsulation, inheritance, overriding, interfaces, generics, functional, lambdas, consoleInput, fileIO } from "./tracks/java";
 
@@ -903,26 +904,29 @@ export const course = [
     ],
   },
   {
-    title: "Web fundamentals",
+    title: "Design patterns",
     modules: [
-      { title: "HTML & CSS", lessons: [webHtml, webCss, webFlex, webGrid] },
-      { title: "JavaScript", lessons: [webJs, webArrays, webJson, webDom, webAsync] },
+      { title: "Creating objects", lessons: [patSingleton, patFactory, patBuilder] },
+      { title: "Behaviour & structure", lessons: [patStrategy, patObserver, patDecorator] },
     ],
   },
   {
-    title: "React",
+    title: "Microservices",
     modules: [
-      { title: "Core", lessons: [reactJsx, reactHooks, reactVdom] },
-      { title: "App architecture", lessons: [reactContext, reactRouter, reactRedux, reactMui, reactFetch] },
+      { title: "Communication", lessons: [msGateway, msDiscovery] },
+      { title: "Resilience & data", lessons: [msBreaker, msSaga, msOutbox] },
     ],
   },
   {
-    title: "Git",
-    modules: [{ title: "Version control", lessons: [gitCommits, gitMerge] }],
+    title: "Low-level design",
+    modules: [{ title: "Classic problems", lessons: [lldParking, lldLimiter, lldLru] }],
   },
   {
-    title: "Docker",
-    modules: [{ title: "Containers", lessons: [dockerImages, dockerNetwork] }],
+    title: "System design (HLD)",
+    modules: [
+      { title: "Building blocks", lessons: [hldScale, hldCache, hldData] },
+      { title: "Case studies", lessons: [hldShortener] },
+    ],
   },
 ];
 

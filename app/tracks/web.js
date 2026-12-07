@@ -551,7 +551,7 @@ async function load() {
       body: "With no microtasks left, the loop takes **one** task from the task queue: the timer callback logs \"4\". A `setTimeout(…, 0)` means \"as soon as possible after the current work\", never \"now\".",
       key: "Timers run only when the stack is free.",
       output: ["1", "2", "3", "4"],
-      state: loop([job("timer", [0, 0.6], "log 4 (running)", "pool"), job("fetch", [1, 1.6], "fetch: waiting for network…", "meta")]),
+      state: loop([job("timer", [0, 0.6], "log 4 (running)", "pool"), job("fetch", [1, 1.6], "fetch: waiting…", "meta")]),
     },
     {
       short: "fetch",

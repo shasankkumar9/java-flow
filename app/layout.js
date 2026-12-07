@@ -6,7 +6,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"],
 
 export const metadata = {
   title: "Java Code Flow · by Shasank Kumar Sharma",
-  description: "See where Java variables, objects and strings live as code runs. Created by Shasank Kumar Sharma.",
+  description: "Java, Spring Boot, microservices and system design, shown step by step. Created by Shasank Kumar Sharma.",
   authors: [{ name: "Shasank Kumar Sharma" }],
   creator: "Shasank Kumar Sharma",
 };

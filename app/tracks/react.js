@@ -7,7 +7,7 @@ const jsx = (name, text) => ({ source: { name, lang: "js", code: text } });
 /* ---------- Components & JSX ---------- */
 
 export const reactJsx = {
-  id: "react-jsx",
+  id: "jsx-basics",
   tab: "Components & JSX",
   title: "Components return JSX; JSX becomes objects; objects become DOM",
   figure: "diagram",
@@ -196,7 +196,7 @@ const ctxTree = (mode) => {
 };
 
 export const reactContext = {
-  id: "react-context",
+  id: "context-api",
   tab: "Context API",
   title: "Context: share data without passing it through every layer",
   figure: "diagram",

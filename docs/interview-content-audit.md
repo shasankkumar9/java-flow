@@ -1,6 +1,6 @@
 # Interview section: content audit
 
-Scope: the `/interview` section of Java Code Flow (`app/interview/`). Numbers below come from the data files and the verifier (`node scripts/verify-interview.mjs`), not from estimates.
+Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers below come from the data files and the verifier (`node scripts/verify-interview.mjs`), not from estimates.
 
 ## What is in the bank
 
@@ -44,7 +44,7 @@ Scope: the `/interview` section of Java Code Flow (`app/interview/`). Numbers be
 - Objects are passed by *copy of the reference*, not "by reference".
 - React Router sample uses the v5 API; the entry shows v6.
 
-The full list is `grep -n "fix:" app/interview/data/*.js`.
+The full list is `grep -n "fix:" app/frontend/data/*.js`.
 
 ## Duplicates and variants
 

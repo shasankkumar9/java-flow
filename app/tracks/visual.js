@@ -185,7 +185,7 @@ export const loopsArrays = {
 const NAMES = ["Ada", "Jo", "Bob", "Cy", "Dee"];
 const stg = (id, col, title, note, lit, rows) => ({ id, at: [col, 0.5], pat: [0, col], w: 132, title, note, color: lit ? "engine" : "neutral", state: lit ? "active" : "", rows });
 const elt = (name, label, col, extra = {}) => ({ id: `e-${name}`, at: [col, 1.55], pat: [1, col], w: 80, h: 36, label, mono: true, color: extra.color || "pool", state: extra.state });
-const queue = (skip, ghost) => NAMES.filter((n) => !skip.includes(n)).map((n, i) => ({ id: `e-${n}`, at: [0, 1.4 + i * 0.3], pat: [1, (i) * 0.45], w: 70, h: 32, label: n, mono: true, color: ghost ? "muted" : "pool", state: ghost ? "ghost" : "" }));
+const queue = (skip, ghost) => NAMES.filter((n) => !skip.includes(n)).map((n, i) => ({ id: `e-${n}`, at: [0, 1.4 + i * 0.38], pat: [2, i * 0.45], w: 70, h: 32, label: n, mono: true, color: ghost ? "muted" : "pool", state: ghost ? "ghost" : "" }));
 const pipe = (lit, count, result, extra) => [
   stg("src", 0, "names", "source", lit === "src"),
   stg("filter", 1, "filter", "length == 3", lit === "filter"),
@@ -195,7 +195,7 @@ const pipe = (lit, count, result, extra) => [
   ...extra,
 ];
 const pipeEdges = (flowFrom) => [["src", "filter"], ["filter", "map"], ["map", "limit"], ["limit", "out"]].map(([from, to]) => ({ from, to, flow: from === flowFrom }));
-const SS = (nodes, flowFrom) => ({ grid: [5, 2.6], height: 420, pgrid: [2, 5], pch: 112, nodes, edges: pipeEdges(flowFrom) });
+const SS = (nodes, flowFrom) => ({ grid: [5, 3.4], height: 520, pgrid: [3, 5], pch: 112, nodes, edges: pipeEdges(flowFrom) });
 
 export const streams = {
   id: "streams",

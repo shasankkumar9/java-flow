@@ -3,10 +3,10 @@ import Player from "./Player";
 import Home from "./Home";
 import { course, lessons } from "./lessons";
 
-// The player knows nothing about Java: the course, its landing page and its storage namespace are passed in here.
 export default function Page() {
   return (
-    <Player course={course} lessons={lessons} brand="Java Code Flow" prefix="jcf" figureLabel="Memory diagram"
-      renderHome={(p) => <Home {...p} />} slots={{ headerLinks: <nav className="top-links" aria-label="Sections"><a className="top-link" href="/interview">Interview prep</a></nav> }} />
+    <Player course={course} lessons={lessons} section="/" prefix="jcf" figureLabel="Diagram"
+      renderHome={(p) => <Home {...p} course={course} lessons={lessons} title="Watch your code run."
+        lede="Java, Spring Boot, microservices and system design, shown step by step: what the code does and how the pieces talk to each other." />} />
   );
 }
