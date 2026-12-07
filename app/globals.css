@@ -117,12 +117,13 @@ code, .mono { font-family: var(--font-mono); }
 .module { padding: 2px 0 8px; }
 .module-title { margin: 6px 0 2px; padding: 0 10px 0 30px; font-size: 12px; font-weight: 500; color: var(--faint); }
 .lesson-link {
+  position: relative; /* keeps .sr-only inside the scrolling outline, or the whole page grows a scrollbar */
   width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px;
   min-height: 40px; padding: 6px 10px 6px 20px; border: 0; border-radius: 10px; background: none; text-align: left;
   color: var(--muted); font-size: 14.5px; transition: background 200ms var(--ease), color 200ms var(--ease);
 }
 .lesson-link[aria-current="page"] { background: color-mix(in oklab, var(--stack) 15%, transparent); color: var(--text); font-weight: 500; }
-.lesson-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
 .mark {
   width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
   border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums;
@@ -277,6 +278,7 @@ code, .mono { font-family: var(--font-mono); }
 .step-count { margin: 0; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .narration h2 { margin: 4px 0 8px; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 .narration .body { margin: 0; color: var(--muted); max-width: 65ch; }
+.narration .body + .body { margin-top: 10px; }
 .narration strong { color: var(--text); font-weight: 600; }
 .narration code { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); color: var(--text); }
 .key { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in oklab, var(--heap) 10%, var(--surface)); border: 1px solid color-mix(in oklab, var(--heap) 30%, transparent); color: var(--text); font-weight: 500; font-size: 15px; }
@@ -308,6 +310,14 @@ code, .mono { font-family: var(--font-mono); }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.4; }
 .btn.primary { background: var(--stack); border-color: var(--stack); color: var(--on-accent); font-weight: 600; }
+
+/* ---------- reading layout: a step with no diagram gets one wide column ---------- */
+
+.stage.reading { grid-template-columns: minmax(0, 780px); justify-content: center; }
+.stage.reading > .side { grid-column: 1; grid-row: 2; }
+.reading .narration { order: -1; padding: 22px 26px; }
+.reading .narration .body, .reading .step-list { font-size: 17px; line-height: 1.65; }
+.reading .code.source { flex: 0 0 auto; min-height: 0; max-height: 460px; }
 
 /* ---------- below 1100px the outline becomes a drawer ---------- */
 

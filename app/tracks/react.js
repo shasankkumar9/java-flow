@@ -429,3 +429,43 @@ export const reactMui = {
     },
   ],
 };
+
+/* ---------- Fetching from an API ---------- */
+
+const api = (view, note, extra = {}) => ({ grid: [3, 1.5], nodes: [
+  B("comp", [0, 0.25], "<User>", `id = ${extra.id || 1}`, "stack", { lit: extra.lit === "comp" }),
+  B("ui", [1.1, 0.25], "Screen", view, extra.bad ? "engine" : "heap", { lit: extra.lit === "ui", w: 180, rows: [R("loading", String(extra.loading ?? false)), R("error", extra.error || "null"), R("user", note)] }),
+  B("server", [2.3, 0.25], "API", extra.server || "/users/:id", "meta", { lit: extra.lit === "server", w: 170 }),
+], edges: extra.edges || [] });
+
+export const reactFetch = {
+  id: "react-fetch",
+  tab: "Fetching from an API",
+  title: "Loading, error, data and cancelling",
+  figure: "diagram",
+  legend: [["stack", "Component"], ["heap", "What the user sees"], ["meta", "Server"], ["engine", "Error"]],
+  files: jsx("User.jsx", `function User({ id }) {
+  const [state, setState] = useState({ loading: true });
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setState({ loading: true });
+    fetch(\`/users/\${id}\`, { signal: ctrl.signal })
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then((user) => setState({ user }))
+      .catch((error) => { if (error.name !== "AbortError") setState({ error }); });
+    return () => ctrl.abort();
+  }, [id]);
+
+  if (state.loading) return <p>Loading…</p>;
+  if (state.error) return <p>Could not load the user.</p>;
+  return <h1>{state.user.name}</h1>;
+}`),
+  steps: [
+    { short: "Loading", lines: [2, 14], title: "First render shows loading", body: "There is no data yet, so the component says so. The effect runs **after** this render.", key: "Render first, fetch after.", state: api("Loading…", "–", { loading: true, lit: "ui" }) },
+    { short: "Request", lines: [4, 5, 7], title: "The effect starts the request", body: "It runs on mount and whenever `id` changes. The `AbortController` is kept so this exact request can be cancelled.", key: "[id] = refetch when id changes.", state: api("Loading…", "–", { loading: true, lit: "server", edges: [{ from: "comp", to: "ui" }, { from: "ui", to: "server", flow: true, label: "GET" }] }) },
+    { short: "Data", lines: [8, 9, 16], title: "The answer arrives", body: "Setting state re-renders with the name. Check `res.ok`: `fetch` only rejects on network failure, not on `404` or `500`.", key: "A 404 is not a rejected promise.", state: api("Ada", "Ada", { lit: "ui", server: "200 OK", edges: [{ from: "server", to: "ui", flow: true }] }) },
+    { short: "Error", lines: [10, 15], title: "Failures have their own screen", body: "A bad status or a network problem ends in the error branch, not a spinner that never stops.", key: "Always handle loading, error and data.", state: api("Could not load", "–", { lit: "ui", bad: true, error: "500", server: "500", edges: [{ from: "server", to: "ui", flow: true, color: "dead" }] }) },
+    { short: "Abort", lines: [11, 12], title: "A new id cancels the old request", body: "Before the effect runs again, React calls the cleanup. Without it, a slow answer for user 1 could overwrite user 2.", key: "Clean up to avoid race conditions.", state: api("Loading…", "–", { id: 2, loading: true, lit: "comp", server: "request 1 aborted", edges: [{ from: "comp", to: "ui" }, { from: "ui", to: "server", flow: true, label: "GET 2" }] }) },
+  ],
+};

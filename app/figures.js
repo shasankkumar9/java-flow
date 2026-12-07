@@ -284,8 +284,8 @@ function diagramScene(st, portrait) {
     place = (n, c, r, h) => { const [x, y] = n.pat || [c, r]; const w = n.kind === "array" ? n.w : Math.min(n.w, cw - 10); return { x: 12 + (x + 0.5) * cw - w / 2, y: 12 + (y + 0.5) * ch - h / 2, w }; };
   } else {
     // rotated: grid columns become bands down the page, each as tall as its tallest box
-    const cw = 356 / rows;
-    const bands = Array.from({ length: Math.ceil(cols) }, (_, i) => Math.max(96, ...st.nodes.filter((n) => Math.min(Math.ceil(cols) - 1, Math.max(0, Math.round(n.at[0]))) === i).map((n) => nodeH({ w: 160, ...n }) + 32)));
+    const cw = 356 / rows, gap = (st.edges || []).some((e) => e.label) ? 56 : 32; // labelled arrows need room to show past their label
+    const bands = Array.from({ length: Math.ceil(cols) }, (_, i) => Math.max(96, ...st.nodes.filter((n) => Math.min(Math.ceil(cols) - 1, Math.max(0, Math.round(n.at[0]))) === i).map((n) => nodeH({ w: 160, ...n }) + gap)));
     const edgesY = bands.reduce((acc, b) => [...acc, acc[acc.length - 1] + b], [12]);
     const yAt = (c) => { const i = Math.min(Math.max(Math.floor(c), 0), bands.length - 1); return edgesY[i] + (c - i) * bands[i]; };
     W = 380; H = edgesY[edgesY.length - 1] + 12;

@@ -753,3 +753,144 @@ public Order place(Order o) {
     },
   ],
 };
+
+/* ---------- Dependency tree, scopes & Gradle ---------- */
+
+const dep = (id, at, title, note, color, lit, ghost) => B(id, at, title, note, color, { lit, ghost, w: 170 });
+const tree = (lit, notes = {}) => ({ grid: [3, 2], nodes: [
+  dep("app", [0, 0.5], "shop", "your project", "src", lit === "app"),
+  dep("web", [1.1, 0], "starter-web", notes.web || "you declared", "meta", lit === "web"),
+  dep("test", [1.1, 1], "starter-test", notes.test || "you declared", "neutral", lit === "test", lit === "package"),
+  dep("jack", [2.3, 0], "jackson", notes.jack || "came with web", "heap", lit === "jack"),
+], edges: [{ from: "app", to: "web", flow: lit === "web" }, { from: "app", to: "test", flow: lit === "test" }, { from: "web", to: "jack", flow: lit === "jack" }] });
+
+export const springDeps = {
+  id: "spring-deps",
+  tab: "Dependency tree, scopes & Gradle",
+  title: "What your two dependencies really pull in",
+  figure: "diagram",
+  legend: [["src", "Your project"], ["meta", "Direct"], ["heap", "Transitive"]],
+  files: X("pom.xml", `<dependency>
+  <artifactId>spring-boot-starter-web</artifactId>      <!-- scope: compile -->
+</dependency>
+<dependency>
+  <artifactId>spring-boot-starter-test</artifactId>
+  <scope>test</scope>
+</dependency>
+
+<!-- mvn dependency:tree -->
+<!-- Gradle:  implementation 'org.springframework.boot:spring-boot-starter-web'
+              testImplementation 'org.springframework.boot:spring-boot-starter-test' -->`),
+  steps: [
+    { short: "Direct", lines: [1, 2, 3], title: "You declare a few dependencies", body: "(`groupId` lines are left out here for space.) These are the **direct** dependencies of the project.", key: "Direct = written in your build file.", state: tree("web") },
+    { short: "Transitive", lines: [9], title: "They bring their own", body: "The web starter pulls in Spring MVC, Tomcat, Jackson and more. `mvn dependency:tree` prints the whole tree. If two paths ask for different versions, Maven picks the one **nearest** the root.", key: "Check the tree when versions clash.", state: tree("jack") },
+    { short: "Scopes", lines: [5, 6], title: "Scope says when a jar is available", body: "`compile` (the default) is there always. `test` only for tests, `runtime` is not needed to compile (a JDBC driver), and `provided` is supplied by the environment.", key: "Scope = which classpath gets it.", state: tree("test", { test: "scope: test" }) },
+    { short: "Package", lines: [6], title: "Test libraries stay out of the jar", body: "The packaged application contains compile and runtime dependencies. JUnit and Mockito are left behind.", key: "Ship only what runs.", state: tree("package", { test: "not packaged" }) },
+    { short: "Gradle", lines: [10, 11], title: "Gradle says the same in fewer lines", body: "`implementation` ≈ compile, `testImplementation` ≈ test, `runtimeOnly` ≈ runtime, `compileOnly` ≈ provided. One difference: on a version clash Gradle picks the **newest**.", key: "Same ideas, different words.", state: tree("app", { web: "implementation", test: "testImplementation" }) },
+  ],
+};
+
+/* ---------- JUnit 5 & Mockito ---------- */
+
+const ut = (lit, extra = {}) => ({ grid: [3, 1.4], nodes: [
+  B("test", [0, 0.2], "Test", extra.test || "JUnit 5", "src", { lit: lit === "test" }),
+  B("svc", [1.1, 0.2], "OrderService", "real object", "heap", { lit: lit === "svc", w: 170 }),
+  B("repo", [2.3, 0.2], "OrderRepository", extra.repo || "mock", extra.real ? "heap" : "meta", { lit: lit === "repo", w: 180, rows: extra.rows }),
+], edges: [{ from: "test", to: "svc", flow: lit === "svc" }, { from: "svc", to: "repo", flow: lit === "repo" }] });
+
+export const springTesting = {
+  id: "spring-testing",
+  tab: "JUnit 5 & Mockito",
+  title: "Unit tests replace the neighbours with mocks",
+  figure: "diagram",
+  legend: [["src", "Test"], ["heap", "Real code"], ["meta", "Mock"]],
+  files: J("OrderServiceTest.java", `@ExtendWith(MockitoExtension.class)
+class OrderServiceTest {
+  @Mock OrderRepository repo;
+  @InjectMocks OrderService service;
+
+  @Test
+  void totalAddsTax() {
+    when(repo.findById(1L)).thenReturn(Optional.of(new Order(100)));
+
+    int total = service.total(1L);
+
+    assertEquals(118, total);
+    verify(repo).findById(1L);
+  }
+}`),
+  steps: [
+    { short: "Mock", lines: [1, 3, 4], title: "A real service, a fake repository", body: "Mockito creates a stand-in for the repository and injects it into the service. No Spring context and no database, so the test takes milliseconds.", key: "Unit test = one class, neighbours faked.", state: ut("repo") },
+    { short: "Arrange", lines: [8], title: "Tell the mock what to answer", body: "`when(...).thenReturn(...)` scripts the repository. Without it the mock returns an empty value (`null`, `0` or an empty `Optional`).", key: "Arrange.", state: ut("repo", { rows: [R("1", "Order(100)", undefined, { hot: true })] }) },
+    { short: "Act", lines: [10], title: "Call the code under test", body: "The service runs its real logic, asks the mock for the order and adds tax.", key: "Act.", state: ut("svc", { rows: [R("1", "Order(100)")] }) },
+    { short: "Assert", lines: [12, 13], title: "Check the result and the interaction", body: "`assertEquals` checks the returned value. `verify` checks the service really asked the repository.", key: "Assert.", state: ut("test", { test: "118 ✓", rows: [R("1", "Order(100)")] }) },
+    { short: "Integration", lines: [1], title: "Integration tests use the real wiring", body: "`@SpringBootTest` starts the application context with real beans, often against a real database in a container. Slower, but it catches mapping, SQL and configuration mistakes that mocks hide.", key: "Many unit tests, fewer integration tests.", state: ut("repo", { test: "@SpringBootTest", repo: "real bean + DB", real: true }) },
+  ],
+};
+
+/* ---------- Request lifecycle ---------- */
+
+const STOPS = [["tomcat", "Tomcat", "gives it a thread", "neutral"], ["filters", "Filters", "security, logging", "meta"], ["ds", "DispatcherServlet", "finds the handler", "meta"], ["conv", "Converters", "JSON ⇄ object", "pool"], ["ctrl", "Controller", "your method", "heap"]];
+const cycle = (lit, back) => ({ grid: [3, 2], pgrid: [2, 3], pch: 120,
+  nodes: STOPS.map(([id, t, n, c], i) => ({ ...B(id, i < 3 ? [i, 0] : [i === 3 ? 2 : 1, 1], t, n, c, { lit: id === lit }), pat: [[0, 0], [1, 0], [1, 1], [0, 1], [0, 2]][i] })),
+  edges: STOPS.slice(1).map(([id], i) => (back ? { from: id, to: STOPS[i][0], flow: STOPS[i][0] === lit } : { from: STOPS[i][0], to: id, flow: id === lit })) });
+
+export const springRequest = {
+  id: "spring-request",
+  tab: "Request lifecycle",
+  title: "From socket to controller and back",
+  figure: "diagram",
+  legend: [["neutral", "Servlet container"], ["meta", "Spring web"], ["pool", "Conversion"], ["heap", "Your code"]],
+  files: J("UserController.java", `@RestController
+class UserController {
+
+  @PostMapping("/users")
+  UserDto create(@Valid @RequestBody NewUser body) {
+    return service.create(body);
+  }
+}
+// POST /users   {"name":"Ada"}`),
+  steps: [
+    { short: "Tomcat", lines: [9], title: "The server accepts the connection", body: "Embedded **Tomcat** parses the HTTP request and runs it on a thread from its pool (200 by default).", key: "One request, one thread.", state: cycle("tomcat") },
+    { short: "Filters", lines: [9], title: "Filters run first", body: "The filter chain sees every request: Spring Security, CORS, request logging. A filter can reject it here and Spring MVC never runs.", key: "Filters wrap everything.", state: cycle("filters") },
+    { short: "Dispatch", lines: [4], title: "DispatcherServlet picks the method", body: "It matches `POST /users` to `create` using the handler mappings, then runs any interceptors.", key: "One front door routes all requests.", state: cycle("ds") },
+    { short: "Convert", lines: [5], title: "JSON becomes a Java object", body: "A message converter (Jackson) reads the body into `NewUser`, then `@Valid` checks it. Failures become a `400` before your method runs.", key: "@RequestBody = converter + validation.", state: cycle("conv") },
+    { short: "Controller", lines: [6], title: "Your code runs", body: "The controller calls the service and returns a plain object. Exceptions can be turned into responses by `@ExceptionHandler`.", key: "Keep controllers thin.", state: cycle("ctrl") },
+    { short: "Response", lines: [5, 6], title: "And all the way back", body: "The return value is converted to JSON, then the response passes out through the filters and Tomcat writes it to the socket.", key: "Out the way it came in.", state: cycle("conv", true) },
+  ],
+};
+
+/* ---------- JWT ---------- */
+
+const jwt = (lit, extra = {}) => ({ grid: [3, 1.8], nodes: [
+  B("client", [0, 0.4], "Client", extra.client || "browser", "stack", { lit: lit === "client", rows: extra.token ? [R("", "token")] : undefined }),
+  B("token", [1.15, 0.4], "JWT", "signed, not encrypted", "pool", { lit: lit === "token", ghost: !extra.token, w: 190, rows: [R("1", "header: alg"), R("2", "claims: sub, exp"), R("3", "signature", undefined, { hot: extra.sig })] }),
+  B("api", [2.35, 0.4], "API", extra.api || "holds the keys", "meta", { lit: lit === "api", w: 170 }),
+], edges: extra.edges || [] });
+
+export const springJwt = {
+  id: "spring-jwt",
+  tab: "JWT authentication",
+  title: "JWT: the server checks a signature, not a session",
+  figure: "diagram",
+  legend: [["stack", "Client"], ["pool", "Token"], ["meta", "Server"], ["dead", "Rejected"]],
+  files: J("Auth.java", `// login: issue a short-lived token
+var claims = JwtClaimsSet.builder()
+    .subject(user.getName())
+    .expiresAt(Instant.now().plus(15, ChronoUnit.MINUTES))
+    .build();
+String token = encoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
+
+// every other request: verify it
+http.authorizeHttpRequests(a -> a.anyRequest().authenticated())
+    .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
+
+// client sends:  Authorization: Bearer <token>`),
+  steps: [
+    { short: "Login", lines: [1], title: "Credentials are checked once", body: "The client sends a username and password over HTTPS. This is the only request that carries the password.", key: "Password in, token out.", state: jwt("client", { edges: [{ from: "client", to: "api", flow: true }] }) },
+    { short: "Sign", lines: [2, 3, 4, 5, 6], title: "The server signs a token", body: "Three Base64URL parts: header, claims and **signature**. Anyone holding it can read the claims, so never put secrets in them.", key: "Signed means tamper-proof, not hidden.", state: jwt("token", { token: true, sig: true, edges: [{ from: "api", to: "token", flow: true }, { from: "token", to: "client" }] }) },
+    { short: "Send", lines: [12], title: "The client sends it every time", body: "Each request carries `Authorization: Bearer …`. The server stores no session, so any instance can handle it.", key: "Stateless authentication.", state: jwt("client", { token: true, edges: [{ from: "client", to: "api", flow: true }] }) },
+    { short: "Verify", lines: [9, 10], title: "Verify signature and expiry", body: "Spring recomputes or checks the signature with its key and rejects expired tokens. Change one character of the claims and the result is `401`.", key: "Trust the signature, not the sender.", state: jwt("api", { token: true, sig: true, api: "signature ✓ exp ✓", edges: [{ from: "token", to: "api", flow: true }] }) },
+    { short: "Expiry", lines: [4], title: "The catch: you cannot easily revoke it", body: "A stolen token works until it expires. Keep access tokens short-lived and use a revocable **refresh token** to get new ones.", key: "Short expiry limits the damage.", state: jwt("api", { token: true, client: "15 min later", api: "401 expired", edges: [{ from: "client", to: "api", flow: true, color: "dead" }] }) },
+  ],
+};

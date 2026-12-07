@@ -1,9 +1,11 @@
 import { hashMap, loopsArrays, streams, sqlJoins, sqlViews } from "./tracks/visual";
 import { collections, arrayList } from "./tracks/collections";
 import { webHtml, webCss, webFlex, webGrid, webJs, webArrays, webJson, webDom, webAsync } from "./tracks/web";
-import { reactJsx, reactHooks, reactVdom, reactContext, reactRouter, reactRedux, reactMui } from "./tracks/react";
-import { springMaven, springIoc, springBeans, springConfig, springJdbc, springOrm, springLayers, springJpaRepo, springRelations, springConditional, springSecurity, springLogging } from "./tracks/spring";
-import { sqlCrud, sqlConstraints, sqlSequences, sqlFilter, sqlAggregates } from "./tracks/sql";
+import { reactJsx, reactHooks, reactVdom, reactContext, reactRouter, reactRedux, reactMui, reactFetch } from "./tracks/react";
+import { springMaven, springIoc, springBeans, springConfig, springJdbc, springOrm, springLayers, springJpaRepo, springRelations, springConditional, springSecurity, springLogging, springDeps, springTesting, springRequest, springJwt } from "./tracks/spring";
+import { hashSet, erasure, executor, deadlock, memoryLeaks, records, optional, sealedTypes } from "./tracks/javaMore";
+import { gitCommits, gitMerge, dockerImages, dockerNetwork } from "./tracks/devops";
+import { sqlCrud, sqlConstraints, sqlSequences, sqlFilter, sqlAggregates, sqlTransactions, sqlIsolation } from "./tracks/sql";
 import { casting, strings, loopsMore, encapsulation, inheritance, overriding, interfaces, generics, functional, lambdas, consoleInput, fileIO } from "./tracks/java";
 
 // Lesson content. Each step is a full snapshot of what the figure shows, so steps can be visited in any order.
@@ -371,7 +373,7 @@ const jvm = {
     {
       short: "Engine",
       file: "bytecode",
-      lines: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+      lines: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
       title: "The execution engine runs the bytecode",
       body: "The **interpreter** starts running bytecode immediately, one instruction at a time. Methods that run often get compiled by the **JIT compiler** into native machine code, which the CPU runs much faster.",
       key: "Java starts fast (interpreter) and gets faster as it runs (JIT).",
@@ -877,10 +879,11 @@ export const course = [
   {
     title: "Advanced Java",
     modules: [
-      { title: "Collections & generics", lessons: [collections, arrayList, hashMap, generics] },
+      { title: "Collections & generics", lessons: [collections, arrayList, hashMap, hashSet, generics, erasure] },
       { title: "Functional Java", lessons: [functional, lambdas, streams] },
       { title: "Input & output", lessons: [consoleInput, fileIO] },
-      { title: "Memory & concurrency", lessons: [gc, threads] },
+      { title: "Memory & concurrency", lessons: [gc, memoryLeaks, threads, executor, deadlock] },
+      { title: "Modern Java", lessons: [records, optional, sealedTypes] },
     ],
   },
   {
@@ -888,14 +891,15 @@ export const course = [
     modules: [
       { title: "Tables & data", lessons: [sqlCrud, sqlConstraints, sqlSequences] },
       { title: "Queries", lessons: [sqlFilter, sqlAggregates, sqlJoins, sqlViews] },
+      { title: "Transactions", lessons: [sqlTransactions, sqlIsolation] },
     ],
   },
   {
     title: "Spring Boot",
     modules: [
-      { title: "Foundations", lessons: [springMaven, springIoc, springBeans, springConfig] },
+      { title: "Foundations", lessons: [springMaven, springDeps, springIoc, springBeans, springConfig, springRequest] },
       { title: "Data access", lessons: [springJdbc, springOrm, springLayers, springJpaRepo, springRelations] },
-      { title: "Production", lessons: [springConditional, springSecurity, springLogging] },
+      { title: "Production", lessons: [springConditional, springSecurity, springJwt, springTesting, springLogging] },
     ],
   },
   {
@@ -909,8 +913,16 @@ export const course = [
     title: "React",
     modules: [
       { title: "Core", lessons: [reactJsx, reactHooks, reactVdom] },
-      { title: "App architecture", lessons: [reactContext, reactRouter, reactRedux, reactMui] },
+      { title: "App architecture", lessons: [reactContext, reactRouter, reactRedux, reactMui, reactFetch] },
     ],
+  },
+  {
+    title: "Git",
+    modules: [{ title: "Version control", lessons: [gitCommits, gitMerge] }],
+  },
+  {
+    title: "Docker",
+    modules: [{ title: "Containers", lessons: [dockerImages, dockerNetwork] }],
   },
 ];
 

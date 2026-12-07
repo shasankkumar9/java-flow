@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Code, Rich } from "../Player";
+import { Code, Prose, Rich } from "../Player";
 import { ITEMS } from "./data";
 import { LEVELS, TRACKS, TYPES } from "./schema";
 import { Actions } from "./Actions";
@@ -96,7 +96,7 @@ export default function Revise({ preset, store, onExit, onOpen }) {
 
           <div className="rv-grid">
             <section className="rv-card" aria-label="Question">
-              <h2 className="rv-q">{it.question}</h2>
+              <h2 className="rv-q"><Rich text={it.question} /></h2>
               {it.code && <div className="code"><pre className="plain" translate="no"><Code code={it.code} lang="js" /></pre></div>}
               {stage === 0 && <p className="rv-hint-line">{it.type === "output" ? "Predict the output, then press Space." : "Answer out loud, then press Space."}</p>}
             </section>
@@ -106,15 +106,15 @@ export default function Revise({ preset, store, onExit, onOpen }) {
                 <button className="rv-reveal" onClick={advance}>Reveal answer <kbd>Space</kbd></button>
               ) : (
                 <>
-                  <p className="rv-short"><Rich text={it.short} /></p>
+                  <Prose text={it.short} className="rv-short" />
                   {it.hint && <p className="key"><Rich text={it.hint} /></p>}
                   {it.out && <div className="code console"><div className="code-head"><span>Output</span></div><pre translate="no">{it.out.length ? it.out.join("\n") : " "}</pre></div>}
                   {stage === 1 ? (
                     (it.why || it.trap || it.fu) && <button className="btn" onClick={advance}>Show why, trap and follow-ups</button>
                   ) : (
                     <div className="rv-more">
-                      {it.why && <><h3>Why</h3><p><Rich text={it.why} /></p></>}
-                      {it.trap && <><h3>Trap</h3><p><Rich text={it.trap} /></p></>}
+                      {it.why && <><h3>Why</h3><Prose text={it.why} /></>}
+                      {it.trap && <><h3>Trap</h3><Prose text={it.trap} /></>}
                       {it.fu?.length > 0 && <><h3>Follow-ups</h3><ul>{it.fu.map((f, k) => <li key={k}><Rich text={f} /></li>)}</ul></>}
                     </div>
                   )}

@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Figure, buildScene } from "./figures";
+import { paragraphs, splitRich } from "./text";
 
 // Tiny per-language highlighter: each rule is [pattern, class]; patterns contain no capturing groups.
 const W = (words, flags = "") => [`\\b(?:${words})\\b`, "tk-k", flags];
@@ -11,6 +12,8 @@ const LANGS = {
   html: [["<!--.*?-->", "tk-c"], ['"[^"]*"', "tk-s"], ["</?[A-Za-z][\\w-]*>?|/?>", "tk-k"], ["\\b[a-z-]+(?==)", "tk-t"]],
   css: [["/\\*.*?\\*/", "tk-c"], ['"[^"]*"', "tk-s"], ["[.#][A-Za-z_][\\w-]*", "tk-t"], ["\\b[a-z-]+(?=\\s*:)", "tk-k"], ["\\b\\d+(?:\\.\\d+)?(?:px|rem|em|fr|%)?", "tk-n"]],
   xml: [["<!--.*?-->", "tk-c"], ['"[^"]*"', "tk-s"], ["</?[A-Za-z][\\w.:-]*>?|/?>", "tk-k"]],
+  sh: [["#.*$", "tk-c"], ['"[^"]*"', "tk-s"], ["'[^']*'", "tk-s"], ["^(?:git|docker|mvn|FROM|COPY|RUN|ENTRYPOINT|CMD|WORKDIR|EXPOSE)\\b", "tk-k"], ["\\s--?[A-Za-z][\\w=-]*", "tk-t"]],
+  yml: [["#.*$", "tk-c"], ['"[^"]*"', "tk-s"], ["^\\s*[\\w.-]+(?=:)", "tk-t"], ["\\b\\d+(?:\\.\\d+)?s?\\b", "tk-n"]],
   props: [["#.*$", "tk-c"], ["^[\\w.-]+(?==)", "tk-t"], ["\\b\\d+\\b", "tk-n"]],
 };
 const RES = Object.fromEntries(Object.entries(LANGS).map(([k, rules]) => [k, [new RegExp(rules.map((r) => `(${r[0]})`).join("|"), "gm" + (rules.some((r) => r[2] === "i") ? "i" : "")), rules.map((r) => r[1])]]));
@@ -29,12 +32,17 @@ export function Code({ code, lang = "java" }) {
   return parts;
 }
 
-// `code` and **bold** inside narration strings
+// `code`, **bold** and *italic* inside narration strings
 export function Rich({ text }) {
-  return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((s, i) =>
-    s.startsWith("`") ? <code key={i}>{s.slice(1, -1)}</code> : s.startsWith("**") ? <strong key={i}>{s.slice(2, -2)}</strong> : <Fragment key={i}>{s}</Fragment>
+  return splitRich(text).map((s, i) =>
+    i % 2 === 0 ? <Fragment key={i}>{s}</Fragment>
+      : s.startsWith("`") ? <code key={i}>{s.slice(1, -1)}</code>
+      : s.startsWith("**") ? <strong key={i}><Rich text={s.slice(2, -2)} /></strong>
+      : <em key={i}>{s.slice(1, -1)}</em>
   );
 }
+
+export const Prose = ({ text, className }) => paragraphs(text).map((p, i) => <p key={i} className={className}><Rich text={p} /></p>);
 
 // Drag handle between two columns. `side` names the column it sizes: "prev" grows as you drag right, "next" as you drag left.
 // Starts from the rendered width, so CSS clamps never leave a dead zone where dragging does nothing.
@@ -160,7 +168,8 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
       const el = nav?.querySelector('.lesson-link[aria-current="page"]');
       if (!el) return;
       const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
-      if (r.top >= n.top + 48 && r.bottom <= n.bottom - 48) return;
+      const pinned = nav.querySelector(".qfilter")?.offsetHeight || 0; // sticky search covers the top of the outline
+      if (r.top >= n.top + pinned + 48 && r.bottom <= n.bottom - 48) return;
       const smooth = !firstScroll.current && !matchMedia("(prefers-reduced-motion: reduce)").matches;
       nav.scrollTo({ top: nav.scrollTop + r.top - n.top - nav.clientHeight / 2 + r.height / 2, behavior: smooth ? "smooth" : "auto" });
       firstScroll.current = false;
@@ -237,7 +246,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [home]);
+  }, [home, !!lessons[li].figure]);
   // keep the highlighted code line in view when the code panel scrolls on its own
   useEffect(() => {
     const pre = document.querySelector(".code.source pre");
@@ -254,7 +263,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
   // Pick the figure layout that draws biggest in the space the panel actually has. Decided per lesson
   // (using each layout's largest step) so the diagram never flips orientation between steps.
   const tallFigure = useMemo(() => {
-    if (portrait) return true;
+    if (portrait || !lesson.figure) return true;
     if (!figBox) return false;
     const fit = (tall) => {
       const sc = lesson.steps.map((s) => buildScene(lesson.figure, s.state, tall));
@@ -262,9 +271,10 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
     };
     return fit(true) > fit(false) * 1.15;
   }, [portrait, figBox, lesson]);
-  const scene = buildScene(lesson.figure, step.state, tallFigure);
+  const scene = lesson.figure && buildScene(lesson.figure, step.state, tallFigure); // no figure = reading layout
   const nextIdx = edge(1);
-  const nextLabel = last ? (nextIdx >= 0 ? `Next ${unit.replace(/s$/, "")}: ${lessons[nextIdx].tab}` : "Done") : `Next: ${lesson.steps[si + 1].short}`;
+  const nextTab = nextIdx >= 0 ? lessons[nextIdx].tab.replace(/[`*]/g, "") : "";
+  const nextLabel = last ? (nextIdx >= 0 ? `Next ${unit.replace(/s$/, "")}${nextTab.length > 28 ? "" : `: ${nextTab}`}` : "Done") : `Next: ${lesson.steps[si + 1].short}`;
 
   return (
     <div className={home ? "app is-home" : "app"} style={{ "--nav-w": `${widths.nav}px`, "--side-w": `${widths.side}px` }}>
@@ -278,7 +288,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
           </button>
         )}
         <button className="brand" onClick={goHome} disabled={home}>{brand}</button>
-        {!home && <span className="crumb">{course[trackOf(li)].modules.find((m) => m.lessons.includes(lesson)).title} <span aria-hidden="true">/</span> {lesson.tab}</span>}
+        {!home && <span className="crumb">{course[trackOf(li)].modules.find((m) => m.lessons.includes(lesson)).title} <span aria-hidden="true">/</span> <Rich text={lesson.tab} /></span>}
         {!home && <span className="progress">{done.size} of {lessons.length} {unit} done</span>}
         {typeof slots.headerLinks === "function" ? slots.headerLinks({ goHome }) : slots.headerLinks}
         <ThemeToggle />
@@ -315,7 +325,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
                           <li key={l.id}>
                             <button className="lesson-link" aria-current={i === li ? "page" : undefined} onClick={() => open(i)}>
                               <span className={`${done.has(l.id) ? "mark done" : "mark"} ${slots.markClass?.(l) || ""}`} aria-hidden="true">{done.has(l.id) ? <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg> : slots.markLabel ? slots.markLabel(l, i) : i + 1}</span>
-                              <span className="lesson-name">{l.tab}</span>
+                              <span className="lesson-name"><Rich text={l.tab} /></span>
                               <span className="steps">{l.steps.length}</span>
                               <span className="sr-only">{` steps${done.has(l.id) ? ", completed" : ""}`}</span>
                             </button>
@@ -333,9 +343,9 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
       </nav>
       <Resizer label="Resize course outline" side="prev" value={widths.nav} onChange={resize("nav")} />
 
-      <main className="stage">
-        <h1 className="lesson-title">{lesson.title}</h1>
-        <section className="figure-panel" aria-label={figureLabel}>
+      <main className={scene ? "stage" : "stage reading"}>
+        <h1 className="lesson-title"><Rich text={lesson.title} /></h1>
+        {scene && <><section className="figure-panel" aria-label={figureLabel}>
           <div className="figure-wrap" ref={figRef}>
             <Figure key={lesson.id} scene={scene} label={`${step.title}. ${step.key || ""}`} />
           </div>
@@ -343,7 +353,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
             {lesson.legend.map(([c, t]) => <li key={c} className={`c-${c}`}><span className={c === "ref" || c === "impl" ? "swatch line" : "swatch"} />{t}</li>)}
           </ul>
         </section>
-        <Resizer label="Resize code panel" side="next" value={widths.side} onChange={resize("side")} />
+        <Resizer label="Resize code panel" side="next" value={widths.side} onChange={resize("side")} /></>}
 
         <aside className="side">
           {file && <div className="code source" aria-label={file.name}>
@@ -367,8 +377,8 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
 
           <article className="narration" aria-live="polite">
             <p className="step-count">Step {si + 1} of {lesson.steps.length}</p>
-            <h2>{step.title}</h2>
-            <p className="body"><Rich text={step.body} /></p>
+            <h2><Rich text={step.title} /></h2>
+            <Prose text={step.body} className="body" />
             {step.list && <ul className="step-list">{step.list.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>}
             {step.key && <p className="key"><Rich text={step.key} /></p>}
             {slots.narrationExtra?.(lesson, step)}

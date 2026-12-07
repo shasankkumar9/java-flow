@@ -1,1 +1,26 @@
-{"0": "Java Basics Track", "1": "Lesson Registry & Core Java", "2": "Memory Visualizer Track", "3": "Spring Track", "4": "Web HTML/CSS Track", "5": "Figure Rendering Engine", "6": "React Track", "7": "Next.js Shell & Config", "8": "SQL Track", "9": "Collections Track"}
+{
+  "0": "java.js",
+  "1": "lessons.js",
+  "2": "visual.js",
+  "3": "spring.js",
+  "4": "tracks/web.js",
+  "5": "figures.js",
+  "6": "tracks/react.js",
+  "7": "package.json",
+  "8": "sql.js",
+  "9": "collections.js",
+  "10": "javaMore.js",
+  "11": "Player.js",
+  "12": "schema.js",
+  "13": "interview/page.js",
+  "14": "ng.js",
+  "15": "figs.js",
+  "16": "Dash.js",
+  "17": "B",
+  "18": "index.js",
+  "19": "Revise.js",
+  "20": "Interview section: content audit",
+  "21": "rmach.js",
+  "22": "interview/layout.js",
+  "23": "verify-lessons.mjs"
+}

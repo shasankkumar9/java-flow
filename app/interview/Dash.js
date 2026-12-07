@@ -4,6 +4,7 @@ import { course, lessons } from "./build";
 import { LEVELS, TRACKS, TYPES } from "./schema";
 import { PRESETS } from "./Revise";
 import { SearchBox, matchText } from "./Filters";
+import { Rich } from "../Player";
 
 const idx = Object.fromEntries(lessons.map((l, i) => [l.id, i]));
 const byId = Object.fromEntries(ITEMS.map((it) => [it.id, it]));
@@ -19,7 +20,7 @@ function Row({ it, onOpen, store }) {
     <li>
       <button className="qrow" onClick={() => onOpen(idx[it.id], 0)}>
         <span className={`mark ${s === "m" ? "done" : s === "r" ? "r" : ""}`} aria-hidden="true">{TYPES[it.type].mark}</span>
-        <span className="qrow-main"><span className="qrow-q">{it.question}</span><span className="qrow-meta">{meta(it)}</span></span>
+        <span className="qrow-main"><span className="qrow-q"><Rich text={it.question} /></span><span className="qrow-meta">{meta(it)}</span></span>
         {store.bm.has(it.id) && <span className="sr-only">, bookmarked</span>}
       </button>
     </li>
@@ -40,7 +41,7 @@ export default function Dash({ done, resume, onOpen, onRevise, store, q, setQ })
       <section className="hero">
         <div className="hero-copy">
           <h1>Frontend interview quick reference.</h1>
-          <p className="lede">{total} questions on JavaScript, React, Redux, APIs, TypeScript and Angular. Every one steps through the answer, why it works, the trap and the likely follow-up, with the same diagrams as the Java course.</p>
+          <p className="lede">{total} questions on JavaScript, React, Redux, APIs, TypeScript and Angular. Every one steps through the answer, why it works, the trap and the likely follow-up. The classic mechanisms also get animated diagrams.</p>
           <div className="hero-actions">
             <button className="btn primary" onClick={() => onRevise("last15")}>Last 15 minutes</button>
             <button className="btn" onClick={() => onRevise("output")}>Output practice</button>

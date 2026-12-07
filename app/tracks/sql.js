@@ -325,3 +325,55 @@ SELECT name FROM employees WHERE dept = 'Ops';`),
   ],
 };
 
+
+/* ---------- Transactions & isolation ---------- */
+
+const acct = (ada, bo, note, x = {}) => T("acct", [1, 0], "accounts", note, [x.ada ? hot(["Ada", ada]) : ["Ada", ada], x.bo ? hot(["Bo", bo]) : ["Bo", bo]], { w: 180 });
+const tx = (id, col, note, color = "engine") => Q(id, [col, 0], id === "t1" ? "Transaction 1" : "Transaction 2", note, { color, state: note === "idle" ? "" : "active" });
+const txState = (nodes, edges = []) => ({ grid: [3, 1], height: 320, nodes, edges });
+
+export const sqlTransactions = {
+  id: "sql-transactions",
+  tab: "Transactions",
+  title: "BEGIN, COMMIT, ROLLBACK: all or nothing",
+  figure: "diagram",
+  legend: [["engine", "Transaction"], ["heap", "Table"], ["dead", "Failed"]],
+  files: sql("transfer.sql", `BEGIN;
+UPDATE accounts SET balance = balance - 50 WHERE name = 'Ada';
+UPDATE accounts SET balance = balance + 50 WHERE name = 'Bo';
+COMMIT;
+
+-- if anything fails in between:
+ROLLBACK;`),
+  steps: [
+    { short: "Begin", lines: [1], title: "Group statements into one unit", body: "Moving money takes two updates. A **transaction** makes them succeed or fail together.", key: "Atomic = all or nothing.", state: txState([tx("t1", 0, "BEGIN"), acct(100, 20, "committed data")], [{ from: "t1", to: "acct" }]) },
+    { short: "Debit", lines: [2], title: "Changes are private until commit", body: "Transaction 1 sees Ada at 50, but others still see **100**. PostgreSQL never shows uncommitted data.", key: "No dirty reads.", state: txState([tx("t1", 0, "sees Ada = 50"), acct(100, 20, "others see this"), tx("t2", 2, "sees Ada = 100", "pool")], [{ from: "t1", to: "acct", flow: true }, { from: "t2", to: "acct" }]) },
+    { short: "Commit", lines: [3, 4], title: "COMMIT publishes both at once", body: "Both balances change in the same instant for everyone else, and the change survives a crash.", key: "Durable once committed.", state: txState([tx("t1", 0, "COMMIT"), acct(50, 70, "committed data", { ada: true, bo: true }), tx("t2", 2, "now sees 50 / 70", "pool")], [{ from: "t1", to: "acct", flow: true }, { from: "t2", to: "acct" }]) },
+    { short: "Rollback", lines: [7], title: "ROLLBACK undoes everything", body: "If the second update fails, rolling back discards the first one too. No money vanishes.", key: "A half-done transfer never exists.", state: txState([tx("t1", 0, "ROLLBACK", "dead"), acct(100, 20, "unchanged")], [{ from: "t1", to: "acct", color: "dead" }]) },
+  ],
+};
+
+export const sqlIsolation = {
+  id: "sql-isolation",
+  tab: "Isolation & lost updates",
+  title: "Two transactions, one row",
+  figure: "diagram",
+  legend: [["engine", "Transaction 1"], ["pool", "Transaction 2"], ["heap", "Table"], ["dead", "Update lost"]],
+  files: sql("withdraw.sql", `-- default level in PostgreSQL: READ COMMITTED
+SELECT balance FROM accounts WHERE name = 'Ada';     -- both read 100
+UPDATE accounts SET balance = 90 WHERE name = 'Ada'; -- T1: 100 - 10
+UPDATE accounts SET balance = 70 WHERE name = 'Ada'; -- T2: 100 - 30
+
+-- safe: let the database do the maths
+UPDATE accounts SET balance = balance - 30 WHERE name = 'Ada';
+
+-- or lock the row while you decide
+SELECT balance FROM accounts WHERE name = 'Ada' FOR UPDATE;`),
+  steps: [
+    { short: "Both read", lines: [2], title: "Both read the same value", body: "Two withdrawals run at once and each reads a balance of 100 into the application.", key: "The read is already stale-prone.", state: txState([tx("t1", 0, "read 100"), acct(100, 20, "committed data"), tx("t2", 2, "read 100", "pool")], [{ from: "t1", to: "acct", flow: true }, { from: "t2", to: "acct", flow: true }]) },
+    { short: "T1 writes", lines: [3], title: "Transaction 1 saves 90", body: "It computed `100 - 10` in application code and commits.", key: "Read, calculate, write.", state: txState([tx("t1", 0, "writes 90"), acct(90, 20, "after T1", { ada: true }), tx("t2", 2, "still holds 100", "pool")], [{ from: "t1", to: "acct", flow: true }, { from: "t2", to: "acct" }]) },
+    { short: "Lost", lines: [4], title: "Transaction 2 overwrites it", body: "T2 writes `100 - 30 = 70`. The balance should be 60: T1's withdrawal has disappeared. This is a **lost update**.", key: "READ COMMITTED does not stop this.", state: txState([tx("t1", 0, "its -10 is gone", "dead"), acct(70, 20, "should be 60", { ada: true }), tx("t2", 2, "writes 70", "pool")], [{ from: "t2", to: "acct", flow: true, color: "dead" }]) },
+    { short: "Atomic", lines: [7], title: "Fix 1: update relative to the current value", body: "`balance = balance - 30` makes the second writer wait for the row, then apply its change to the **new** value.", key: "Do the arithmetic in SQL.", state: txState([tx("t1", 0, "balance - 10"), acct(60, 20, "correct", { ada: true }), tx("t2", 2, "balance - 30", "pool")], [{ from: "t1", to: "acct" }, { from: "t2", to: "acct", flow: true }]) },
+    { short: "Lock", lines: [10], title: "Fix 2: lock the row", body: "`FOR UPDATE` blocks other writers until you commit. Alternatively use `REPEATABLE READ` and retry when PostgreSQL reports a serialization failure.", key: "Lock, or detect and retry.", state: txState([tx("t1", 0, "holds row lock"), acct(100, 20, "Ada locked", { ada: true }), tx("t2", 2, "waits", "pool")], [{ from: "t1", to: "acct", flow: true, label: "lock" }, { from: "t2", to: "acct" }]) },
+  ],
+};

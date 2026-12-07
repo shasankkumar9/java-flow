@@ -1,27 +1,27 @@
 {
   "app/figures.js": {
-    "mtime": 1796026123.0350091,
-    "seen": 1796029704.0080543,
-    "ast_hash": "9b8e487dcad14790822b4684ae058d9c",
-    "semantic_hash": "9b8e487dcad14790822b4684ae058d9c"
+    "mtime": 1796646937.2278976,
+    "seen": 1796647908.8529663,
+    "ast_hash": "7fc3389f2512da84ca3b85e83744454b",
+    "semantic_hash": ""
   },
   "app/layout.js": {
-    "mtime": 1796026123.0368,
-    "seen": 1796029704.008059,
-    "ast_hash": "46e4d27c4b1a3b57074b05a5f0117f1d",
-    "semantic_hash": "46e4d27c4b1a3b57074b05a5f0117f1d"
+    "mtime": 1796130401.6186688,
+    "seen": 1796647908.8529944,
+    "ast_hash": "a1ccda040800a8a56f3de2ec514f82e1",
+    "semantic_hash": ""
   },
   "app/lessons.js": {
-    "mtime": 1796026123.0368,
-    "seen": 1796029704.008061,
-    "ast_hash": "2181f3adaea72e421a55758822292590",
-    "semantic_hash": "2181f3adaea72e421a55758822292590"
+    "mtime": 1796647133.4866025,
+    "seen": 1796647908.8529963,
+    "ast_hash": "e07d26ee12c15df826110cf530a510a7",
+    "semantic_hash": ""
   },
   "app/page.js": {
-    "mtime": 1796026123.0378916,
-    "seen": 1796029704.0080621,
-    "ast_hash": "84cf5dbd9de08658700b38ee528344f0",
-    "semantic_hash": "84cf5dbd9de08658700b38ee528344f0"
+    "mtime": 1796644245.0555696,
+    "seen": 1796647908.8529978,
+    "ast_hash": "d697944fbb0584b037254917b4d05944",
+    "semantic_hash": ""
   },
   "app/tracks/collections.js": {
     "mtime": 1796026123.03938,
@@ -36,22 +36,22 @@
     "semantic_hash": "bc05e8dd1772e36917e15bd533605429"
   },
   "app/tracks/react.js": {
-    "mtime": 1796026123.0403821,
-    "seen": 1796029704.008066,
-    "ast_hash": "9e61af08577c42d7849e098b32acea6c",
-    "semantic_hash": "9e61af08577c42d7849e098b32acea6c"
+    "mtime": 1796647446.8779182,
+    "seen": 1796647908.8530104,
+    "ast_hash": "0a0fc93b036a03bda3886d41c7890ddf",
+    "semantic_hash": ""
   },
   "app/tracks/spring.js": {
-    "mtime": 1796026123.0413837,
-    "seen": 1796029704.0080674,
-    "ast_hash": "66d3db2ea16cb706b2aed188b583f78b",
-    "semantic_hash": "66d3db2ea16cb706b2aed188b583f78b"
+    "mtime": 1796647814.0782833,
+    "seen": 1796647908.8530123,
+    "ast_hash": "61ce286999e09151cbf28382c7bbb877",
+    "semantic_hash": ""
   },
   "app/tracks/sql.js": {
-    "mtime": 1796026123.0423844,
-    "seen": 1796029704.0080683,
-    "ast_hash": "fb007bf1eae9a3a6229c70b738739275",
-    "semantic_hash": "fb007bf1eae9a3a6229c70b738739275"
+    "mtime": 1796647099.1074266,
+    "seen": 1796647908.8530135,
+    "ast_hash": "ff6bfd11adeb1ebae2f7dcde28040777",
+    "semantic_hash": ""
   },
   "app/tracks/visual.js": {
     "mtime": 1796026123.0433831,
@@ -60,15 +60,237 @@
     "semantic_hash": "ebc11e503f4eff036ac16ba937b6d82f"
   },
   "app/tracks/web.js": {
-    "mtime": 1796026123.0439973,
-    "seen": 1796029704.0080705,
-    "ast_hash": "d445605240e5008fce85a33708c6d3d9",
-    "semantic_hash": "d445605240e5008fce85a33708c6d3d9"
+    "mtime": 1796644245.05693,
+    "seen": 1796647908.8530166,
+    "ast_hash": "c943596b1167dfe83471115ce63283ff",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1796026123.0462668,
     "seen": 1796029704.008072,
     "ast_hash": "9e7c708a18aa66c5107ef049040044aa",
     "semantic_hash": "9e7c708a18aa66c5107ef049040044aa"
+  },
+  "app/Home.js": {
+    "mtime": 1796130400.4002612,
+    "seen": 1796647908.852958,
+    "ast_hash": "e1e1e6b378c5e922e0da35ddc551452c",
+    "semantic_hash": ""
+  },
+  "app/Player.js": {
+    "mtime": 1796647099.2904947,
+    "seen": 1796647908.8529625,
+    "ast_hash": "607b1e252a7a9348c2b123e22013d3f2",
+    "semantic_hash": ""
+  },
+  "app/interview/Actions.js": {
+    "mtime": 1796644245.0352042,
+    "seen": 1796647908.8529685,
+    "ast_hash": "6c46d35d2414040a3420cb9f04125623",
+    "semantic_hash": ""
+  },
+  "app/interview/Dash.js": {
+    "mtime": 1796646879.3169863,
+    "seen": 1796647908.8529696,
+    "ast_hash": "380419ae62910f28ee09e131c0b56e8e",
+    "semantic_hash": ""
+  },
+  "app/interview/Filters.js": {
+    "mtime": 1796646937.2253902,
+    "seen": 1796647908.8529708,
+    "ast_hash": "79381bb041ae78af8cad8369b8bde3ab",
+    "semantic_hash": ""
+  },
+  "app/interview/Revise.js": {
+    "mtime": 1796646879.3179953,
+    "seen": 1796647908.8529718,
+    "ast_hash": "548a9aa04d21b84ae0583cebe1653008",
+    "semantic_hash": ""
+  },
+  "app/interview/build.js": {
+    "mtime": 1796646879.3169863,
+    "seen": 1796647908.8529725,
+    "ast_hash": "5cc78edcaac6c4004174b39857ae9739",
+    "semantic_hash": ""
+  },
+  "app/interview/data/algo.js": {
+    "mtime": 1796644245.0393667,
+    "seen": 1796647908.8529735,
+    "ast_hash": "d3e46423ea0332cf6567ae05d77e9180",
+    "semantic_hash": ""
+  },
+  "app/interview/data/api.js": {
+    "mtime": 1796644245.0393667,
+    "seen": 1796647908.8529744,
+    "ast_hash": "5200406467f7d5cae43dc426beccd65a",
+    "semantic_hash": ""
+  },
+  "app/interview/data/async.js": {
+    "mtime": 1796644245.0407481,
+    "seen": 1796647908.8529756,
+    "ast_hash": "2b4e48fb5fca929fe5e03c3885acb23a",
+    "semantic_hash": ""
+  },
+  "app/interview/data/hooks.js": {
+    "mtime": 1796644245.0407481,
+    "seen": 1796647908.8529768,
+    "ast_hash": "136729a98f2c4e1694fa46e42abd0d5b",
+    "semantic_hash": ""
+  },
+  "app/interview/data/index.js": {
+    "mtime": 1796644245.0422359,
+    "seen": 1796647908.852978,
+    "ast_hash": "e4a93f718b0138d120c9c5d42eaf0b9d",
+    "semantic_hash": ""
+  },
+  "app/interview/data/js.js": {
+    "mtime": 1796644245.0433016,
+    "seen": 1796647908.852979,
+    "ast_hash": "1912e7456dc51bfcb2c16888ef31cf97",
+    "semantic_hash": ""
+  },
+  "app/interview/data/ng.js": {
+    "mtime": 1796644245.0446568,
+    "seen": 1796647908.85298,
+    "ast_hash": "eba26886c93fdee4452a872b4c3b3667",
+    "semantic_hash": ""
+  },
+  "app/interview/data/out.js": {
+    "mtime": 1796644245.0456545,
+    "seen": 1796647908.852981,
+    "ast_hash": "40a0aee330da02130426b5d8f9b61d91",
+    "semantic_hash": ""
+  },
+  "app/interview/data/poly.js": {
+    "mtime": 1796644245.0456545,
+    "seen": 1796647908.852982,
+    "ast_hash": "85ae89b690fa395facb16162609f8133",
+    "semantic_hash": ""
+  },
+  "app/interview/data/react.js": {
+    "mtime": 1796644245.0471637,
+    "seen": 1796647908.852983,
+    "ast_hash": "96a162985b7ef581eabc418c13733d9b",
+    "semantic_hash": ""
+  },
+  "app/interview/data/redux.js": {
+    "mtime": 1796644245.0481706,
+    "seen": 1796647908.8529837,
+    "ast_hash": "8d1b702e6fa64953f79d11a52b34bdb7",
+    "semantic_hash": ""
+  },
+  "app/interview/data/rmach.js": {
+    "mtime": 1796644245.0491703,
+    "seen": 1796647908.852985,
+    "ast_hash": "4e7f704f5535a41f69c90b8de7df5f4d",
+    "semantic_hash": ""
+  },
+  "app/interview/data/rperf.js": {
+    "mtime": 1796644245.0491703,
+    "seen": 1796647908.8529856,
+    "ast_hash": "820304002a5cdc60add384ab499c91d8",
+    "semantic_hash": ""
+  },
+  "app/interview/data/ts.js": {
+    "mtime": 1796644245.0506763,
+    "seen": 1796647908.8529866,
+    "ast_hash": "76f924f9cc70fe3b3cbbe115df3d2afe",
+    "semantic_hash": ""
+  },
+  "app/interview/data/web.js": {
+    "mtime": 1796644245.0506763,
+    "seen": 1796647908.8529878,
+    "ast_hash": "e396a2123e03ca156abd5eaef2fd3a91",
+    "semantic_hash": ""
+  },
+  "app/interview/figs.js": {
+    "mtime": 1796644245.0518,
+    "seen": 1796647908.8529885,
+    "ast_hash": "abadf7287fbb679ad0714bb7f9314e6b",
+    "semantic_hash": ""
+  },
+  "app/interview/layout.js": {
+    "mtime": 1796644245.0528996,
+    "seen": 1796647908.8529892,
+    "ast_hash": "4be5c4020f6c5c354482a4a394fb450b",
+    "semantic_hash": ""
+  },
+  "app/interview/page.js": {
+    "mtime": 1796644245.0543787,
+    "seen": 1796647908.8529902,
+    "ast_hash": "b27b41c6b84179acc84d1155c0763768",
+    "semantic_hash": ""
+  },
+  "app/interview/schema.js": {
+    "mtime": 1796644245.0543787,
+    "seen": 1796647908.8529913,
+    "ast_hash": "00a3085e0b2a315d7129df8b50672ae9",
+    "semantic_hash": ""
+  },
+  "app/interview/store.js": {
+    "mtime": 1796644245.0555696,
+    "seen": 1796647908.8529923,
+    "ast_hash": "7ff0ffd837e46434d2d180b4bf9b6e4d",
+    "semantic_hash": ""
+  },
+  "app/text.js": {
+    "mtime": 1796646877.795586,
+    "seen": 1796647908.852999,
+    "ast_hash": "eb47330e18297a22f49167ebb9c2a4d1",
+    "semantic_hash": ""
+  },
+  "app/tracks/devops.js": {
+    "mtime": 1796647097.3018174,
+    "seen": 1796647908.8530035,
+    "ast_hash": "3895334401239a442093625f599b57d8",
+    "semantic_hash": ""
+  },
+  "app/tracks/javaMore.js": {
+    "mtime": 1796647446.8744748,
+    "seen": 1796647908.853007,
+    "ast_hash": "add6e18145ca54fa428e0ef5d23aa68c",
+    "semantic_hash": ""
+  },
+  "app/tracks/make.js": {
+    "mtime": 1796647097.1894443,
+    "seen": 1796647908.853008,
+    "ast_hash": "18e097743a7e8077bf57d982ae558d41",
+    "semantic_hash": ""
+  },
+  "scripts/verify-interview.mjs": {
+    "mtime": 1796644245.0608654,
+    "seen": 1796647908.8530192,
+    "ast_hash": "09e379c931782ba8e301757960ea7404",
+    "semantic_hash": ""
+  },
+  "scripts/verify-lessons.mjs": {
+    "mtime": 1796647114.4539466,
+    "seen": 1796647908.8530204,
+    "ast_hash": "49b2c90684981e6395735022a9daf364",
+    "semantic_hash": ""
+  },
+  "scripts/verify-text.mjs": {
+    "mtime": 1796646877.8480048,
+    "seen": 1796647908.8530211,
+    "ast_hash": "20006c668a1feef932d807bc1270584a",
+    "semantic_hash": ""
+  },
+  "docs/interview-content-audit.md": {
+    "mtime": 1796647814.1166224,
+    "seen": 1796647908.853022,
+    "ast_hash": "3cf4dba74c620249e5928543fccf6313",
+    "semantic_hash": ""
+  },
+  "app/apple-icon.png": {
+    "mtime": 1796130395.1375115,
+    "seen": 1796647908.8530233,
+    "ast_hash": "6c35d020d8481daca00dc71b6a3c393c",
+    "semantic_hash": ""
+  },
+  "app/icon.png": {
+    "mtime": 1796130395.1237063,
+    "seen": 1796647908.8530242,
+    "ast_hash": "e8cd0beebe9598aa1bea0766b63d4763",
+    "semantic_hash": ""
   }
 }

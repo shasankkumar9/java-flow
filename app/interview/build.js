@@ -1,28 +1,9 @@
-import { LEVELS, TRACKS, TYPES } from "./schema";
+import { LEVELS, TRACKS } from "./schema";
 import { ITEMS } from "./data";
 import { FIGS } from "./figs";
 
-// Every question becomes a lesson for the same Player the Java course uses.
-// Without a hand-built diagram, the figure is the answer path: Question → Answer → Why → Trap → Follow-ups,
-// lighting up one stage per step. With one (figs.js), the question gets a real walkthrough between Answer and Trap.
-
-const STAGE = {
-  q: { label: "Question", color: "stack" },
-  a: { label: "Answer", color: "heap" },
-  w: { label: "Why", color: "meta" },
-  t: { label: "Trap", color: "dead" },
-  f: { label: "Follow-ups", color: "pool" },
-};
-
-const flow = (stages, active, note) => ({
-  grid: [stages.length, 1],
-  height: 230,
-  nodes: stages.map((k, i) => ({
-    id: k, at: [i, 0], w: 138, title: STAGE[k].label, note: i === 0 ? note : undefined,
-    color: STAGE[k].color, state: i === active ? "active" : i > active ? "future" : "",
-  })),
-  edges: stages.slice(1).map((k, i) => ({ from: stages[i], to: k, flow: i + 1 === active, dim: i + 1 > active })),
-});
+// Every question becomes a lesson for the same Player the Java course uses. Questions with a hand-built
+// walkthrough (figs.js) get its diagram between Answer and Trap; the rest use the Player's reading layout.
 
 const PROMPT = {
   output: "Predict the output first, then step forward.",
@@ -35,26 +16,22 @@ const PROMPT = {
 function toLesson(it) {
   const has = { w: !!it.why, t: !!it.trap, f: !!it.fu?.length };
   const fig = FIGS[it.id];
-  const stages = ["q", "a", ...(fig ? [] : ["w"].filter(() => has.w)), ...(has.t ? ["t"] : []), ...(has.f ? ["f"] : [])];
-  const note = `${LEVELS.find((l) => l.id === it.lvl).short} · ${TYPES[it.type].name}`;
-  const scene = (k) => flow(stages, Math.max(0, stages.indexOf(k)), note);
   const first = fig?.steps[0].state, last = fig?.steps[fig.steps.length - 1].state;
 
-  const steps = [{ short: "Question", title: it.question, body: PROMPT[it.type], state: fig ? first : scene("q"), lines: [] }];
+  const steps = [{ short: "Question", title: "Your turn", body: PROMPT[it.type], state: first, lines: [] }];
   steps.push({
     short: "Answer", title: it.type === "output" ? "Output, and why" : "Say it in 30 seconds", body: it.short, key: it.hint, lines: [],
-    output: it.out, state: fig ? first : scene("a"),
+    output: it.out, state: first,
   });
   if (fig) steps.push(...fig.steps.map((s) => ({ lines: [], ...s })));
-  else if (has.w) steps.push({ short: "Why", title: "Why it works", body: it.why, lines: [], output: it.out, state: scene("w") });
-  if (has.t) steps.push({ short: "Trap", title: "The common trap", body: it.trap, lines: [], output: it.out, state: fig ? last : scene("t") });
-  if (has.f) steps.push({ short: "Follow-ups", title: "Likely follow-ups", body: "An interviewer who likes your answer usually asks one of these next.", list: it.fu, lines: [], output: it.out, state: fig ? last : scene("f") });
+  else if (has.w) steps.push({ short: "Why", title: "Why it works", body: it.why, lines: [], output: it.out });
+  if (has.t) steps.push({ short: "Trap", title: "The common trap", body: it.trap, lines: [], output: it.out, state: last });
+  if (has.f) steps.push({ short: "Follow-ups", title: "Likely follow-ups", body: "An interviewer who likes your answer usually asks one of these next.", list: it.fu, lines: [], output: it.out, state: last });
   if (fig && it.why) steps.splice(2, 0, { short: "Why", title: "Why it works", body: it.why, lines: [], output: it.out, state: first });
 
-  const used = [...new Set(stages)];
   return {
-    id: it.id, tab: it.question, title: it.question, figure: "diagram", item: it,
-    legend: fig ? fig.legend : used.map((k) => [STAGE[k].color, STAGE[k].label]),
+    id: it.id, tab: it.question, title: it.question, figure: fig ? "diagram" : null, item: it,
+    legend: fig?.legend || [],
     files: it.code ? { source: { name: it.lang === "ts" ? "example.ts" : it.lang === "jsx" ? "example.jsx" : "example.js", lang: "js", code: it.code } } : null,
     steps,
   };
