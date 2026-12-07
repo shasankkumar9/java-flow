@@ -4,7 +4,7 @@
 //   id, track, lvl: "easy"|"medium"|"hard"|"tricky", type: "concept"|"output"|"code"|"debug"|"design",
 //   question, short (say-it-aloud answer), hint?, code?, lang?, out? (expected console lines), why?, trap?, fu? (follow-ups),
 //   tags?, src: "pdf"|"bank"|"research", ref? (where it sits in the PDF), fix? (what the PDF got wrong), ver? (version caveat),
-//   prio? (1 = belongs in the last-15-minutes deck), env? ("browser" = not checked in Node), check? ("run" skips nothing, "skip" opts out)
+//   prio? (marks the most-asked; not shown), env? ("browser" = not checked in Node), check? ("run" skips nothing, "skip" opts out)
 // }
 
 export const LEVELS = [
@@ -13,14 +13,6 @@ export const LEVELS = [
   { id: "hard", name: "Level 3 · Advanced", short: "Advanced" },
   { id: "tricky", name: "Level 4 · Tricky", short: "Tricky" },
 ];
-
-export const TYPES = {
-  concept: { name: "Concept", mark: "C" },
-  output: { name: "Output", mark: "O" },
-  code: { name: "Implement", mark: "{}" },
-  debug: { name: "Debug", mark: "D" },
-  design: { name: "Architecture", mark: "A" },
-};
 
 export const TRACKS = [
   { id: "js", title: "JavaScript fundamentals" },

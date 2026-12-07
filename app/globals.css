@@ -88,11 +88,7 @@ code, .mono { font-family: var(--font-mono); }
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
   transition: background 200ms var(--ease), border-color 200ms var(--ease);
 }
-.home-btn { margin-right: -12px; }
-.brand + .icon-btn { margin-left: auto; } /* landing page: theme toggle stays at the right edge */
-.crumb { color: var(--muted); font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.crumb span { color: var(--faint); margin: 0 4px; }
-.progress { margin-left: auto; color: var(--faint); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.brand + .icon-btn, .top-links { margin-left: auto; } /* header actions sit at the right edge */
 .menu-btn {
   display: none; place-items: center; width: 44px; height: 44px; margin-left: -10px;
   border: 0; border-radius: 10px; background: none; color: var(--text);
@@ -107,32 +103,21 @@ code, .mono { font-family: var(--font-mono); }
 .track + .track { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 4px; }
 .track-head { margin: 0; }
 .track-btn {
-  width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; gap: 8px;
   min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; text-align: left;
   color: var(--text); font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
 }
 .chev { color: var(--faint); transition: transform 200ms var(--ease); }
 .track-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
-.track-count { font-size: 12px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
 .module { padding: 2px 0 8px; }
 .module-title { margin: 6px 0 2px; padding: 0 10px 0 30px; font-size: 12px; font-weight: 500; color: var(--faint); }
 .lesson-link {
-  position: relative; /* keeps .sr-only inside the scrolling outline, or the whole page grows a scrollbar */
-  width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px;
-  min-height: 40px; padding: 6px 10px 6px 20px; border: 0; border-radius: 10px; background: none; text-align: left;
+  width: 100%; display: flex; align-items: center;
+  min-height: 40px; padding: 6px 10px 6px 30px; border: 0; border-radius: 10px; background: none; text-align: left;
   color: var(--muted); font-size: 14.5px; transition: background 200ms var(--ease), color 200ms var(--ease);
 }
 .lesson-link[aria-current="page"] { background: color-mix(in oklab, var(--stack) 15%, transparent); color: var(--text); font-weight: 500; }
 .lesson-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
-.mark {
-  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
-  border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums;
-}
-.lesson-link[aria-current="page"] .mark { border-color: var(--stack); color: var(--stack); }
-.mark.done { border-color: var(--heap); background: color-mix(in oklab, var(--heap) 20%, transparent); color: var(--heap); }
-.steps { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.lesson-link.planned { color: var(--faint); cursor: default; min-height: 34px; }
-.mark.planned-dot { width: 6px; height: 6px; border: 0; background: var(--line); justify-self: center; }
 .scrim { display: none; }
 
 /* the stage fits the viewport: the figure fills its column and only the side column scrolls */
@@ -260,6 +245,7 @@ code, .mono { font-family: var(--font-mono); }
 .code.source { flex: 0 1 auto; min-height: 150px; display: flex; flex-direction: column; }
 .code.source pre { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
 .narration { flex-shrink: 0; }
+.side:has(.answer) .code.source { flex-shrink: 0; } /* the column scrolls instead of squeezing the code */
 .code-head { padding: 10px 16px; border-bottom: 1px solid var(--line); font: 500 13px var(--font-mono); color: var(--muted); }
 .code pre { margin: 0; padding: 10px 0; overflow-x: auto; font: 400 13px/1.7 var(--font-mono); }
 .ln { display: grid; grid-template-columns: 3.2ch 1fr; gap: 12px; padding: 0 16px 0 10px; transition: background 300ms var(--ease); }
@@ -275,13 +261,15 @@ code, .mono { font-family: var(--font-mono); }
 .console pre { padding: 10px 16px; color: var(--heap); white-space: pre-wrap; }
 
 .narration { padding: 18px 20px; }
-.step-count { margin: 0; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .narration h2 { margin: 4px 0 8px; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 .narration .body { margin: 0; color: var(--muted); max-width: 65ch; }
 .narration .body + .body { margin-top: 10px; }
 .narration strong { color: var(--text); font-weight: 600; }
 .narration code { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); color: var(--text); }
-.key { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in oklab, var(--heap) 10%, var(--surface)); border: 1px solid color-mix(in oklab, var(--heap) 30%, transparent); color: var(--text); font-weight: 500; font-size: 15px; }
+.narration h3 { margin: 22px 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+.step-list { margin: 0; padding-left: 20px; color: var(--muted); max-width: 65ch; }
+.step-list li { margin: 6px 0; }
+.key { margin: 14px 0 0; color: var(--text); font-weight: 600; }
 
 /* pinned to the bottom of the scrolling side column, so Play / Next never scroll away */
 .controls {
@@ -297,11 +285,8 @@ code, .mono { font-family: var(--font-mono); }
 /* while autoplaying, the current dot fills up until the next step */
 .dot[data-playing]::after { background: linear-gradient(90deg, var(--stack) 50%, color-mix(in oklab, var(--stack) 35%, var(--line)) 50%) right / 200% 100% no-repeat; animation: dot-fill var(--dur) linear both; }
 @keyframes dot-fill { to { background-position: left; } }
-.buttons { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 8px; }
-.btn.speed { padding: 0 10px; min-width: 52px; font-variant-numeric: tabular-nums; font-size: 14px; }
 .btn.play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; }
 .btn.play[aria-pressed="true"] { border-color: var(--stack); color: var(--stack); }
-.btn.primary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btn {
   min-height: 46px; padding: 0 18px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--surface-2); font-weight: 500; font-size: 15px;
@@ -311,11 +296,13 @@ code, .mono { font-family: var(--font-mono); }
 .btn:disabled { opacity: 0.4; }
 .btn.primary { background: var(--stack); border-color: var(--stack); color: var(--on-accent); font-weight: 600; }
 
-/* ---------- reading layout: a step with no diagram gets one wide column ---------- */
+/* ---------- reading layout: a lesson with no diagram is one wide column ---------- */
 
 .stage.reading { grid-template-columns: minmax(0, 780px); justify-content: center; }
 .stage.reading > .side { grid-column: 1; grid-row: 2; }
-.reading .narration { order: -1; padding: 22px 26px; }
+/* plain text on the page: no card around the answer, only code and output are boxed */
+.reading .narration { padding: 0 4px; border: 0; background: none; }
+.reading .narration .code { margin-top: 16px; }
 .reading .narration .body, .reading .step-list { font-size: 17px; line-height: 1.65; }
 .reading .code.source { flex: 0 0 auto; min-height: 0; max-height: 460px; }
 
@@ -335,7 +322,6 @@ code, .mono { font-family: var(--font-mono); }
   .scrim { display: block; position: fixed; inset: 58px 0 0; z-index: 20; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity 250ms var(--ease); }
   .scrim.open { opacity: 1; pointer-events: auto; }
 }
-@media (max-width: 640px) { .progress { display: none; } .top > .icon-btn:last-child { margin-left: auto; } }
 
 /* ---------- narrow screens: stacked, figure first ---------- */
 
@@ -351,9 +337,8 @@ code, .mono { font-family: var(--font-mono); }
   .narration { order: -1; }
   .code.source { min-height: 0; }
   .code.source pre { overflow-y: visible; }
-  .home-btn { margin-right: 0; }
   .stage > .resizer { display: none; }
-  .narration { order: -1; }
+  .narration.answer { order: 1; } /* the full answer follows the diagram and code */
   .figure-panel { padding: 14px 12px 12px; }
   .lesson-title { font-size: 19px; padding: 0; }
   .figure { height: auto; }
@@ -366,7 +351,7 @@ code, .mono { font-family: var(--font-mono); }
     border-top: 1px solid var(--line);
   }
 }
-@media (max-width: 520px) { .app:not(.is-home) .brand { display: none; } }
+@media (max-width: 860px) { .stage.reading { padding-bottom: 24px; } }
 @media (max-width: 860px) { .top { position: sticky; top: 0; z-index: 25; background: var(--bg); } .stage { overflow: visible; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -397,30 +382,16 @@ code, .mono { font-family: var(--font-mono); }
 .app.is-home .top { position: sticky; top: 0; z-index: 25; background: var(--bg); }
 .home { padding: 40px 24px 64px; }
 .hero, .tracks-grid { max-width: 1120px; margin: 0 auto; }
-.hero { padding: 8px 0 36px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 24px 48px; align-items: end; }
-.eyebrow { margin: 0 0 10px; font-size: 13.5px; font-weight: 500; color: var(--stack); }
+.hero { padding: 8px 0 36px; }
 .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
 .lede { margin: 14px 0 0; max-width: 60ch; font-size: 17.5px; color: var(--muted); text-wrap: pretty; }
 .hero-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-actions .btn { padding: 0 22px; max-width: 100%; }
-.hero-step { font-weight: 500; opacity: 0.8; }
-.overall {
-  padding: 18px 20px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.overall-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 14.5px; font-weight: 600; }
-.overall-num { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
-.overall-note { margin: 8px 0 0; font-size: 12.5px; color: var(--faint); }
-.bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.bar span { display: block; height: 100%; border-radius: inherit; background: var(--heap); transition: width 600ms var(--ease); }
-
 /* masonry: Home.js deals tracks into the shortest column; each column stacks its cards */
 .tracks-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 16px; align-items: start; }
 .track-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .track-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 8px; }
-.track-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.track-card h2 { margin: 0; font-size: 18px; letter-spacing: -0.015em; }
-.track-card-count { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.track-card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.015em; }
 .card-module { padding: 12px 0 10px; }
 .card-module + .card-module { border-top: 1px solid var(--line); }
 .card-module h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 500; color: var(--faint); }
@@ -431,39 +402,20 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--muted); font-size: 13.5px; text-align: left;
   transition: border-color 200ms var(--ease), color 200ms var(--ease);
 }
-.chip.done { color: var(--heap); border-color: color-mix(in oklab, var(--heap) 45%, transparent); background: color-mix(in oklab, var(--heap) 10%, var(--surface)); }
-.chip.planned { background: none; border-style: dashed; color: var(--faint); }
-@media (max-width: 860px) { .home { padding: 24px 16px 48px; } .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; } }
+@media (max-width: 860px) { .home { padding: 24px 16px 48px; } .hero { padding-bottom: 28px; } }
 
-/* creator credit: landing footer and the end of the course outline */
+/* creator credit: landing footer */
 .home-foot {
   max-width: 1120px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--line);
   display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; color: var(--faint);
 }
 .home-foot strong { color: var(--muted); font-weight: 600; }
-.credit { margin: 16px 10px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); }
-
-/* creator byline at the top of the landing page */
-.byline {
-  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 5px 14px 5px 5px;
-  border: 1px solid var(--line); border-radius: 99px; background: var(--surface);
-  font-size: 14px; color: var(--muted);
-}
-.byline strong { color: var(--text); font-weight: 600; }
-.avatar {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--stack), var(--heap)); color: var(--on-accent);
-  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
-}
-
 /* ---------- section links in the header (Java course ⇄ interview prep) ---------- */
 
 .top-links { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.is-home .top-links { margin-left: auto; }
 .top-link {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none;
   color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap;
   transition: background 200ms var(--ease), color 200ms var(--ease);
 }
 @media (hover: hover) { .top-link:hover { background: var(--surface-2); color: var(--text); } }
-@media (max-width: 640px) { .top-links { margin-left: auto; } .top > .icon-btn:last-child { margin-left: 0; } }

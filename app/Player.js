@@ -18,7 +18,7 @@ const LANGS = {
 };
 const RES = Object.fromEntries(Object.entries(LANGS).map(([k, rules]) => [k, [new RegExp(rules.map((r) => `(${r[0]})`).join("|"), "gm" + (rules.some((r) => r[2] === "i") ? "i" : "")), rules.map((r) => r[1])]]));
 
-export function Code({ code, lang = "java" }) {
+function Code({ code, lang = "java" }) {
   const [re, classes] = RES[lang] || RES.java;
   const parts = [];
   let last = 0;
@@ -42,7 +42,7 @@ export function Rich({ text }) {
   );
 }
 
-export const Prose = ({ text, className }) => paragraphs(text).map((p, i) => <p key={i} className={className}><Rich text={p} /></p>);
+const Prose = ({ text, className }) => paragraphs(text).map((p, i) => <p key={i} className={className}><Rich text={p} /></p>);
 
 // Drag handle between two columns. `side` names the column it sizes: "prev" grows as you drag right, "next" as you drag left.
 // Starts from the rendered width, so CSS clamps never leave a dead zone where dragging does nothing.
@@ -72,7 +72,6 @@ function Resizer({ label, side, value, onChange }) {
   return <div className="resizer" role="separator" aria-orientation="vertical" aria-label={label} aria-valuenow={Math.round(value)} tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onKeyDown} />;
 }
 
-const SPEEDS = [1, 1.5, 2];
 const WIDTHS = { nav: 256, side: 380 };
 const LIMITS = { nav: [180, 480], side: [300, 900] };
 
@@ -100,10 +99,11 @@ export function ThemeToggle() {
 }
 
 // The lesson player. Java Code Flow and the interview bank both run through it; everything that differs is a prop.
-//  course, lessons: the outline and its flat list      renderHome({ done, resume, onOpen }): the landing view
-//  prefix: localStorage namespace                       filter(lesson): hide lessons from the outline and from Back / Next
-//  slots: { sidebarTop, markLabel(l, i), markClass(l), narrationExtra(l, step), headerLinks }
-export default function Player({ course, lessons, brand, unit = "lessons", prefix = "jcf", figureLabel = "Diagram", autoplay = true, renderHome, filter, forceOpen, onVisit, onHome, slots = {} }) {
+// A lesson with a `figure` autoplays its steps; one without is a single page to read.
+//  course, lessons: the outline and its flat list      renderHome({ resume, onOpen }): the landing view
+//  prefix: localStorage namespace
+//  filter(lesson): hide lessons from the outline        slots: { sidebarTop, headerLinks }
+export default function Player({ course, lessons, brand, prefix = "jcf", figureLabel = "Diagram", renderHome, filter, forceOpen, slots = {} }) {
   const trackOf = (i) => course.findIndex((t) => t.modules.some((m) => m.lessons.includes(lessons[i])));
   const shown = (l) => !filter || filter(l);
   const stepOf = (l, s) => Math.min(Math.max(0, (parseInt(s, 10) || 1) - 1), l.steps.length - 1);
@@ -133,17 +133,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
     setResume([li, si]);
     try { localStorage.setItem(`${prefix}-last`, JSON.stringify([lessons[li].id, si])); } catch {}
   }, [li, si, home]);
-  useEffect(() => { if (!home) onVisit?.(lessons[li]); }, [li, home]);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [done, setDone] = useState(() => new Set());
-  useEffect(() => { try { setDone(new Set(JSON.parse(localStorage.getItem(`${prefix}-done`) || "[]"))); } catch {} }, []);
-  // a lesson counts as done once its last step has been shown
-  useEffect(() => {
-    if (home || si !== lessons[li].steps.length - 1 || done.has(lessons[li].id)) return;
-    const next = new Set(done).add(lessons[li].id);
-    setDone(next);
-    try { localStorage.setItem(`${prefix}-done`, JSON.stringify([...next])); } catch {}
-  }, [li, si, done, home]);
   useEffect(() => {
     if (!menuOpen) return;
     document.querySelector('.lesson-link[aria-current="page"]')?.focus();
@@ -153,7 +143,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
   }, [menuOpen]);
   const open = (i) => { setPos([i, 0]); setMenuOpen(false); };
   const openLesson = (i, s) => { history.pushState(null, "", `#${lessons[i].id}/${s + 1}`); setPos([i, s]); setHome(false); };
-  const goHome = () => { history.pushState(null, "", location.pathname + location.search); setHome(true); setMenuOpen(false); scrollTo({ top: 0 }); onHome?.(); };
+  const goHome = () => { history.pushState(null, "", location.pathname + location.search); setHome(true); setMenuOpen(false); scrollTo({ top: 0 }); };
   // a new lesson starts at the top of the page (phones scroll the whole page, desktop scrolls .stage)
   useEffect(() => { scrollTo({ top: 0 }); document.querySelector(".side")?.scrollTo({ top: 0 }); }, [li, home]);
   const [openTracks, setOpenTracks] = useState(() => new Set([0]));
@@ -188,7 +178,7 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
   const lesson = lessons[li];
   const step = lesson.steps[si];
   const last = si === lesson.steps.length - 1;
-  // Back / Next move through steps, then on to the nearest lesson the filter lets through
+  // arrow keys move through steps, then on to the nearest lesson the filter lets through
   const go = useCallback((d) => {
     setPos(([l, st]) => {
       const n = st + d;
@@ -197,26 +187,18 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
       return [l, st];
     });
   }, [filter]);
-  const edge = (d) => { for (let k = li + d; k >= 0 && k < lessons.length; k += d) if (shown(lessons[k])) return k; return -1; };
 
   // autoplay: on by default, steps through the current lesson (long enough to read each step) and stops on its last step
   const [playing, setPlaying] = useState(false);
   const words = `${step.body} ${step.key || ""}`.split(/\s+/).length;
-  const [speed, setSpeed] = useState(1);
-  useEffect(() => { try { const v = +localStorage.getItem(`${prefix}-speed`); if (SPEEDS.includes(v)) setSpeed(v); } catch {} }, []);
-  const cycleSpeed = () => setSpeed((v) => {
-    const next = SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length];
-    try { localStorage.setItem(`${prefix}-speed`, String(next)); } catch {}
-    return next;
-  });
-  const delay = Math.min(15000, Math.max(3500, 1200 + words * 300)) / speed;
+  const delay = Math.min(15000, Math.max(3500, 1200 + words * 300));
   useEffect(() => {
     if (!playing || home) return;
     if (last) { setPlaying(false); return; }
     const t = setTimeout(() => setPos(([l, s]) => [l, Math.min(s + 1, lessons[l].steps.length - 1)]), delay);
     return () => clearTimeout(t);
   }, [playing, last, delay, li, si, home]);
-  useEffect(() => setPlaying(autoplay && !home), [li, home]); // every topic starts playing on its own; the user can pause / resume
+  useEffect(() => setPlaying(!home), [li, home]); // every topic starts playing on its own; the user can pause / resume
   const togglePlay = useCallback(() => {
     if (playing) return setPlaying(false);
     if (last) setPos(([l]) => [l, 0]); // replay a finished lesson from the start
@@ -228,11 +210,11 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
       if (home || e.target.closest?.("input, textarea, [role=separator]") || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
-      if (e.key === " " && !e.target.closest?.("button, a")) { e.preventDefault(); togglePlay(); }
+      if (e.key === " " && lessons[li].figure && !e.target.closest?.("button, a")) { e.preventDefault(); togglePlay(); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [go, togglePlay, home]);
+  }, [go, togglePlay, home, li]);
 
   // size of the figure area, for choosing the figure's orientation
   const [figBox, setFigBox] = useState(null);
@@ -272,9 +254,30 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
     return fit(true) > fit(false) * 1.15;
   }, [portrait, figBox, lesson]);
   const scene = lesson.figure && buildScene(lesson.figure, step.state, tallFigure); // no figure = reading layout
-  const nextIdx = edge(1);
-  const nextTab = nextIdx >= 0 ? lessons[nextIdx].tab.replace(/[`*]/g, "") : "";
-  const nextLabel = last ? (nextIdx >= 0 ? `Next ${unit.replace(/s$/, "")}${nextTab.length > 28 ? "" : `: ${nextTab}`}` : "Done") : `Next: ${lesson.steps[si + 1].short}`;
+  const { notes } = lesson; // answer and follow-ups, shown whole (interview questions)
+  const source = file && <div className="code source" aria-label={file.name}>
+    <div className="code-head"><span>{file.name}</span></div>
+    <pre translate="no">
+      {lines.map((ln, i) => (
+        <div key={i} className={step.lines.includes(i + 1) ? "ln hot" : "ln"}>
+          <span className="ln-no" aria-hidden="true">{i + 1}</span>
+          <span className="ln-src"><Code code={ln || " "} lang={file.lang} /></span>
+        </div>
+      ))}
+    </pre>
+  </div>;
+  const output = step.output && (
+    <div className="code console" aria-label="Program output">
+      <div className="code-head"><span>Output</span></div>
+      <pre translate="no">{step.output.length ? step.output.join("\n") : " "}</pre>
+    </div>
+  );
+  const answer = notes && <><Prose text={notes.answer} className="body" />{notes.hint && <p className="key"><Rich text={notes.hint} /></p>}</>;
+  const more = notes && <>
+    {notes.why && <><h3>Why</h3><Prose text={notes.why} className="body" /></>}
+    {notes.trap && <><h3>Common mistake</h3><Prose text={notes.trap} className="body" /></>}
+    {notes.followUps?.length > 0 && <><h3>Follow-ups</h3><ul className="step-list">{notes.followUps.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul></>}
+  </>;
 
   return (
     <div className={home ? "app is-home" : "app"} style={{ "--nav-w": `${widths.nav}px`, "--side-w": `${widths.side}px` }}>
@@ -282,26 +285,18 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
         {!home && <button className="menu-btn" aria-expanded={menuOpen} aria-controls="course-nav" aria-label="Course outline" onClick={() => setMenuOpen((o) => !o)}>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         </button>}
-        {!home && (
-          <button className="icon-btn home-btn" onClick={goHome} aria-label="Home" title="Home">
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2L10 3l7 6.2M5 8v8.5h3.8v-5h2.4v5H15V8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
-        )}
         <button className="brand" onClick={goHome} disabled={home}>{brand}</button>
-        {!home && <span className="crumb">{course[trackOf(li)].modules.find((m) => m.lessons.includes(lesson)).title} <span aria-hidden="true">/</span> <Rich text={lesson.tab} /></span>}
-        {!home && <span className="progress">{done.size} of {lessons.length} {unit} done</span>}
-        {typeof slots.headerLinks === "function" ? slots.headerLinks({ goHome }) : slots.headerLinks}
+        {slots.headerLinks}
         <ThemeToggle />
       </header>
 
-      {home ? renderHome({ done, resume, onOpen: openLesson }) : (
+      {home ? renderHome({ resume, onOpen: openLesson }) : (
       <div className="shell">
       <div className={menuOpen ? "scrim open" : "scrim"} onClick={() => setMenuOpen(false)} aria-hidden="true" />
       <nav id="course-nav" className={menuOpen ? "sidebar open" : "sidebar"} aria-label="Course outline">
         {slots.sidebarTop}
         {course.map((t, ti) => {
-          const built = t.modules.flatMap((m) => m.lessons).filter((l) => typeof l !== "string");
-          if (filter && !built.some(shown)) return null;
+          if (filter && !t.modules.some((m) => m.lessons.some(shown))) return null;
           const expanded = forceOpen || openTracks.has(ti);
           return (
             <section key={t.title} className="track">
@@ -309,25 +304,19 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
                 <button className="track-btn" aria-expanded={expanded} aria-controls={`track-${ti}`} onClick={() => toggleTrack(ti)}>
                   <svg className="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span className="track-name">{t.title}</span>
-                  <span className="track-count">{built.length ? `${built.filter((l) => done.has(l.id)).length}/${built.length}` : "Soon"}</span>
                 </button>
               </h2>
               <div id={`track-${ti}`} hidden={!expanded}>
-                {t.modules.map((m) => filter && !m.lessons.some((l) => typeof l !== "string" && shown(l)) ? null : (
+                {t.modules.map((m) => filter && !m.lessons.some(shown) ? null : (
                   <div key={m.title} className="module">
-                    <h3 className="module-title">{m.title}</h3>
+                    {m.title && <h3 className="module-title">{m.title}</h3>}
                     <ol className="module-lessons">
-                      {m.lessons.map((l) => {
-                        if (typeof l !== "string" && !shown(l)) return null;
-                        if (typeof l === "string") return <li key={l}><span className="lesson-link planned"><span className="mark planned-dot" aria-hidden="true" /><span className="lesson-name">{l}</span><span className="sr-only">, coming soon</span></span></li>;
+                      {m.lessons.filter(shown).map((l) => {
                         const i = lessons.indexOf(l);
                         return (
                           <li key={l.id}>
                             <button className="lesson-link" aria-current={i === li ? "page" : undefined} onClick={() => open(i)}>
-                              <span className={`${done.has(l.id) ? "mark done" : "mark"} ${slots.markClass?.(l) || ""}`} aria-hidden="true">{done.has(l.id) ? <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg> : slots.markLabel ? slots.markLabel(l, i) : i + 1}</span>
                               <span className="lesson-name"><Rich text={l.tab} /></span>
-                              <span className="steps">{l.steps.length}</span>
-                              <span className="sr-only">{` steps${done.has(l.id) ? ", completed" : ""}`}</span>
                             </button>
                           </li>
                         );
@@ -339,7 +328,6 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
             </section>
           );
         })}
-        <p className="credit">Created by Shasank Kumar Sharma</p>
       </nav>
       <Resizer label="Resize course outline" side="prev" value={widths.nav} onChange={resize("nav")} />
 
@@ -356,54 +344,33 @@ export default function Player({ course, lessons, brand, unit = "lessons", prefi
         <Resizer label="Resize code panel" side="next" value={widths.side} onChange={resize("side")} /></>}
 
         <aside className="side">
-          {file && <div className="code source" aria-label={file.name}>
-            <div className="code-head"><span>{file.name}</span></div>
-            <pre translate="no">
-              {lines.map((ln, i) => (
-                <div key={i} className={step.lines.includes(i + 1) ? "ln hot" : "ln"}>
-                  <span className="ln-no" aria-hidden="true">{i + 1}</span>
-                  <span className="ln-src"><Code code={ln || " "} lang={file.lang} /></span>
-                </div>
-              ))}
-            </pre>
-          </div>}
-
-          {step.output && (
-            <div className="code console" aria-label="Program output">
-              <div className="code-head"><span>Output</span></div>
-              <pre translate="no">{step.output.length ? step.output.join("\n") : " "}</pre>
-            </div>
-          )}
-
-          <article className="narration" aria-live="polite">
-            <p className="step-count">Step {si + 1} of {lesson.steps.length}</p>
-            <h2><Rich text={step.title} /></h2>
-            <Prose text={step.body} className="body" />
-            {step.list && <ul className="step-list">{step.list.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>}
-            {step.key && <p className="key"><Rich text={step.key} /></p>}
-            {slots.narrationExtra?.(lesson, step)}
-          </article>
-
-          <nav className="controls" aria-label="Steps">
-            <ol className="dots">
-              {lesson.steps.map((s, i) => (
-                <li key={i}>
-                  <button key={speed} className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.short}`} title={s.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
-                </li>
-              ))}
-            </ol>
-            <div className="buttons">
-              <button className="btn" onClick={() => go(-1)} disabled={si === 0 && edge(-1) < 0}>Back</button>
-              <button className="btn play" onClick={togglePlay} aria-pressed={playing} aria-label={playing ? "Pause autoplay" : last ? "Replay lesson" : "Autoplay lesson"} title="Autoplay this lesson (Space)">
+          {scene ? <>
+            {source}
+            {output}
+            <article className="narration" aria-live="polite">
+              <h2><Rich text={step.title} /></h2>
+              <Prose text={step.body} className="body" />
+              {step.key && <p className="key"><Rich text={step.key} /></p>}
+            </article>
+            {notes && <article className="narration answer"><h2>Answer</h2>{answer}{more}</article>}
+            <nav className="controls" aria-label="Steps">
+              <ol className="dots">
+                {lesson.steps.map((st, i) => (
+                  <li key={i}>
+                    <button className="dot" aria-current={i === si ? "step" : undefined} aria-label={`Step ${i + 1}: ${st.short}`} title={st.short} onClick={() => setPos([li, i])} data-done={i < si || undefined} data-playing={(playing && i === si) || undefined} style={playing && i === si ? { "--dur": `${delay}ms` } : undefined} />
+                  </li>
+                ))}
+              </ol>
+              <button className="btn play" onClick={togglePlay} aria-pressed={playing} title="Play or pause (Space)">
                 {playing
                   ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
                   : <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor" strokeLinejoin="round" /></svg>}
                 <span>{playing ? "Pause" : last ? "Replay" : "Play"}</span>
               </button>
-              <button className="btn speed" onClick={cycleSpeed} aria-label={`Playback speed ${speed}x, change speed`} title="Playback speed">{speed}x</button>
-              <button className="btn primary" onClick={() => go(1)} disabled={last && nextIdx < 0}>{nextLabel}</button>
-            </div>
-          </nav>
+            </nav>
+          </> : (
+            <article className="narration">{answer}{source}{output}{more}</article>
+          )}
         </aside>
       </main>
       </div>

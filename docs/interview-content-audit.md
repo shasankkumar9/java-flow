@@ -23,8 +23,6 @@ Scope: the `/interview` section of Java Code Flow (`app/interview/`). Numbers be
 | TypeScript & testing | 14 | | | |
 | Angular scenarios | 17 | | | |
 
-197 questions are tagged for the "last 15 minutes" deck.
-
 ## Sources, and what that label means
 
 | Label | Count | Meaning |
@@ -65,6 +63,5 @@ The UI says nothing stronger than that: it does not claim that React/Angular sni
 
 1. **No 1:1 mapping from the PDF's 232 numbered questions to the bank.** 183 questions reference the PDF; the difference is partly merged duplicates (above) and partly questions I did not carry over. I did not produce a question-by-question coverage table, so I cannot give an exact "omitted" count.
 2. **Angular:** the PDF's contents page lists 20 scenario questions; the extracted text numbers 1–15 and 17–19 (no 16, no 20). 17 are in the bank. Angular is included only because it is in the PDF; modern syntax (standalone, `@if`/`@for`, `input()`/`output()`) is shown beside the PDF's NgModule style.
-3. **Hand-built diagrams:** 12 questions (11 diagrams; the request-race one serves both the async and API versions) have a custom step-by-step diagram: closure, `var` loop, prototype chain, two event-loop orderings, state snapshot, functional update, stale interval, Redux flow, `createAsyncThunk`, request race. The other 354 have no diagram and use a single-column reading layout (Question → Answer → Why → Trap → Follow-ups).
-4. **Interview-style details I could not verify offline:** real-world frequency ("most asked") is my judgement, not survey data. The "Last 15 minutes" deck is therefore a curated selection.
-5. **Persistence is browser-local only** (`localStorage`): bookmarks, mastered/needs-revision and recently viewed do not sync between devices.
+3. **Hand-built diagrams:** 12 questions (11 diagrams; the request-race one serves both the async and API versions) have a custom step-by-step diagram: closure, `var` loop, prototype chain, two event-loop orderings, state snapshot, functional update, stale interval, Redux flow, `createAsyncThunk`, request race. The other 354 are a single page: answer, code, why, common mistake and follow-ups.
+4. **Interview-style details I could not verify offline:** real-world frequency (the `prio` field) is my judgement, not survey data. The page does not show it.

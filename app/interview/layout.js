@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Frontend Interview Quick Reference · Java Code Flow",
-  description: "Frontend interview questions on JavaScript, React, Redux, APIs and the browser, explained step by step with diagrams.",
+  title: "Interview Prep · Java Code Flow",
+  description: "Frontend interview questions on JavaScript, React, Redux, APIs and the browser, with answers, code and follow-ups.",
 };
 
 export default function InterviewLayout({ children }) {
