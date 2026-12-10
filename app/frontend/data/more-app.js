@@ -98,7 +98,7 @@ export default {
   "ng-child-focus-disable": ["State goes down as an input; a one-off action needs a method call through a child reference.", "When is the child view available?", "How would a signal-based `viewChild` look?"],
   "ng-char-countdown": ["The remaining number is computed from the value, so it cannot disagree with the textbox.", "How does `maxlength` help?", "How would you style the warning state?"],
   "ng-search-filter": ["Computing from items plus query keeps one source of truth; a getter or computed signal does it.", "Why avoid an impure pipe?", "How would you debounce it?"],
-  "ng-error-boundary-angular": ["A global handler can log and notify, but it cannot swap out just the failing part of the view."],
+  "ng-error-boundary-angular": ["A global handler can log and notify, but it cannot swap out just the failing part of the view. `@boundary` can, for errors thrown while the content inside it is rendered."],
   "ng-ng-docheck": ["It runs very often, so any heavy work there slows the whole app."],
   "ng-counter-component": ["The template re-reads the value after each event, so the click handler only has to change it.", "How does a signal change this?", "How would you emit the count to a parent?"],
 };

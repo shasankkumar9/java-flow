@@ -1,4 +1,4 @@
-/* Frontend page: search and the interview question bank. Built on the tokens and components in globals.css. */
+/* Search and the interview question bank, on both pages. Built on the tokens and components in globals.css. */
 
 .qfilter { position: sticky; top: -14px; z-index: 2; background: var(--bg); margin: -14px 0 6px; padding: 14px 4px 10px; border-bottom: 1px solid var(--line); }
 .search {

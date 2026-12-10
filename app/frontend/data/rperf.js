@@ -8,7 +8,7 @@ export default [
   /* ---------------- Level 1 ---------------- */
   q("e", "concept", "what-rerenders", "What causes a React component to re-render?",
     "(1) Its own **state** changes (setter called with a different value); (2) its **parent re-renders** (children re-render by default, even with identical props); (3) a **Context** it consumes changes value; (4) a store subscription it uses changes (`useSelector`). Props changing is just a consequence of (2).",
-    { ...R, hint: "Re-rendering is cheap and normal; it only becomes a problem when it is slow or visible.", trap: "A component re-renders when its parent does, not just when *its* props change. `React.memo` is what adds the props check.", fu: ["How do you find unnecessary re-renders? (React DevTools Profiler, highlight updates)"], tags: ["rendering"], prio: 1 }),
+    { ...R, hint: "Re-rendering is cheap and normal; it only becomes a problem when it is slow or visible.", trap: "A component re-renders when its parent does, not just when *its* props change. `React.memo` is what adds the props check.", fu: ["How do you find unnecessary re-renders?"], tags: ["rendering"], prio: 1 }),
 
   q("e", "concept", "react-memo", "What is React.memo?",
     "A higher-order component that **skips re-rendering** a function component when its props are **shallowly equal** to the previous ones. It caches the last rendered output. Wrap components that are expensive or re-render often with the same props.",
@@ -16,7 +16,7 @@ export default [
 
   q("e", "concept", "lazy-suspense", "What are lazy loading and Suspense?",
     "`React.lazy(() => import('./Heavy'))` splits a component into its own **chunk** that downloads only when first rendered. `<Suspense fallback={<Spinner />}>` shows the fallback while that code (or other suspending data) is loading. Use it for routes and rarely-used heavy widgets.",
-    { ...P("React 26 + 27 + Scenario 4"), ...R, code: `const Chart = lazy(() => import("./Chart"));\nfunction Page() {\n  return (\n    <Suspense fallback={<p>Loading chart…</p>}>\n      <Chart />\n    </Suspense>\n  );\n}`, trap: "`lazy` needs a **default export** and must be called at module level. A rejected import (network failure) needs an error boundary.", fu: ["Where do you split? (routes first)", "Prefetching a chunk?"], tags: ["code-splitting", "suspense"], prio: 1 }),
+    { ...P("React 26 + 27 + Scenario 4"), ...R, code: `const Chart = lazy(() => import("./Chart"));\nfunction Page() {\n  return (\n    <Suspense fallback={<p>Loading chart…</p>}>\n      <Chart />\n    </Suspense>\n  );\n}`, trap: "`lazy` needs a **default export** and must be called at module level. A rejected import (network failure) needs an error boundary.", fu: ["Where do you split?", "Prefetching a chunk?"], tags: ["code-splitting", "suspense"], prio: 1 }),
 
   /* ---------------- Level 2 ---------------- */
   q("m", "concept", "optimization-checklist", "How do you optimise a slow React application?",

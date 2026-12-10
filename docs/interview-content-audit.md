@@ -1,6 +1,6 @@
 # Interview section: content audit
 
-Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers below come from the data files and the verifier (`node scripts/verify-interview.mjs`), not from estimates.
+Scope: the `/frontend` section of Java Code Flow (`app/frontend/`); the Java bank on `/` is covered at the end. Numbers below come from the data files and the verifier (`node scripts/verify-interview.mjs`), not from estimates.
 
 ## What is in the bank
 
@@ -35,7 +35,9 @@ Scope: the `/frontend` section of Java Code Flow (`app/frontend/`). Numbers belo
 
 ## Answers, explanations and follow-ups
 
-Every question has an answer, a "Why" explanation and follow-up questions (`node scripts/verify-text.mjs` fails otherwise). Explanations and follow-ups added on 2026-12-07 live in `app/frontend/data/more-*.js`, keyed by question id; they were written from general knowledge and not separately checked against documentation. Each follow-up has a short written answer (`app/frontend/data/answers-*.js`, in the same order as the follow-ups). These are also from general knowledge; their code snippets were not run as part of the verifier.
+Every question has an answer, a "Why" explanation and follow-up questions (`node scripts/verify-text.mjs` fails otherwise). Explanations and follow-ups added on 2026-12-07 live in `app/frontend/data/more-*.js`, keyed by question id; they were written from general knowledge and not separately checked against documentation. Each follow-up has a short written answer (`app/frontend/data/answers-*.js`, in the same order as the follow-ups). These are also from general knowledge. `node scripts/verify-snippets.mjs` runs 66 of the plain-JavaScript snippets in them; JSX, TypeScript, Angular and browser-only snippets are not run.
+
+On 2026-12-10 the React 19 and Angular answers were compared with react.dev and angular.dev (through Context7), which led to updates for React 19.3 Fragment refs, Angular's `@boundary` (developer preview), zoneless by default (v21), `OnPush` by default (v22) and the deprecation of `*ngIf` (v20). Other topics were not re-checked.
 
 ## Corrections to the PDF
 
@@ -65,7 +67,15 @@ The UI says nothing stronger than that: it does not claim that React/Angular sni
 
 ## Known gaps and uncertain items
 
-1. **PDF coverage** was checked by comparing its numbered headings and topics with the bank; the two topics that were absent (React scenario 35, PropTypes; Angular 16, radio buttons) are now in. Duplicates are merged, so the count is not 1:1. Some `ref` numbers, mostly in `web.js`, do not match the PDF's numbering (the page does not show `ref`).
+1. **PDF coverage** was checked by comparing its numbered headings and topics with the bank; the two topics that were absent (React scenario 35, PropTypes; Angular 16, radio buttons) are now in. Duplicates are merged, so the count is not 1:1.
 2. **Angular:** included only because it is in the PDF (scenarios 1–19); modern syntax (standalone, `@if`/`@for`, `input()`/`output()`) is shown beside the PDF's NgModule style.
 3. **Hand-built diagrams:** 12 questions (11 diagrams; the request-race one serves both the async and API versions) have a custom step-by-step diagram: closure, `var` loop, prototype chain, two event-loop orderings, state snapshot, functional update, stale interval, Redux flow, `createAsyncThunk`, request race. The other 355 are a single page: answer, code, why, common mistake where there is one, and follow-ups.
 4. **Interview-style details I could not verify offline:** real-world frequency (the `prio` field) is my judgement, not survey data. The page does not show it.
+
+## Java bank (`app/java/questions.js`)
+
+50 questions in 5 topics (JVM & memory 5, Java basics 12, Strings 13, Collections 3, Exceptions & final 17): every question in "The Ultimate Java Interview Goldmine" (120 slides), with answers, explanations and follow-ups rewritten. `ref` is the question number in that document.
+
+- `node scripts/verify-java.mjs` compiles and runs the 40 examples that state an output (JDK 25): 40 match.
+- Explanations and follow-up answers are from general knowledge and were not compared with the Java documentation.
+- Corrections to the source are in the `fix` field: Java has no "global variables" (Q4); unreferenced literals can be collected (Q27); Errors are not hardware faults and can be caught (Q32); the Q37 output is one line, not two; an uncaught exception ends its thread, not necessarily the program (Q40); catch blocks match in order, not by specificity (Q43).

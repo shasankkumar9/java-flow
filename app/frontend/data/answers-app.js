@@ -98,7 +98,7 @@ export default {
   "ng-child-focus-disable": ["From `ngAfterViewInit` onwards.", "`input = viewChild<ElementRef>('box');` then `this.input()?.nativeElement.focus()`."],
   "ng-char-countdown": ["The browser stops typing and pasting at the limit.", "Bind a class: `[class.warn]=\"remaining < 10\"`."],
   "ng-search-filter": ["It runs on every change-detection pass, which is wasteful on large lists.", "Use a `FormControl` with `valueChanges.pipe(debounceTime(300))`."],
-  "ng-error-boundary-angular": ["React boundaries swap out a failing subtree; Angular's `ErrorHandler` only observes errors globally.", "Catch status codes in one interceptor: redirect on `401`, notify on `500`."],
-  "ng-ng-docheck": ["`ngOnChanges`, `ngOnInit`, `ngDoCheck`, content init and checked, view init and checked, then `ngOnDestroy`.", "Default checks the component on every pass; OnPush only when something relevant changes."],
+  "ng-error-boundary-angular": ["React boundaries swap out a failing subtree; Angular's `ErrorHandler` only observes errors globally. `@boundary` is Angular's version of the same idea, still in developer preview.", "Catch status codes in one interceptor: redirect on `401`, notify on `500`."],
+  "ng-ng-docheck": ["`ngOnChanges`, `ngOnInit`, `ngDoCheck`, content init and checked, view init and checked, then `ngOnDestroy`.", "`Eager` (formerly `Default`) checks the component on every pass; `OnPush`, the default since Angular 22, only when something relevant changes."],
   "ng-counter-component": ["`count = signal(0)`, update with `count.update((n) => n + 1)` and read `count()` in the template.", "Declare an `output()` and call `emit` after each change."],
 };

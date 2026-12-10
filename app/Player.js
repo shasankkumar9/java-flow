@@ -37,7 +37,7 @@ function Code({ code, lang = "java" }) {
 export function Rich({ text }) {
   return splitRich(text).map((s, i) =>
     i % 2 === 0 ? <Fragment key={i}>{s}</Fragment>
-      : s.startsWith("`") ? <code key={i}>{s.slice(1, -1)}</code>
+      : s.startsWith("`") ? <code key={i} className={s.length > 34 ? "long" : undefined}>{s.slice(1, -1)}</code>
       : s.startsWith("**") ? <strong key={i}><Rich text={s.slice(2, -2)} /></strong>
       : <em key={i}>{s.slice(1, -1)}</em>
   );

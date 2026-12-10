@@ -21,7 +21,7 @@ export default [
 
   mk("e", "danger-html", "How do you render an HTML string, and what is the risk?",
     "`<div dangerouslySetInnerHTML={{ __html: html }} />` inserts raw HTML. React escapes text by default to prevent **XSS**; this API bypasses that, so only use it with **trusted** or **sanitised** content (DOMPurify). Prefer rendering structured data as components.",
-    { ...P("Scenario 10 + JS 28"), code: `import DOMPurify from "dompurify";\nfunction Html({ html }) {\n  return <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />;\n}`, trap: "Assigning API data straight to `innerHTML` is an XSS hole: `<img src=x onerror=…>` runs script. `textContent` is safe.", fu: ["What else can cause XSS in React? (`href=\"javascript:\"`, `eval`)"], tags: ["security", "xss"], prio: 1 }),
+    { ...P("Scenario 10 + JS 28"), code: `import DOMPurify from "dompurify";\nfunction Html({ html }) {\n  return <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />;\n}`, trap: "Assigning API data straight to `innerHTML` is an XSS hole: `<img src=x onerror=…>` runs script. `textContent` is safe.", fu: ["What else can cause XSS in React?"], tags: ["security", "xss"], prio: 1 }),
 
   /* ---------------- Level 2 ---------------- */
   mk("m", "select-all", "Build four checkboxes with a Select All button that disables itself once all are checked, and show the selected count and names.",
@@ -54,7 +54,7 @@ export default [
 
   mk("m", "env-config", "How do you manage environment-specific configuration in a React project?",
     "Use build-time **environment variables** in `.env`, `.env.development`, `.env.production`, exposing only what the bundler allows to the client: `VITE_*` (read with `import.meta.env`) in Vite, `NEXT_PUBLIC_*` in Next.js, `REACT_APP_*` in the (now deprecated) Create React App. The build **inlines** the values. Keep secrets on the server: anything in a client bundle is public.",
-    { ...P("Scenario 39", { fix: "The PDF only covers Create React App, which is deprecated; modern projects use Vite/Next and different prefixes." }), code: `// Vite\nconst api = import.meta.env.VITE_API_URL;\n// Next.js\nconst api2 = process.env.NEXT_PUBLIC_API_URL;`, trap: "Environment variables are baked in at **build** time: changing them requires a rebuild (unless you load runtime config from `/config.json`).", fu: ["Where do API keys go? (server/proxy, never the bundle)"], tags: ["config", "security"] }),
+    { ...P("Scenario 39", { fix: "The PDF only covers Create React App, which is deprecated; modern projects use Vite/Next and different prefixes." }), code: `// Vite\nconst api = import.meta.env.VITE_API_URL;\n// Next.js\nconst api2 = process.env.NEXT_PUBLIC_API_URL;`, trap: "Environment variables are baked in at **build** time: changing them requires a rebuild (unless you load runtime config from `/config.json`).", fu: ["Where do API keys go?"], tags: ["config", "security"] }),
 
   /* ---------------- Level 3 ---------------- */
   mk("h", "nested-circles", "Render N nested circles from user input (recursion in components).",
@@ -71,7 +71,7 @@ export default [
 
   mk("h", "autocomplete", "Build a typeahead / autocomplete with debounce and keyboard navigation.",
     "A controlled input + a debounced query that triggers a request (cancelling stale ones); a results list with `role=\"listbox\"`/`option`, `aria-activedescendant` and **Arrow/Enter/Escape** handling; show loading/empty/error states; close on blur or outside click; cache by query.",
-    { src: "research", hint: "Debounce → abortable fetch → derived results → keyboard + ARIA.", trap: "Without aborting or ignoring stale results, a slow request for \"ab\" can overwrite the results for \"abc\".", fu: ["How do you make it accessible? (combobox pattern)", "Cache recent queries?"], tags: ["machine-coding", "a11y", "fetch"], prio: 1 }),
+    { src: "research", hint: "Debounce → abortable fetch → derived results → keyboard + ARIA.", trap: "Without aborting or ignoring stale results, a slow request for \"ab\" can overwrite the results for \"abc\".", fu: ["How do you make it accessible?", "Cache recent queries?"], tags: ["machine-coding", "a11y", "fetch"], prio: 1 }),
 
   mk("h", "infinite-scroll", "Implement infinite scroll.",
     "Render a sentinel element at the end of the list and observe it with an **IntersectionObserver**; when it becomes visible and more pages exist and nothing is loading, fetch the next page and append. Disconnect the observer in cleanup, prevent duplicate loads, and show a loading/end state. Virtualise if the list gets huge.",

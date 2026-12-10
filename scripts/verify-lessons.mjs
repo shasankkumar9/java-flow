@@ -2,7 +2,7 @@
 import { register } from "node:module";
 // the app imports without ".js" (Next resolves that); teach Node the same
 register(`data:text/javascript,export const resolve = (s, c, next) => next(/^[.]{1,2}[/].*(?<![.]js)$/.test(s) ? s + (s.endsWith("/data") ? "/index.js" : ".js") : s, c);`);
-const java = await import("../app/lessons.js"), front = await import("../app/frontend/build.js");
+const java = await import("../app/java/build.js"), front = await import("../app/frontend/build.js");
 const lessons = [...java.lessons, ...front.lessons];
 const bad = [];
 for (const page of [java.lessons, front.lessons]) page.forEach((l, i) => page.findIndex((x) => x.id === l.id) !== i && bad.push(`duplicate id on one page: ${l.id}`));

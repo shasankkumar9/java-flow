@@ -28,7 +28,7 @@ export default [
   /* ---------------- Level 2 ---------------- */
   q("m", "concept", "immutability", "Why must Redux state updates be immutable?",
     "Redux and React-Redux detect change by **reference equality**: if a reducer mutates the existing object and returns it, `===` says nothing changed, so selectors and components don't update, and time-travel debugging breaks. Create copies along the path you change (`{...state, a: …}`) or let Immer do it.",
-    { hint: "New reference = changed; same reference = unchanged.", trap: "Mutating **and** returning a new value from a reducer is an Immer error: either mutate the draft, or return a new value, not both.", fu: ["How does Immer work? (Proxy draft → patch → structural sharing)"], tags: ["immutability", "immer"], prio: 1 }),
+    { hint: "New reference = changed; same reference = unchanged.", trap: "Mutating **and** returning a new value from a reducer is an Immer error: either mutate the draft, or return a new value, not both.", fu: ["How does Immer work?"], tags: ["immutability", "immer"], prio: 1 }),
 
   q("m", "concept", "immer", "How does Immer let you write \"mutating\" reducers?",
     "RTK wraps reducers in Immer's `produce`: your function receives a **draft** (a `Proxy` of the state). Mutations are recorded; Immer then builds a **new immutable state with structural sharing** (unchanged parts keep their references). Either mutate the draft **or** return a new value, never both.",
@@ -36,7 +36,7 @@ export default [
 
   q("m", "concept", "middleware", "What is Redux middleware?",
     "A function with the shape `store => next => action => …` that sits between **dispatch and the reducer**. It can inspect, log, delay, transform, or swallow actions, and dispatch others. Thunk (async functions), logging, analytics, API clients and listeners are middleware. Order matters: each calls `next(action)` to pass it on.",
-    { src: "bank", hint: "Middleware = extension point around dispatch.", fu: ["Write a logger middleware.", "How does redux-thunk work? (it intercepts function actions)"], tags: ["middleware"], prio: 1 }),
+    { src: "bank", hint: "Middleware = extension point around dispatch.", fu: ["Write a logger middleware.", "How does redux-thunk work?"], tags: ["middleware"], prio: 1 }),
 
   q("m", "code", "mini-redux", "Implement a tiny Redux store (createStore) with subscribe and a logger middleware.",
     "A store is a closure over `state` and a list of listeners: `getState` returns it, `dispatch(action)` runs the reducer then notifies listeners, `subscribe` adds a listener and returns an unsubscribe. Middleware wraps `dispatch`: `applyMiddleware` composes them so each can call the next.",
@@ -69,7 +69,7 @@ export default [
 
   q("h", "code", "unwrap", "What does dispatch(thunk()) return, and what does .unwrap() do?",
     "Dispatching a thunk returns a **promise that always resolves** with the final action (fulfilled *or* rejected), so `await dispatch(t())` never throws. Call **`.unwrap()`** on it to get the `payload` on success or **throw** on rejection (the `payload` for `rejectWithValue`, otherwise the serialised error), which lets you use `try/catch` in components.",
-    { ...R, docs: [DOCS.thunk], code: `async function onSave() {\n  try {\n    const user = await dispatch(save(form)).unwrap();   // payload on success\n    navigate(\`/users/\${user.id}\`);\n  } catch (err) {\n    setErrors(err.errors ?? { form: err.message });     // thrown on rejection\n  }\n}`, trap: "Without `.unwrap()`, a `try/catch` around `await dispatch(...)` never catches a failed request; check `save.rejected.match(result)` instead.", fu: ["How do you narrow the result type in TypeScript? (`.match`)"], tags: ["thunk", "errors"], prio: 1 }),
+    { ...R, docs: [DOCS.thunk], code: `async function onSave() {\n  try {\n    const user = await dispatch(save(form)).unwrap();   // payload on success\n    navigate(\`/users/\${user.id}\`);\n  } catch (err) {\n    setErrors(err.errors ?? { form: err.message });     // thrown on rejection\n  }\n}`, trap: "Without `.unwrap()`, a `try/catch` around `await dispatch(...)` never catches a failed request; check `save.rejected.match(result)` instead.", fu: ["How do you narrow the result type in TypeScript?"], tags: ["thunk", "errors"], prio: 1 }),
 
   q("h", "code", "thunk-condition", "How do you prevent duplicate requests with createAsyncThunk's condition?",
     "Provide `condition(arg, { getState })` as an option. Return **`false`** to skip the thunk entirely (no pending/fulfilled/rejected actions are dispatched unless `dispatchConditionRejection: true`). Typical: skip when the data is already loaded or a request for the same key is **in flight**.",

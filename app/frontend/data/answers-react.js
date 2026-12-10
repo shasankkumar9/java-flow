@@ -5,7 +5,7 @@ export default {
   "react-dom-vs-vdom": ["Comparing the new element tree with the previous one to decide what to change in the DOM.", "React's internal unit-of-work structure, which lets rendering be split up, prioritised and resumed."],
   "react-props-state": ["In the closest common parent of the components that need it.", "No. It asks the owner to change them through a callback."],
   "react-functional-vs-class": ["To reuse stateful logic without wrappers and to keep related code together instead of split across lifecycle methods.", "`componentDidMount` is `useEffect(fn, [])`, `componentDidUpdate` is an effect with dependencies, `componentWillUnmount` is the effect's cleanup."],
-  "react-fragments": ["When the fragment needs a `key`, as in a list.", "Only `key` and `children` (React 19 canary adds `ref`)."],
+  "react-fragments": ["When the fragment needs a `key`, as in a list.", "Only `key` and `children`, plus `ref` from React 19.3."],
   "react-keys": ["React treats it as a different component: the old one unmounts and the new one starts with fresh state.", "No, only among siblings."],
   "react-controlled-uncontrolled": ["File inputs, because code cannot set their value. Also when integrating a non-React widget.", "Mainly uncontrolled, registering inputs through refs to avoid re-rendering on each keystroke; `Controller` covers controlled components."],
   "react-synthetic-events": ["`onClick` listens in the bubble phase; add `Capture` (`onClickCapture`) for the capture phase.", "It stops propagation through React's tree. Since React 17 listeners sit on the root, so native listeners above the root are also stopped."],
