@@ -2,14 +2,6 @@
 // scripts/verify-java.mjs compiles and runs every example that has `out`.
 // Source: "The Ultimate Java Interview Goldmine" (50 questions), answers rewritten; `ref` is its question number, `fix` what it got wrong.
 
-export const TRACKS = [
-  { id: "jvm", title: "JVM & memory" },
-  { id: "basics", title: "Java basics" },
-  { id: "str", title: "Strings" },
-  { id: "coll", title: "Collections" },
-  { id: "exc", title: "Exceptions & final" },
-];
-
 // q(ref, track, id, question, short, { why, code, out, trap, fix, ver, fu: [[question, answer], ...] })
 const q = (n, track, id, question, short, { fu, why, ...o }) => ({
   id: `java-${id}`, track, ref: `Q${n}`, src: "pdf", lang: "java", question, short, why: o.ver ? `${why} ${o.ver}` : why, fu: fu.map((f) => f[0]), fa: fu.map((f) => f[1]), ...o,

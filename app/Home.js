@@ -32,6 +32,8 @@ export default function Home({ course, lessons, title, lede, resume, onOpen, chi
           {resumeLesson
             ? <button className="btn primary" onClick={() => onOpen(resume[0], resume[1])}>Continue: {resumeLesson.tab}</button>
             : <button className="btn primary" onClick={() => onOpen(0, 0)}>Start with: {lessons[0].tab}</button>}
+          {/* the questions sit below the lesson cards, so offer a way straight there */}
+          {children && <button className="btn" onClick={() => document.getElementById("bank-h")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Interview questions</button>}
         </div>
       </section>
 

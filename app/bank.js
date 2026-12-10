@@ -1,6 +1,7 @@
 // Interview question banks. A page's course is its lessons, then one sidebar topic per question track. Plain data, so scripts can import it.
 
-const FILES = { ts: "example.ts", jsx: "example.jsx", java: "Main.java" };
+const FILES = { ts: "example.ts", jsx: "example.jsx", java: "Main.java", sql: "query.sql", yml: "application.yml" };
+const HIGHLIGHT = ["java", "sql", "yml"];
 
 // A question's answer and follow-ups are shown whole; ones with a hand-built walkthrough (`fig`) also get a diagram.
 export function toQuestion(it, fig) {
@@ -8,7 +9,7 @@ export function toQuestion(it, fig) {
     id: it.id, tab: it.question, title: it.question, item: it,
     notes: { answer: it.short, hint: it.hint, why: it.why, trap: it.trap, followUps: it.fu?.map((q, i) => [q, it.fa?.[i]]) },
     figure: fig ? "diagram" : null, legend: fig?.legend || [],
-    files: it.code ? { source: { name: FILES[it.lang] || "example.js", lang: it.lang === "java" ? "java" : "js", code: it.code } } : null,
+    files: it.code ? { source: { name: FILES[it.lang] || "example.js", lang: HIGHLIGHT.includes(it.lang) ? it.lang : "js", code: it.code } } : null,
     steps: fig ? fig.steps.map((s) => ({ lines: [], ...s })) : [{ lines: [], output: it.out, body: "" }],
   };
 }
