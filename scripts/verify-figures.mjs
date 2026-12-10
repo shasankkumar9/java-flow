@@ -2,11 +2,16 @@
 // boxes stay inside the frame and apart, text fits its box, arrows and their labels never cross a box.
 import { register } from "node:module";
 register(`data:text/javascript,export const resolve = (s, c, next) => next(/^[.]{1,2}[/].*(?<![.]js)$/.test(s) ? s + (s.endsWith("/data") ? "/index.js" : ".js") : s, c);`);
-const { lessons } = await import("../app/lessons.js");
-const front = await import("../app/frontend/build.js");
 const { buildLesson, TW } = await import("../app/scene.js");
+// with a file argument, check only that file's question diagrams
+const only = process.argv.slice(2).find((a) => a !== "-v");
+let list;
+if (only) {
+  const { FIGS } = await import(new URL(`../${only}`, import.meta.url));
+  list = Object.entries(FIGS).map(([id, f]) => ({ id, figure: "diagram", steps: f.steps }));
+} else list = [...(await import("../app/java/build.js")).lessons, ...(await import("../app/frontend/build.js")).lessons];
 
-const all = [...lessons, ...front.lessons].filter((l) => l.figure).map((l) => [l.id, l.figure, l.steps]);
+const all = list.filter((l) => l.figure).map((l) => [l.id, l.figure, l.steps]);
 const hit = (a, b, pad = 0) => a.x < b.x + b.w - pad && a.x + a.w - pad > b.x && a.y < b.y + b.h - pad && a.y + a.h - pad > b.y;
 const at = (a, b, c, d, t) => [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i]);
 const bad = [];

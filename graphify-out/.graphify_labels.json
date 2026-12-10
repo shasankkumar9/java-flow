@@ -12,11 +12,11 @@
   "10": "hld.js",
   "11": "Player.js",
   "12": "micro.js",
-  "13": "hooks.js",
+  "13": "B",
   "14": "figs.js",
   "15": "B",
-  "16": "schema.js",
-  "17": "T",
+  "16": "hooks.js",
+  "17": "schema.js",
   "18": "index.js",
   "19": "ng.js",
   "20": "Interview section: content audit",
@@ -26,8 +26,9 @@
   "24": "verify-snippets.mjs",
   "25": "out.js",
   "26": "data/web.js",
-  "27": "poly.js",
-  "28": "js.js",
-  "29": "ts.js",
-  "30": "frontend/layout.js"
+  "27": "tracks/react.js",
+  "28": "Next modules",
+  "29": "B",
+  "30": "frontend/layout.js",
+  "31": "verify-interview.mjs"
 }

@@ -79,3 +79,11 @@ The UI says nothing stronger than that: it does not claim that React/Angular sni
 - `node scripts/verify-java.mjs` compiles and runs the 40 examples that state an output (JDK 25): 40 match.
 - Explanations and follow-up answers are from general knowledge and were not compared with the Java documentation.
 - Corrections to the source are in the `fix` field: Java has no "global variables" (Q4); unreferenced literals can be collected (Q27); Errors are not hardware faults and can be caught (Q32); the Q37 output is one line, not two; an uncaught exception ends its thread, not necessarily the program (Q40); catch blocks match in order, not by specificity (Q43).
+
+## Java topics beyond the PDF (`app/java/more/`)
+
+81 questions for a candidate with about 5 years' experience, 63 of them with a step-by-step diagram: `core.js` (OOP, collections, Java 8+), `concurrency.js` (multithreading, JVM), `spring.js` (Spring Boot, SQL and transactions), `design.js` (microservices, design patterns and LLD, system design). The Java bank is 131 questions in total (`app/java/all.js` combines them).
+
+- Written by AI agents from general knowledge, not from a source document. Three further agents reviewed the set (accuracy, senior-interviewer view, clarity) and their fixes were applied. That is a cross-check, not a documentation check.
+- `node scripts/verify-java.mjs` compiles and runs every Java example that states an output (81 across both banks): all match. The Spring, JPA, Kafka, SQL and YAML snippets were never compiled or run.
+- Not confirmed against official docs: `HashMap` internals, transaction propagation, JPA fetch defaults, isolation-level behaviour, virtual-thread pinning, the `@MockBean` removal version.

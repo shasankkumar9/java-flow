@@ -1,11 +1,26 @@
-// node scripts/verify-java.mjs : compiles and runs every Java example that states its output (needs a JDK on PATH).
+// node scripts/verify-java.mjs [app/java/more/x.js] : every question is complete, and every Java example that states
+// its output compiles and prints it (needs a JDK on PATH).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { ITEMS } from "../app/java/questions.js";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const only = process.argv[2];
+const { ITEMS, FIGS = {} } = await import(only ? pathToFileURL(resolve(only)).href : "../app/java/all.js");
+const { TRACKS } = await import("../app/java/all.js");
 
 let ok = 0, bad = 0;
+const fail = (msg) => { bad++; console.log(`x ${msg}`); };
+const ids = new Set();
+for (const it of ITEMS) {
+  if (!/^java-[a-z0-9-]+$/.test(it.id) || ids.has(it.id)) fail(`${it.id}: id must be unique and start with java-`);
+  ids.add(it.id);
+  if (!TRACKS.some((t) => t.id === it.track)) fail(`${it.id}: unknown track ${it.track}`);
+  if (!it.question || !it.short || !it.why || !it.fu?.length || it.fa?.length !== it.fu.length) fail(`${it.id}: needs question, short, why, and fu with one fa each`);
+  for (const t of [it.question, it.short, it.why, it.trap, ...(it.fu || []), ...(it.fa || [])]) if (t && (t.split("`").length - 1) % 2) fail(`${it.id}: unbalanced backtick`);
+}
+for (const id in FIGS) if (!ids.has(id)) fail(`diagram for unknown question ${id}`);
 for (const it of ITEMS) {
   if (!it.out) continue;
   const dir = mkdtempSync(join(tmpdir(), "jv-"));
@@ -22,6 +37,6 @@ for (const it of ITEMS) {
   else { bad++; console.log(`x ${it.id}\n  expected ${JSON.stringify(it.out)}\n  actual   ${JSON.stringify(lines)}`); }
 }
 const refs = new Set(ITEMS.map((i) => i.ref));
-const missing = Array.from({ length: 50 }, (_, i) => `Q${i + 1}`).filter((r) => !refs.has(r));
+const missing = only ? [] : Array.from({ length: 50 }, (_, i) => `Q${i + 1}`).filter((r) => !refs.has(r));
 console.log(`${ok} verified, ${bad} mismatched, ${ITEMS.length} questions, PDF questions missing: ${missing.join() || "none"}`);
 process.exit(bad || missing.length ? 1 : 0);

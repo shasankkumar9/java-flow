@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { paragraphs, splitRich } from "../app/text.js";
 import { ITEMS as FRONTEND } from "../app/frontend/data/index.js";
-import { ITEMS as JAVA } from "../app/java/questions.js";
+import { ITEMS as JAVA } from "../app/java/all.js";
 
 const ITEMS = [...FRONTEND, ...JAVA];
 
