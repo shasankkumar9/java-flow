@@ -245,7 +245,7 @@ code, .mono { font-family: var(--font-mono); }
 /* the source panel gives up height first, so the step text below it stays on screen; it scrolls to the hot line */
 .code.source { flex: 0 1 auto; min-height: 150px; display: flex; flex-direction: column; }
 .code.source pre { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
-.narration { flex-shrink: 0; }
+.narration { flex-shrink: 0; scroll-margin-top: 68px; }
 .side:has(.answer) .code.source { flex-shrink: 0; } /* the column scrolls instead of squeezing the code */
 .code-head { padding: 10px 16px; border-bottom: 1px solid var(--line); font: 500 13px var(--font-mono); color: var(--muted); }
 .code pre { margin: 0; padding: 10px 0; overflow-x: auto; font: 400 13px/1.7 var(--font-mono); }
@@ -254,6 +254,9 @@ code, .mono { font-family: var(--font-mono); }
 .ln-src { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
 .ln.hot { background: color-mix(in oklab, var(--stack) 17%, transparent); }
 .ln.hot .ln-no { color: var(--stack); font-weight: 600; }
+button.ln { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; user-select: text; }
+button.ln:not(.hot):hover { background: color-mix(in oklab, var(--text) 8%, transparent); }
+button.ln:focus-visible { outline-offset: -2px; }
 .tk-k { color: var(--tk-k); }
 .tk-t { color: var(--tk-t); }
 .tk-s { color: var(--pool); }

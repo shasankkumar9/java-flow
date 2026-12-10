@@ -262,15 +262,27 @@ export default function Player({ course, lessons, section, prefix = "jcf", figur
   }, [portrait, figBox, lesson]);
   const scene = built?.scenes[Math.min(si, built.scenes.length - 1)]; // no figure = reading layout
   const { notes } = lesson; // answer and follow-ups, shown whole (interview questions)
+  // clicking a code line jumps to a step that highlights it; clicking again moves on to the next such step
+  const stepsFor = (n) => lesson.steps.flatMap((s, i) => ((s.file || "source") === (step.file || "source") && s.lines.includes(n) ? [i] : []));
+  const jumpTo = (matches) => {
+    if (String(getSelection())) return; // the user is selecting code to copy, not clicking it
+    setPlaying(false);
+    setPos([li, matches[(matches.indexOf(si) + 1) % matches.length]]);
+    if (portrait) document.querySelector(".narration")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); // on phones the diagram is above the code
+  };
   const source = file && <div className="code source" aria-label={file.name}>
     <div className="code-head"><span>{file.name}</span></div>
     <pre translate="no">
-      {lines.map((ln, i) => (
-        <div key={i} className={step.lines.includes(i + 1) ? "ln hot" : "ln"}>
-          <span className="ln-no" aria-hidden="true">{i + 1}</span>
-          <span className="ln-src"><Code code={ln || " "} lang={file.lang} /></span>
-        </div>
-      ))}
+      {lines.map((ln, i) => {
+        const matches = scene ? stepsFor(i + 1) : [];
+        const Line = matches.length ? "button" : "div";
+        return (
+          <Line key={i} className={step.lines.includes(i + 1) ? "ln hot" : "ln"} {...(matches.length && { type: "button", title: `Show step ${matches.map((m) => m + 1).join(", ")}`, onClick: () => jumpTo(matches) })}>
+            <span className="ln-no" aria-hidden="true">{i + 1}</span>
+            <span className="ln-src"><Code code={ln || " "} lang={file.lang} /></span>
+          </Line>
+        );
+      })}
     </pre>
   </div>;
   const output = step.output && (

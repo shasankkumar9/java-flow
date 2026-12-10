@@ -4,6 +4,7 @@ import * as core from "./more/core.js";
 import * as concurrency from "./more/concurrency.js";
 import * as spring from "./more/spring.js";
 import * as design from "./more/design.js";
+import { LINES } from "./more/lines.js";
 
 const more = [core, concurrency, spring, design];
 
@@ -25,4 +26,5 @@ export const TRACKS = [
 ];
 
 export const ITEMS = [...PDF, ...more.flatMap((m) => m.ITEMS)];
-export const FIGS = Object.assign({}, ...more.map((m) => m.FIGS));
+export const FIGS = Object.fromEntries(more.flatMap((m) => Object.entries(m.FIGS)).map(([id, fig]) =>
+  [id, { ...fig, steps: fig.steps.map((s, i) => ({ ...s, lines: LINES[id]?.[i] ?? [] })) }]));

@@ -21,6 +21,15 @@ for (const it of ITEMS) {
   for (const t of [it.question, it.short, it.why, it.trap, ...(it.fu || []), ...(it.fa || [])]) if (t && (t.split("`").length - 1) % 2) fail(`${it.id}: unbalanced backtick`);
 }
 for (const id in FIGS) if (!ids.has(id)) fail(`diagram for unknown question ${id}`);
+// step-to-code links: one entry per step, each pointing at a real, non-blank line
+const { LINES } = await import("../app/java/more/lines.js");
+for (const it of ITEMS) {
+  const fig = FIGS[it.id];
+  if (!fig || !it.code) continue;
+  const code = it.code.split("\n"), per = LINES[it.id];
+  if (per?.length !== fig.steps.length) fail(`${it.id}: lines.js needs ${fig.steps.length} entries`);
+  else for (const n of per.flat()) if (!code[n - 1]?.trim()) fail(`${it.id}: lines.js points at missing or blank line ${n}`);
+}
 for (const it of ITEMS) {
   if (!it.out) continue;
   const dir = mkdtempSync(join(tmpdir(), "jv-"));

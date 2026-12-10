@@ -1,17 +1,17 @@
 # Graph Report - java-flow  (2026-12-10)
 
 ## Corpus Check
-- 69 files · ~169,838 words
+- 70 files · ~170,448 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .css 2, (none) 1, .ico 1)
 
 ## Summary
-- 723 nodes · 1358 edges · 32 communities (27 shown, 5 thin omitted)
+- 725 nodes · 1362 edges · 32 communities (27 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2fcc434f`
+- Built from commit: `c7cf0050`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,11 +22,11 @@
 - spring.js
 - frontend/build.js
 - scene.js
-- patterns.js
+- hld.js
 - package.json
 - sql.js
 - collections.js
-- hld.js
+- patterns.js
 - Player.js
 - micro.js
 - B
@@ -70,8 +70,8 @@
   app/page.js → app/BankPage.js
 - `Player()` --calls--> `Figure()`  [EXTRACTED]
   app/Player.js → app/figures.js
-- `us()` --calls--> `D()`  [EXTRACTED]
-  app/tracks/hld.js → app/tracks/make.js
+- `Player()` --calls--> `buildLesson()`  [EXTRACTED]
+  app/Player.js → app/scene.js
 
 ## Import Cycles
 - None detected.
@@ -100,11 +100,11 @@ Nodes (18): reactContext, reactMui, reactVdom, box(), cell(), domEdges, FLEX, js
 
 ### Community 5 - "scene.js"
 Cohesion: 0.13
-Nodes (28): Figure(), Node(), anchors(), bez(), box(), diagramScene(), frameH(), generationsScene() (+20 more)
+Nodes (29): Figure(), Node(), anchors(), bez(), box(), buildLesson(), diagramScene(), frameH() (+21 more)
 
-### Community 6 - "patterns.js"
-Cohesion: 0.13
-Nodes (28): bus(), caller(), card(), checkout(), client(), email(), factory(), fields() (+20 more)
+### Community 6 - "hld.js"
+Cohesion: 0.15
+Nodes (22): api(), app(), cache(), cl(), data(), gen(), hldCache, hldData (+14 more)
 
 ### Community 7 - "package.json"
 Cohesion: 0.10
@@ -118,9 +118,9 @@ Nodes (19): acct(), cOrders(), cUsers(), dim(), EMP, hot(), Q(), res() (+11 more
 Cohesion: 0.12
 Nodes (12): A4(), A6(), arr(), arrayList, BRANCH, collections, frame, kindOf (+4 more)
 
-### Community 10 - "hld.js"
+### Community 10 - "patterns.js"
 Cohesion: 0.06
-Nodes (67): api(), app(), cache(), cl(), data(), gen(), hldCache, hldData (+59 more)
+Nodes (73): us(), dead(), deadlock, er(), erasure, executor, hashSet, holds1 (+65 more)
 
 ### Community 11 - "Player.js"
 Cohesion: 0.05
@@ -201,10 +201,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `java.js` be split into smaller, more focused modules?**
   _Cohesion score 0.04902867715078631 - nodes in this community are weakly interconnected._
 - **Why does `toQuestion()` connect `Player.js` to `frontend/build.js`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `lessons.js` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
 - **Why does `withQuestions()` connect `Player.js` to `frontend/build.js`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `visual.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07301587301587302 - nodes in this community are weakly interconnected._
